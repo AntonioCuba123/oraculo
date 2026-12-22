@@ -208,3 +208,34 @@ node oraculo.js tasa --min 20 --max 90 --funding 16 --lgd 0.25 --rmax "30,90" --
 | 30% | S/ 0.00, no rentable | S/ 237.83 |
 
 **Respuesta:** sin el fondo, subir la tasa no arregla nada: con 30% ninguna rinde y el simulador muestra 90% con cero aceptación, que equivale a no prestar. Con el fondo conviene incluso en tiempos normales y en la crisis sigue siendo rentable. Antes de firmar hay que revisar cuánto cubre en la práctica y en qué plazo paga.
+
+## Caso extra. Turnito y sus tres planes
+
+```
+node oraculo.js planes --planes casos/planes-turnito.csv --market-size 800 --fixed-cost 6000 --churn 0.08 --cac 90
+```
+
+**Resultado:** toman el Básico 95 locales (11.9%), el Pro 320 (40.1%), el Negocio 79 (9.9%) y ninguno 305 (38.1%). Quedan S/ 23 099.73 el primer mes y S/ 113 476.32 en el año.
+
+| Opción | Primer mes | Año | Primer mes si cada plan se valora por separado |
+|---|---|---|---|
+| Tres planes | S/ 23 099.73 | S/ 113 476.32 | S/ 38 263 |
+| Sin Básico | S/ 23 394.12 | S/ 120 557.93 | S/ 38 793 |
+| Sin Pro | S/ 24 877.71 | S/ 127 529.77 | S/ 30 575 |
+| Sin Negocio | S/ 17 572.53 | S/ 69 788.39 | S/ 20 224 |
+
+**A la fundadora:** quitar el Básico cambia poco (S/ 294 más al mes). La mayoría de sus clientes no pasa al Pro: deja de comprar. Con una diferencia tan pequeña no hay razón firme para eliminarlo.
+
+El plan que más pesa es el Negocio. Sobre el Pro la conclusión se invierte: quitarlo parece convenir si los planes se valoran juntos y perjudica si se valoran por separado. Esa decisión no se toma sin preguntar.
+
+**Preguntas posibles:** cuánto pagarían por cada plan, por separado; qué plan elegirían con los tres precios delante; qué harían si no existiera el que eligieron.
+
+**Giro:**
+
+```
+node oraculo.js planes --planes casos/planes-turnito-giro.csv --market-size 800 --fixed-cost 6000 --churn 0.08 --cac 90
+```
+
+El Básico se queda sin clientes. De los 95, unos 43 pasan al Pro y unos 53 se van. El primer mes sube de S/ 23 099.73 a S/ 23 394.12: cada local que pasa al Pro deja S/ 54 al mes, y en el Básico dejaba S/ 21. Menos clientes no siempre es menos dinero, pero con el resto de supuestos (recomendaciones, ventas futuras de planes mayores) podría serlo, y eso el modelo no lo mira.
+
+Los archivos usan las cifras con la semilla 1 y 100 réplicas. La salida completa está en `salidas/ejercicios/11-turnito.txt`.

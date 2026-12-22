@@ -1,0 +1,86 @@
+$ node oraculo.js planes --planes casos/planes-turnito.csv --market-size 800 --fixed-cost 6000 --churn 0.08 --cac 90
+============================================================
+ORACULO - planes
+============================================================
+
+--- Supuestos (los dio quien ejecuta; no son datos de mercado) ---
+- Basico: precio S/ 29.00 al mes, costo S/ 8.00, lo valoran entre S/ 10.00 y S/ 60.00
+- Pro: precio S/ 69.00 al mes, costo S/ 15.00, lo valoran entre S/ 20.00 y S/ 130.00
+- Negocio: precio S/ 169.00 al mes, costo S/ 45.00, lo valoran entre S/ 30.00 y S/ 240.00
+- Clientes potenciales: 800
+- Gasto fijo al mes: S/ 6000.00
+- Clientes que se van cada mes: 8.0%
+- Plazo: 12 meses
+- Costo de conseguir cada cliente: S/ 90.00
+
+--- Quien toma cada plan ---
+- Basico: 95.4 clientes (11.9%), margen al mes S/ 2002.77
+- Pro: 320.5 clientes (40.1%), margen al mes S/ 17305.92
+- Negocio: 79.0 clientes (9.9%), margen al mes S/ 9791.04
+- Ninguno: 305.2 (38.1%)
+- Utilidad del primer mes, ya restado el gasto fijo: S/ 23099.73 (entre replicas, p10 S/ 21755.00 y p90 S/ 24394.00)
+- Utilidad en 12 meses, con el gasto fijo de cada mes: S/ 113476.32
+
+--- Si quitas un plan ---
+- Sin Basico: Pro 363, Negocio 79; mes S/ 23394.12 (+S/ 294.39); 12 meses S/ 120557.93; valorando por separado, mes S/ 38793.26
+- Sin Pro: Basico 296, Negocio 199; mes S/ 24877.71 (+S/ 1777.98); 12 meses S/ 127529.77; valorando por separado, mes S/ 30575.42
+- Sin Negocio: Basico 95, Pro 399; mes S/ 17572.53 (-S/ 5527.20); 12 meses S/ 69788.39; valorando por separado, mes S/ 20223.57
+
+--- Si tu valoracion esta mal (todos los rangos a la vez) ---
+- Lo valoran 20% menos: Basico 114, Pro 265, Negocio 0; mes S/ 10729.29
+- Lo valoran 20% mas: Basico 85, Pro 275, Negocio 212; mes S/ 36955.26
+
+--- El supuesto mas fuerte del modelo ---
+Arriba se supone que quien valora mucho un plan tambien valora mucho los otros.
+Si cada cliente valorara cada plan por separado: Basico 217, Pro 307, Negocio 186; mes S/ 38263.34
+La realidad suele estar en medio: comprueba con clientes reales antes de quitar o cambiar un plan.
+
+Lectura: es una simulacion con tus supuestos; no predice ventas. Todos los clientes entran el primer mes,
+pagan mensual y no cambian de plan.
+
+Seed: 1 | Replicas: 100
+============================================================
+
+$ node oraculo.js planes --planes casos/planes-turnito-giro.csv --market-size 800 --fixed-cost 6000 --churn 0.08 --cac 90
+============================================================
+ORACULO - planes
+============================================================
+
+--- Supuestos (los dio quien ejecuta; no son datos de mercado) ---
+- Basico: precio S/ 29.00 al mes, costo S/ 8.00, lo valoran entre S/ 0.00 y S/ 35.00
+- Pro: precio S/ 69.00 al mes, costo S/ 15.00, lo valoran entre S/ 20.00 y S/ 130.00
+- Negocio: precio S/ 169.00 al mes, costo S/ 45.00, lo valoran entre S/ 30.00 y S/ 240.00
+- Clientes potenciales: 800
+- Gasto fijo al mes: S/ 6000.00
+- Clientes que se van cada mes: 8.0%
+- Plazo: 12 meses
+- Costo de conseguir cada cliente: S/ 90.00
+
+--- Quien toma cada plan ---
+- Basico: 0.0 clientes (0.0%), margen al mes S/ 0.00
+- Pro: 363.0 clientes (45.4%), margen al mes S/ 19603.08
+- Negocio: 79.0 clientes (9.9%), margen al mes S/ 9791.04
+- Ninguno: 358.0 (44.8%)
+- Utilidad del primer mes, ya restado el gasto fijo: S/ 23394.12 (entre replicas, p10 S/ 22142.00 y p90 S/ 24746.00)
+- Utilidad en 12 meses, con el gasto fijo de cada mes: S/ 120557.93
+
+--- Si quitas un plan ---
+- Sin Basico: Pro 363, Negocio 79; mes S/ 23394.12 (+S/ 0.00); 12 meses S/ 120557.93; valorando por separado, mes S/ 38793.26
+- Sin Pro: Basico 0, Negocio 269; mes S/ 27416.76 (+S/ 4022.64); 12 meses S/ 167877.66; valorando por separado, mes S/ 29081.12
+- Sin Negocio: Basico 0, Pro 442; mes S/ 17866.92 (-S/ 5527.20); 12 meses S/ 76870.00; valorando por separado, mes S/ 19081.56
+
+--- Si tu valoracion esta mal (todos los rangos a la vez) ---
+- Lo valoran 20% menos: Basico 0, Pro 317, Negocio 0; mes S/ 11122.32
+- Lo valoran 20% mas: Basico 0, Pro 314, Negocio 212; mes S/ 37282.68
+
+--- El supuesto mas fuerte del modelo ---
+Arriba se supone que quien valora mucho un plan tambien valora mucho los otros.
+Si cada cliente valorara cada plan por separado: Basico 44, Pro 355, Negocio 206; mes S/ 39570.67
+La realidad suele estar en medio: comprueba con clientes reales antes de quitar o cambiar un plan.
+
+Lectura: es una simulacion con tus supuestos; no predice ventas. Todos los clientes entran el primer mes,
+pagan mensual y no cambian de plan.
+
+Seed: 1 | Replicas: 100
+============================================================
+

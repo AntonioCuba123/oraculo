@@ -268,6 +268,42 @@ Seis meses después, la economía del barrio empeora. Patricia quiere saber qué
 
 **Informe final.** Escribe media página para el directorio con: la tasa que propones, si entran al fondo, el indicador que vigilarán cada mes, el nivel en que dejarán de prestar y el supuesto que más dudas te genera.
 
+# Caso extra. Varios planes a la vez
+
+## Turnito y sus tres planes
+
+Turnito es una app de citas y recordatorios para peluquerías y barberías. Cobra al mes por local y ofrece tres planes:
+
+| Plan | Incluye | Precio | Cuesta atender cada local | Cree que los locales lo valoran |
+|---|---|---|---|---|
+| Básico | Agenda | S/ 29 | S/ 8 | entre S/ 10 y S/ 60 |
+| Pro | Agenda y recordatorios | S/ 69 | S/ 15 | entre S/ 20 y S/ 130 |
+| Negocio | Varios locales y reportes | S/ 169 | S/ 45 | entre S/ 30 y S/ 240 |
+
+Hay 800 locales que podrían contratar. El gasto fijo es de S/ 6 000 al mes, cada mes se va el 8% de los clientes y conseguir cada uno cuesta S/ 90. Quiere mirar un año.
+
+La fundadora duda: "El Básico nos quita clientes del Pro. Eliminémoslo".
+
+Los planes ya están escritos en `casos/planes-turnito.csv` (columnas `plan,precio,costo,valor_min,valor_max`; los decimales van con punto). El comando es nuevo:
+
+| Opción de `planes` | Qué le indicas |
+|---|---|
+| `--planes ARCHIVO` | Entre 2 y 5 planes |
+| `--market-size` | Cuántos clientes potenciales hay |
+| `--fixed-cost` | El gasto fijo de cada mes. Aquí sí se resta todos los meses |
+| `--churn`, `--cac`, `--horizon` | Igual que en `precio` |
+
+Cada cliente simulado toma el plan donde más le sobra (lo que lo valora menos el precio), o ninguno. El modelo supone que quien valora mucho un plan también valora mucho los otros.
+
+**Entrega:**
+
+1. Cuántos locales toman cada plan, cuántos ninguno y cuánto queda el primer mes y en el año.
+2. Tu respuesta a la fundadora: ¿elimina el Básico?
+3. Qué plan cambiaría más el resultado si se quitara, y si tu conclusión se mantiene cuando cada plan se valora por separado.
+4. Qué preguntarías a diez peluquerías antes de decidir.
+
+**El giro.** Un competidor lanza una agenda gratis y lo que valoran el Básico cae a entre S/ 0 y S/ 35 (`casos/planes-turnito-giro.csv`). ¿Qué pasa con los clientes del Básico? ¿Ganas más o menos que antes? Explica cómo se puede perder clientes y no perder dinero.
+
 ## Tu propio negocio
 
 Escribe tu caso como los de arriba, en un párrafo. Llena la hoja de ocho puntos, arma el comando y ejecútalo. Después responde:

@@ -1,0 +1,4 @@
+plan,precio,costo,valor_min,valor_max
+Basico,29,8,10,60
+Pro,69,15,20,130
+Negocio,169,45,30,240

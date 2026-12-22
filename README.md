@@ -45,6 +45,8 @@ Hay diez casos de negocio en [EJERCICIOS.md](EJERCICIOS.md), de agro, metalmecá
 
 Las soluciones están en [SOLUCIONES.md](SOLUCIONES.md) y las salidas correctas en `salidas/ejercicios`.
 
+Hay además un caso extra sobre varios planes a la vez (Turnito), que usa el comando `planes`.
+
 ## 3. Tu negocio
 
 Abre `mi-negocio.json` con el Bloc de notas (Windows) o TextEdit (macOS), cambia los números en las dos secciones y guarda.
