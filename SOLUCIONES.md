@@ -150,7 +150,7 @@ node oraculo.js precio --min 60 --max 160 --wtp "70,180" --cost 45 --fixed-cost 
 node oraculo.js precio --min 60 --max 160 --wtp "70,180" --cost 55 --fixed-cost 4000 --market-size 150 --churn 0.05 --cac 120 --horizon 12 --runs 100
 ```
 
-El precio que más deja en el primer mes es S/ 115; mirando el año sube a S/ 125. La tabla compara todo a S/ 125.
+Los S/ 4 000 son un gasto de lanzamiento: se restan una sola vez, en el primer mes y en el año. El precio que más deja en el primer mes es S/ 115; mirando el año sube a S/ 125. La tabla compara todo a S/ 125.
 
 | Escenario | Utilidad neta del primer mes | Valor por comprador a S/ 125 | Utilidad neta del año a S/ 125 |
 |---|---|---|---|

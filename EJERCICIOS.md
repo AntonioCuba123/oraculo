@@ -43,7 +43,7 @@ Todos empiezan con `node oraculo.js` (si instalaste con npm, con `oraculo`) segu
 | `--wtp "A,B"` | Entre cuánto y cuánto crees que pagarían |
 | `--wtp-file ARCHIVO` | Respuestas reales, una por línea. Reemplaza a `--wtp` |
 | `--cost` | Cuánto cuesta cada unidad |
-| `--fixed-cost` | El gasto fijo del mes |
+| `--fixed-cost` | El gasto fijo del mes. Si usas `--churn`, la cifra del plazo lo resta una sola vez |
 | `--market-size` | Cuántos clientes potenciales hay. Cada uno compra como máximo una unidad |
 | `--umbral utilidad-minima=N` | Tu meta: utilidad mínima por cliente potencial, compre o no |
 | `--sensibilidad` | Muestra qué supuesto mueve más la utilidad |
@@ -228,7 +228,7 @@ Quiere saber qué precio habría elegido con lo que creía y cuál elegiría tom
 
 ## Caso 8. El plan de mantenimiento de Raúl
 
-Raúl instala equipos de aire acondicionado y quiere lanzar un plan mensual de mantenimiento. Atender a cada cliente le cuesta S/ 45 al mes y conseguirlo, entre visitas y publicidad, S/ 120 una sola vez. El plan le exige S/ 4 000 fijos al mes. Ve 150 clientes potenciales, cree que pagarían entre S/ 70 y S/ 180 al mes y prueba precios de S/ 60 a S/ 160. Quiere mirar un año.
+Raúl instala equipos de aire acondicionado y quiere lanzar un plan mensual de mantenimiento. Atender a cada cliente le cuesta S/ 45 al mes y conseguirlo, entre visitas y publicidad, S/ 120 una sola vez. Para lanzar el plan tiene que gastar S/ 4 000 una sola vez. Ve 150 clientes potenciales, cree que pagarían entre S/ 70 y S/ 180 al mes y prueba precios de S/ 60 a S/ 160. Quiere mirar un año.
 
 Raúl confía en perder apenas el 5% de sus clientes cada mes. Su contadora le advierte que en ese rubro se va el 15%.
 
