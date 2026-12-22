@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ORACULO//Webinar//ES
+BEGIN:VEVENT
+UID:oraculo-webinar-20270114
+DTSTAMP:20261222T000000Z
+DTSTART:20270114T230000Z
+DTEND:20270115T001500Z
+SUMMARY:Webinar: Hackea tu negocio. Antes del mercado.
+LOCATION:Zoom
+DESCRIPTION:Registro: https://us05web.zoom.us/meeting/register/_pbWkLqbRQu0Rhm2XmTzTA - Instala antes el kit: https://github.com/AntonioCuba123/oraculo
+END:VEVENT
+END:VCALENDAR

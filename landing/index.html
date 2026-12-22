@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackea tu negocio. Antes del mercado. | Webinar gratuito</title>
+<meta name="description" content="Webinar gratuito de 75 minutos: ensaya tu precio, tus costos y tus supuestos con clientes simulados antes de invertir. 14 de enero de 2027, 18:00 (hora de Perú), por Zoom.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="ORACULO">
+<meta property="og:url" content="https://oraculo-webinar.acuba0103.workers.dev/">
+<meta property="og:title" content="Hackea tu negocio. Antes del mercado.">
+<meta property="og:description" content="Webinar gratuito. Jueves 14 de enero de 2027, 18:00 (Perú), por Zoom. Ensaya tu precio antes de invertir.">
+<meta property="og:image" content="https://oraculo-webinar.acuba0103.workers.dev/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Webinar gratuito: Hackea tu negocio. Antes del mercado. 14 de enero de 2027.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hackea tu negocio. Antes del mercado.">
+<meta name="twitter:description" content="Webinar gratuito. Jueves 14 de enero de 2027, 18:00 (Perú), por Zoom. Ensaya tu precio antes de invertir.">
+<meta name="twitter:image" content="https://oraculo-webinar.acuba0103.workers.dev/vista-previa.png">
+<link rel="canonical" href="https://oraculo-webinar.acuba0103.workers.dev/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%23ff4f9a'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="barra">
+  <strong><img src="img/pulpo.webp" width="32" height="32" alt="">ORACULO <small>Business Simulation Lab / 001</small></strong>
+  <span class="cuenta" id="cuenta">14 de enero, 18:00</span>
+  <a class="boton chico" href="#inscripcion">Inscríbete gratis</a>
+  <i id="avance"></i>
+</header>
+
+<main>
+<section class="portada">
+  <div class="intro">
+    <p class="pregunta">¿A qué precio vas a vender?</p>
+    <p class="lead">¿Y qué pasa si tu costo sube, o si la gente paga menos de lo que crees?</p>
+    <p class="cinta">Se puede ensayar antes.</p>
+    <h1><span><i>&gt;_</i><b class="glitch" data-t="Hackea">Hackea</b></span> <span>tu negocio.</span> <span class="acento">Antes del mercado.</span></h1>
+    <p class="sub">Webinar gratuito + práctica con <b>ORACULO</b></p>
+    <p><a class="boton" href="#inscripcion">Inscríbete ahora &rarr;</a> <a class="enlace" href="#simulador">Pruébalo ya</a></p>
+  </div>
+  <div class="escultura" aria-hidden="true">
+    <img src="img/escultura.webp" width="451" height="695" alt="">
+    <i class="rojo"></i><i class="cian"></i>
+  </div>
+  <div class="detonador">
+    <p class="d-rotulo" id="d-rotulo">Cuenta atrás</p>
+    <div class="d-reloj" role="timer" aria-label="Tiempo que falta para el webinar">
+      <span><b id="d-dias">--</b>días</span><span><b id="d-horas">--</b>horas</span><span><b id="d-min">--</b>min</span><span><b id="d-seg">--</b>seg</span>
+    </div>
+    <p class="d-fecha">Jueves 14 de enero de 2027 · 18:00 hora de Perú</p>
+    <ul class="d-datos"><li>Por Zoom</li><li>75 minutos</li><li class="d-gratis">Gratis</li></ul>
+  </div>
+</section>
+
+<section class="ensayo" id="simulador">
+  <div class="ensayo-texto">
+    <h2>Ensáyalo antes de poner tu plata</h2>
+    <p>Mueve los controles y mira quién compra. Cada punto es un cliente potencial de un negocio inventado.</p>
+    <img class="malla" src="img/malla.webp" width="540" height="132" alt="">
+  </div>
+  <div class="simulador" aria-label="Simulador de cajas de desayuno">
+    <p class="dato">Cajas de desayuno a domicilio · caso inventado</p>
+    <canvas id="clientes" role="img" aria-label="Cada punto es un cliente potencial. Los encendidos comprarían."></canvas>
+    <div class="cifras" aria-live="polite">
+      <div><b id="compran">208</b><span>comprarían</span></div>
+      <div class="grande"><b id="utilidad">S/ 926</b><span>utilidad neta del mes</span></div>
+    </div>
+    <svg id="grafico" viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <label>Precio <output id="o-precio"></output><input id="precio" type="range" min="19" max="39" step="1" value="29"></label>
+    <div class="controles">
+      <label>Costo <output id="o-costo"></output><input id="costo" type="range" min="10" max="24" step="1" value="16"></label>
+      <label>Gasto fijo <output id="o-fijo"></output><input id="fijo" type="range" min="0" max="5000" step="100" value="2400"></label>
+      <label>Clientes <output id="o-mercado"></output><input id="mercado" type="range" min="100" max="800" step="20" value="400"></label>
+    </div>
+    <button type="button" id="mejor" class="boton hueco">Encontrar el mejor precio</button>
+    <p class="nota">Supone que pagarían entre S/ 20 y S/ 45. Es una simulación: no predice ventas.</p>
+  </div>
+</section>
+
+<section class="practica">
+  <h2>Lo que vas a practicar</h2>
+  <ol>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><b>Valida tus supuestos</b><span>Separa lo que sabes de lo que estás creyendo.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h4v7zM10 21V9h4v12zM17 21V3h4v18z"/></svg><b>Encuentra tu punto de quiebre</b><span>El alza de costos o la caída de precio que rompe tu negocio.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3M7 15h10"/></svg><b>Detecta riesgos a tiempo</b><span>Costos olvidados y mercados inflados.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Define qué comprobar primero</b><span>La prueba más barata antes de invertir.</span></li>
+  </ol>
+</section>
+
+<section class="casos" id="casos">
+  <div class="casos-cabeza">
+    <div class="diez"><h2><b>10</b> casos prácticos</h2><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C9 4 5 10 6 18c8 1 14-3 14-14zM4 21 15 9"/></svg>Agro</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Metalmec.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v10c0 4 12 4 12 0V7M3 12c0 4 12 4 12 0M15 12c8 0 8 8 0 8"/></svg>Finanzas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Consumo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18M4 17a8 8 0 0 1 16 0M12 9V6M10 6h4M3 20h18"/></svg>Servicios</li></ul></div>
+    <p>Cinco niveles. Toca una tarjeta y haz tu apuesta.</p>
+  </div>
+  <div class="pista">
+    <article><em>Nivel 1 · Consumo masivo</em><h3>La salsa de Rosa</h3><p>¿Vender más soles o ganar más?</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 1 · Agro</em><h3>La palta de Julio</h3><p>"Es solo un sol o dos".</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 2 · Servicios</em><h3>La lavandería de Nora</h3><p>Local chico o local grande.</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 2 · Agro</em><h3>La quesería de Elena</h3><p>Llega una marca grande.</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 3 · Consumo masivo</em><h3>Los chifles de tu socio</h3><p>Promete una fortuna. ¿Le crees?</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 3 · Metalmecánica</em><h3>Las rejas de Víctor</h3><p>Una soldadora nueva sobre la mesa.</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 4 · Metalmecánica</em><h3>Los soportes de Carmen</h3><p>Lo que dicen catorce cotizaciones.</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 4 · Servicios</em><h3>El plan de Raúl</h3><p>Cuánto vale que el cliente se quede.</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 5 · Finanzas</em><h3>La financiera de Patricia</h3><p>¿Cobrar lo más alto posible?</p><button type="button" class="abrir">Ver el dilema</button></article>
+    <article><em>Nivel 5 · Finanzas</em><h3>Las bodegas dejan de pagar</h3><p>¿Cuándo dejas de prestar?</p><button type="button" class="abrir">Ver el dilema</button></article>
+  </div>
+</section>
+
+<section class="dos">
+  <div>
+    <img class="foto" src="img/expositor.webp" width="720" height="720" alt="Ricardo Cuba" loading="lazy">
+    <h2>Expone Ricardo Cuba</h2>
+    <p>Builder de ORACULO, Prezzio, Finko, Rastro y Climarket. Conduce la sesión y los ejercicios en vivo.</p>
+  </div>
+  <div>
+    <h2>Llega con todo instalado</h2>
+    <p>Toma unos 10 minutos: Node.js 20 o superior y el kit de ORACULO. Funciona sin internet una vez instalado y tus números no salen de tu computadora.</p>
+    <p><a class="enlace" href="https://github.com/AntonioCuba123/oraculo#1-instala-10-minutos-antes-del-webinar">Ver los pasos de instalación</a></p>
+  </div>
+</section>
+
+<section class="inscripcion" id="inscripcion">
+  <h2>Prueba tu idea antes que el mercado</h2>
+  <p class="lead">Jueves 14 de enero de 2027, 18:00 (hora de Perú). 75 minutos por Zoom. Gratis.</p>
+  <p>
+    <a class="boton" id="zoom" hidden>Inscríbete ahora &rarr;</a>
+    <span class="boton apagado" id="pronto">Inscripciones pronto</span>
+    <a class="enlace" href="webinar.ics" download>Guardar la fecha</a>
+  </p>
+  <p class="nota">ORACULO: una herramienta abierta que simula clientes en tu computadora.<br>No predice ventas ni decide por ti. Te muestra qué pasaría si tus supuestos fueran ciertos.</p>
+</section>
+</main>
+
+<dialog id="dilema" aria-labelledby="d-titulo" data-lenis-prevent>
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">&times;</button></form>
+  <em id="d-nivel"></em>
+  <h3 id="d-titulo"></h3>
+  <p id="d-historia"></p>
+  <p id="d-pregunta"></p>
+  <div id="d-opciones"></div>
+  <div id="d-despues" aria-live="polite"></div>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="datos.js"></script>
+<script src="dilemas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
