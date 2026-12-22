@@ -249,3 +249,15 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .d-datos .d-gratis { background: var(--acento); border-color: var(--acento); color: #000; font-weight: 700; }
 @media (min-width: 75rem) { .detonador { position: absolute; right: var(--margen); bottom: 2rem; width: 30rem; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .d-rotulo::before { animation: none; } }
+
+/* Aviso: el taller se hace en la terminal */
+.consola { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: center; border-top: 2px solid var(--acento); padding-block: clamp(3rem, 7vw, 5rem); }
+.consola p { margin-bottom: 0; }
+.ventana { border: 1px solid var(--linea); background: var(--panel); }
+.ventana-barra { margin: 0; max-width: none; padding: 0.4rem 1rem; background: var(--acento); color: #000; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
+.ventana pre { margin: 0; padding: 1.25rem 1rem; font: 0.95rem/1.9 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ventana pre span { color: var(--acento); font-weight: 700; }
+.ventana i { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: var(--texto); animation: cursor 1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+@media (max-width: 60rem) { .consola { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .ventana i { animation: none; } }
