@@ -1,0 +1,30 @@
+{
+  "name": "@ricardocuba/oraculo",
+  "version": "1.0.0",
+  "description": "Simula el precio, la utilidad y los escenarios de un negocio antes de invertir",
+  "bin": {
+    "oraculo": "oraculo.js"
+  },
+  "files": [
+    "oraculo.js",
+    "desayunos.json",
+    "mi-negocio.json",
+    "motor/",
+    "datos/",
+    "salidas/",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AntonioCuba123/oraculo.git"
+  },
+  "homepage": "https://github.com/AntonioCuba123/oraculo#readme"
+}

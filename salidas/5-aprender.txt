@@ -1,0 +1,54 @@
+$ node oraculo.js aprender --preset desayunos.json --observado 29:9/40 
+============================================================
+ORACULO - aprender la disposicion a pagar
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios a predecir: 19 a 39
+- Disposicion a pagar supuesta (punto de partida): 20,45
+- Costo unitario: 16
+
+--- Resultados reales (los diste tu) ---
+- Origen: --observado
+- A S/ 29.00: 9 de 40 (23%)
+
+--- Que aprendio el modelo ---
+- Confianza en tu supuesto previo (--prior-sd): 0.5 (defecto de prezzio, no es dato tuyo)
+- Escala de la disposicion a pagar: x0.74 lo supuesto (intervalo 95%: x0.69 a x0.81)
+- Tu rango S/ 20.00 a S/ 45.00 pasa a ser aprox S/ 14.84 a S/ 33.39 (95%: S/ 13.88-S/ 31.23 hasta S/ 16.28-S/ 36.63)
+
+--- Ajuste a lo observado (que dice el modelo, despues de aprender, de cada resultado) ---
+- S/ 29.00: observado 23%; modelo 24% (95%: 8% a 45%) consistente
+
+--- Prediccion (utilidad por cliente potencial, intervalo 95%) ---
+    Precio   Compran  Intervalo     Utilidad  Intervalo                Mejor
+  S/ 19.00       78%  71% a 87%      S/ 2.35  S/ 2.13 a S/ 2.62        0%
+  S/ 20.00       73%  65% a 82%      S/ 2.92  S/ 2.62 a S/ 3.29        0%
+  S/ 21.00       68%  59% a 77%      S/ 3.38  S/ 2.95 a S/ 3.87        0%
+  S/ 22.00       62%  54% a 73%      S/ 3.72  S/ 3.22 a S/ 4.36        0%
+  S/ 23.00       57%  48% a 68%      S/ 3.96  S/ 3.36 a S/ 4.74        0%
+  S/ 24.00       51%  42% a 62%      S/ 4.10  S/ 3.36 a S/ 5.00        50%
+  S/ 25.00       46%  37% a 57%      S/ 4.13  S/ 3.30 a S/ 5.15        34%  <- mayor
+  S/ 26.00       41%  31% a 53%      S/ 4.06  S/ 3.06 a S/ 5.28        15%
+  S/ 27.00       35%  25% a 48%      S/ 3.88  S/ 2.73 a S/ 5.26        2%
+  S/ 28.00       30%  19% a 43%      S/ 3.58  S/ 2.27 a S/ 5.12        0%
+  S/ 29.00       24%  13% a 38%      S/ 3.17  S/ 1.71 a S/ 4.98        0%
+  S/ 30.00       19%  7% a 33%       S/ 2.65  S/ 1.02 a S/ 4.64        0%
+  S/ 31.00       13%  1% a 28%       S/ 2.02  S/ 0.20 a S/ 4.22        0%
+  S/ 32.00        8%  0% a 23%       S/ 1.33  S/ 0.00 a S/ 3.72        0%
+  S/ 33.00        4%  0% a 18%       S/ 0.73  S/ 0.00 a S/ 3.10        0%
+  S/ 34.00        2%  0% a 13%       S/ 0.34  S/ 0.00 a S/ 2.39        0%
+  S/ 35.00        1%  0% a 8%        S/ 0.13  S/ 0.00 a S/ 1.57        0%
+  S/ 36.00        0%  0% a 3%        S/ 0.05  S/ 0.00 a S/ 0.61        0%
+  S/ 37.00        0%  0% a 0%        S/ 0.01  S/ 0.00 a S/ 0.00        0%
+  S/ 38.00        0%  0% a 0%        S/ 0.00  S/ 0.00 a S/ 0.00        0%
+  S/ 39.00        0%  0% a 0%        S/ 0.00  S/ 0.00 a S/ 0.00        0%
+- Mejor precio entre los probados: S/ 25.00 (es el mejor en 34% de la posterior). Solo se conocen los precios probados.
+
+--- Advertencias ---
+- Solo 40 personas o cotizaciones en total (prezzio avisa por debajo de 100): la posterior es sobre todo tu supuesto previo, no lo observado.
+- Hay un solo precio observado: no se puede probar la forma de la distribucion. Agrega resultados en otros precios.
+- Compara precios con clientes sinteticos ajustados a lo observado; no predice ventas. Validar con mas datos reales.
+
+Seed: 1 | Generado: 2026-12-22
+============================================================

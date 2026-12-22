@@ -1,0 +1,8 @@
+{
+  "country": "PE",
+  "basket_stress_index": 91.94,
+  "interpretation": "eased (<95)",
+  "disclaimer": "Based on cheapest indexed staple per item — not official CPI basket.",
+  "fecha_consulta": "2026-12-22",
+  "fuente": "climarket, herramienta market_basket_stress (country=PE)"
+}

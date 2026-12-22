@@ -1,0 +1,47 @@
+{
+  "name": "prezzio",
+  "version": "2.14.0",
+  "description": "Agent-based simulator: explore price, cost, feature and retention scenarios, and the annual rate of a loan, with synthetic customers and applicants",
+  "main": "src/simulation.js",
+  "bin": {
+    "prezzio": "src/cli.js",
+    "prezzio-credit": "src/credit-cli.js",
+    "prezzio-mcp": "src/mcp.js"
+  },
+  "files": [
+    "src/",
+    "examples/",
+    "tools/anchors/",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AntonioCuba123/prezzio.git"
+  },
+  "homepage": "https://github.com/AntonioCuba123/prezzio#readme",
+  "bugs": {
+    "url": "https://github.com/AntonioCuba123/prezzio/issues"
+  },
+  "scripts": {
+    "test": "node test/test.js && node test/credit.test.js && node test/credit-repeat.test.js && node test/icp.test.js && node test/rules.test.js && node test/mcp.test.js && node test/style.test.js && node test/practice.test.js && node test/structure.test.js && node test/credit-b2b.test.js && node test/stress.test.js && node test/credit-stress-example.test.js && node test/losses.test.js && node test/calibrate.test.js && node test/credit-hybrid.test.js && node test/cli-errors.test.js && node test/cli-help.test.js && node test/cli-flags.test.js && node test/cli-ascii.test.js && node test/churn-slope.test.js && node test/credit-timing.test.js && node test/mcp-lifetime.test.js && node test/credit-stress-keys.test.js && node test/credit-sample.test.js && node test/mcp-credit.test.js && node test/bottom-line.test.js && node test/seasons.test.js && node test/rival.test.js && node test/castellano.test.js && node test/mcp-es.test.js && node test/per-run.test.js",
+    "start": "node examples/price-validation.js"
+  },
+  "keywords": [
+    "agent-based-modeling",
+    "startup-validation",
+    "product-market-fit",
+    "simulation",
+    "startup",
+    "interest-rate",
+    "credit"
+  ],
+  "author": "Sinapsis Innovadora",
+  "license": "MIT",
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

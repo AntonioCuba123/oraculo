@@ -1,0 +1,68 @@
+$ node oraculo.js precio --preset desayunos.json --umbral utilidad-minima=6 --sensibilidad --delta 20 
+============================================================
+ORACULO - precio optimo
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Origen: preset desayunos.json (min, max, wtp, cost, fixed-cost, market-size, runs)
+- Rango de precios probado: 19 a 39
+- Disposicion a pagar (WTP): 20,45
+- Costo unitario: 16
+- Costo fijo: S/ 2400.00
+- Clientes potenciales: 400
+
+--- Resultados de la simulacion (prezzio) ---
+- Precio que maximiza ingreso: S/ 23.00 (compran 88.3%)
+- Precio que maximiza utilidad: S/ 32.00 (compran 52.0%)
+  Utilidad esperada por cliente: S/ 8.31
+  Rango p10-p90 de la utilidad: S/ 6.40 a S/ 10.13
+- Meseta de utilidad: S/ 29.00 a S/ 32.00
+
+--- Costo fijo y recurrencia (supuestos tuyos, opcionales) ---
+En el precio que maximiza la utilidad (S/ 32.00):
+- Punto de equilibrio: 150 unidades para cubrir el costo fijo
+- Compradores esperados: 207.9 de 400 clientes potenciales
+- Utilidad neta esperada: S/ 925.87 (utilidad por cliente x clientes potenciales - costo fijo)
+- Cubre el costo fijo; lo cubre en 93.0% de las cohortes simuladas
+Lectura: son resultados de la simulacion con tus supuestos; no predicen ventas. El umbral, la sensibilidad, el cruce y los escenarios de este reporte usan la utilidad por cliente del primer periodo, sin costo fijo ni recurrencia.
+
+--- Probabilidades entre replicas (100 replicas, mismos supuestos) ---
+- Utilidad positiva con el precio optimo (S/ 32.00): 100% de las replicas
+- El precio optimo es el mejor punto en 18% de las replicas (en las demas ganaba otro punto del rango)
+- Cumple tu umbral en 93% de las replicas
+Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sobre tus supuestos ni lo que pasaria en la realidad.
+
+--- Sensibilidad (cada supuesto movido -20% y +20%, el resto fijo) ---
+Base: utilidad S/ 8.31, precio optimo 32.0
+Supuesto  -20%              +20%              Efecto en utilidad
+wtp       S/ 4.99 (-40%)    S/ 11.86 (+43%)   S/ 6.87  <- mayor
+cost      S/ 10.20 (+23%)   S/ 6.65 (-20%)    S/ 3.55
+Optimo en -20% / +20% por supuesto: wtp 26.0 / 35.0; cost 28.0 / 32.0
+Lectura: ordena los supuestos por cuanto mueven la utilidad. No mide incertidumbre real ni dice cual valor usar.
+
+--- Umbral de decision (lo definiste tu) ---
+- Condicion: utilidad de al menos 6
+- Utilidad en el optimo: S/ 8.31 (margen S/ 2.31)
+- Resultado: CUMPLE
+Lectura: compara el optimo de una simulacion con tu condicion. No es un nivel de confianza ni una recomendacion.
+
+--- Contexto de mercado real (no altera la simulacion) ---
+- Basket Stress Index PE (climarket): 91.94 - alivio (canasta mas barata que hace 30 dias) [snapshot]
+  Consultado el 2026-12-22 (hace 0 dias). Based on cheapest indexed staple per item — not official CPI basket.
+- Tasa de referencia BCRP: 4.5% al 2026-12-02 (+0.3 pp vs hace 12 meses) [local]
+- Inflacion Lima: 0.6% mensual (2026-10), 5.3% a 12 meses (2026-10; +3.9 pp vs hace 12 meses) [local]
+- Cobre (Banco Mundial): 13109 USD/t en 2026-11 (+21.2% vs hace 12 meses) [local]
+- Brecha regional vs Lima: no disponible (climarket solo da el BSI nacional en esta consulta)
+
+--- Fuentes (citas sugeridas por finko) ---
+- Tasa de referencia de la política monetaria - BCRP (%), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:25:52+00:00.
+- Inflación Lima Metropolitana (variación % mensual), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:18+00:00.
+- Inflación Lima Metropolitana (variación % 12 meses), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:26+00:00.
+- Precio mundial del cobre, fuente worldbank_pink_sheet; copia local de finko-publico generada el 2026-12-03T02:27:45+00:00.
+
+--- Advertencias ---
+- Hay datos de finko en modo local: pueden estar desactualizados (ver la fecha de cada dato).
+- La simulacion compara escenarios con clientes sinteticos; no predice ventas ni defaults. Validar con datos reales.
+
+Seed: 1 | Runs: 100 | Generado: 2026-12-22
+============================================================

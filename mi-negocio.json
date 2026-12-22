@@ -1,0 +1,18 @@
+{
+  "precio": {
+    "min": 19,
+    "max": 39,
+    "wtp": "20,45",
+    "cost": 16,
+    "fixed-cost": 2400,
+    "market-size": 400,
+    "runs": 100
+  },
+  "aprender": {
+    "min": 19,
+    "max": 39,
+    "wtp": "20,45",
+    "cost": 16,
+    "step": 1
+  }
+}
