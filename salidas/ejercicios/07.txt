@@ -1,0 +1,216 @@
+$ node oraculo.js precio --min 300 --max 600 --wtp "350,550" --cost 260 --runs 100
+============================================================
+ORACULO - precio optimo
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios probado: 300 a 600
+- Disposicion a pagar (WTP): 350,550
+- Costo unitario: 260
+
+--- Resultados de la simulacion (prezzio) ---
+- Precio que maximiza ingreso: S/ 345.00 (compran 100.0%)
+- Precio que maximiza utilidad: S/ 390.00 (compran 80.2%)
+  Utilidad esperada por cliente: S/ 104.22
+  Rango p10-p90 de la utilidad: S/ 91.00 a S/ 117.00
+- Meseta de utilidad: S/ 390.00 a S/ 420.00
+
+--- Probabilidades entre replicas (100 replicas, mismos supuestos) ---
+- Utilidad positiva con el precio optimo (S/ 390.00): 100% de las replicas
+- El precio optimo es el mejor punto en 21% de las replicas (en las demas ganaba otro punto del rango)
+Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sobre tus supuestos ni lo que pasaria en la realidad.
+
+--- Contexto de mercado real (no altera la simulacion) ---
+- Basket Stress Index PE (climarket): 91.94 - alivio (canasta mas barata que hace 30 dias) [snapshot]
+  Consultado el 2026-12-22 (hace 0 dias). Based on cheapest indexed staple per item — not official CPI basket.
+- Tasa de referencia BCRP: 4.5% al 2026-12-02 (+0.3 pp vs hace 12 meses) [local]
+- Inflacion Lima: 0.6% mensual (2026-10), 5.3% a 12 meses (2026-10; +3.9 pp vs hace 12 meses) [local]
+- Cobre (Banco Mundial): 13109 USD/t en 2026-11 (+21.2% vs hace 12 meses) [local]
+- Brecha regional vs Lima: no disponible (climarket solo da el BSI nacional en esta consulta)
+
+--- Fuentes (citas sugeridas por finko) ---
+- Tasa de referencia de la política monetaria - BCRP (%), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:25:52+00:00.
+- Inflación Lima Metropolitana (variación % mensual), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:18+00:00.
+- Inflación Lima Metropolitana (variación % 12 meses), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:26+00:00.
+- Precio mundial del cobre, fuente worldbank_pink_sheet; copia local de finko-publico generada el 2026-12-03T02:27:45+00:00.
+
+--- Advertencias ---
+- Hay datos de finko en modo local: pueden estar desactualizados (ver la fecha de cada dato).
+- La simulacion compara escenarios con clientes sinteticos; no predice ventas ni defaults. Validar con datos reales.
+
+Seed: 1 | Runs: 100 | Generado: 2026-12-22
+============================================================
+
+$ node oraculo.js aprender --min 300 --max 600 --wtp "350,550" --cost 260 --cotizaciones casos/cotizaciones-soportes.csv --step 10
+============================================================
+ORACULO - aprender la disposicion a pagar
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios a predecir: 300 a 600
+- Disposicion a pagar supuesta (punto de partida): 350,550
+- Costo unitario: 260
+
+--- Resultados reales (los diste tu) ---
+- Origen: cotizaciones de casos/cotizaciones-soportes.csv: 5 ganadas, 9 perdidas
+- A S/ 360.00: 1 de 1 (100%)
+- A S/ 370.00: 1 de 1 (100%)
+- A S/ 380.00: 1 de 1 (100%)
+- A S/ 390.00: 0 de 1 (0%)
+- A S/ 400.00: 1 de 2 (50%)
+- A S/ 420.00: 1 de 2 (50%)
+- A S/ 440.00: 0 de 1 (0%)
+- A S/ 450.00: 0 de 1 (0%)
+- A S/ 460.00: 0 de 1 (0%)
+- A S/ 480.00: 0 de 1 (0%)
+- A S/ 500.00: 0 de 1 (0%)
+- A S/ 520.00: 0 de 1 (0%)
+
+--- Que aprendio el modelo ---
+- Confianza en tu supuesto previo (--prior-sd): 0.5 (defecto de prezzio, no es dato tuyo)
+- Escala de la disposicion a pagar: x0.88 lo supuesto (intervalo 95%: x0.80 a x0.98)
+- Tu rango S/ 350.00 a S/ 550.00 pasa a ser aprox S/ 306.60 a S/ 481.80 (95%: S/ 278.25-S/ 437.25 hasta S/ 343.00-S/ 539.00)
+
+--- Ajuste a lo observado (que dice el modelo, despues de aprender, de cada resultado) ---
+- S/ 360.00: observado 100%; modelo 70% (95%: 0% a 100%) consistente
+- S/ 370.00: observado 100%; modelo 64% (95%: 0% a 100%) consistente
+- S/ 380.00: observado 100%; modelo 58% (95%: 0% a 100%) consistente
+- S/ 390.00: observado 0%; modelo 53% (95%: 0% a 100%) consistente
+- S/ 400.00: observado 50%; modelo 47% (95%: 0% a 100%) consistente
+- S/ 420.00: observado 50%; modelo 36% (95%: 0% a 100%) consistente
+- S/ 440.00: observado 0%; modelo 24% (95%: 0% a 100%) consistente
+- S/ 450.00: observado 0%; modelo 19% (95%: 0% a 100%) consistente
+- S/ 460.00: observado 0%; modelo 14% (95%: 0% a 100%) consistente
+- S/ 480.00: observado 0%; modelo 7% (95%: 0% a 100%) consistente
+- S/ 500.00: observado 0%; modelo 2% (95%: 0% a 0%) consistente
+- S/ 520.00: observado 0%; modelo 1% (95%: 0% a 0%) consistente
+
+--- Prediccion (utilidad por cliente potencial, intervalo 95%) ---
+    Precio   Compran  Intervalo     Utilidad  Intervalo                Mejor
+ S/ 300.00       98%  87% a 100%    S/ 39.15  S/ 34.79 a S/ 40.00      0%
+ S/ 310.00       95%  81% a 100%    S/ 47.56  S/ 40.35 a S/ 50.00      0%
+ S/ 320.00       91%  74% a 100%    S/ 54.72  S/ 44.62 a S/ 60.00      0%
+ S/ 330.00       86%  68% a 100%    S/ 60.49  S/ 47.79 a S/ 70.00      0%
+ S/ 340.00       81%  62% a 100%    S/ 64.90  S/ 49.22 a S/ 80.00      0%
+ S/ 350.00       76%  55% a 97%     S/ 68.01  S/ 49.81 a S/ 87.10      14%
+ S/ 360.00       70%  49% a 92%     S/ 69.90  S/ 49.16 a S/ 91.66      30%
+ S/ 370.00       64%  43% a 87%     S/ 70.58  S/ 46.97 a S/ 95.53      25%  <- mayor
+ S/ 380.00       58%  37% a 82%     S/ 70.13  S/ 44.51 a S/ 98.07      15%
+ S/ 390.00       53%  30% a 77%     S/ 68.54  S/ 39.62 a S/ 99.64      11%
+ S/ 400.00       47%  24% a 72%     S/ 65.86  S/ 33.55 a S/ 100.41     4%
+ S/ 410.00       41%  18% a 67%     S/ 62.00  S/ 26.67 a S/ 99.82      2%
+ S/ 420.00       36%  11% a 61%     S/ 56.96  S/ 17.65 a S/ 97.64      0%
+ S/ 430.00       30%  5% a 56%      S/ 50.79  S/ 8.02 a S/ 94.80       0%
+ S/ 440.00       24%  0% a 51%      S/ 43.64  S/ 0.01 a S/ 92.32       0%
+ S/ 450.00       19%  0% a 46%      S/ 35.88  S/ 0.01 a S/ 87.31       0%
+ S/ 460.00       14%  0% a 41%      S/ 28.11  S/ 0.01 a S/ 81.68       0%
+ S/ 470.00       10%  0% a 36%      S/ 20.91  S/ 0.01 a S/ 75.60       0%
+ S/ 480.00        7%  0% a 31%      S/ 14.68  S/ 0.01 a S/ 67.49       0%
+ S/ 490.00        4%  0% a 26%       S/ 9.71  S/ 0.01 a S/ 58.97       0%
+ S/ 500.00        2%  0% a 20%       S/ 5.98  S/ 0.01 a S/ 49.00       0%
+ S/ 510.00        1%  0% a 15%       S/ 3.52  S/ 0.02 a S/ 38.42       0%
+ S/ 520.00        1%  0% a 10%       S/ 1.91  S/ 0.02 a S/ 25.62       0%
+ S/ 530.00        0%  0% a 5%        S/ 0.98  S/ 0.02 a S/ 12.67       0%
+ S/ 540.00        0%  0% a 0%        S/ 0.47  S/ 0.02 a S/ 0.02        0%
+ S/ 550.00        0%  0% a 0%        S/ 0.21  S/ 0.02 a S/ 0.02        0%
+ S/ 560.00        0%  0% a 0%        S/ 0.09  S/ 0.02 a S/ 0.02        0%
+ S/ 570.00        0%  0% a 0%        S/ 0.04  S/ 0.02 a S/ 0.02        0%
+ S/ 580.00        0%  0% a 0%        S/ 0.03  S/ 0.02 a S/ 0.02        0%
+ S/ 590.00        0%  0% a 0%        S/ 0.02  S/ 0.02 a S/ 0.02        0%
+ S/ 600.00        0%  0% a 0%        S/ 0.02  S/ 0.02 a S/ 0.02        0%
+- Mejor precio entre los probados: S/ 370.00 (es el mejor en 25% de la posterior). Solo se conocen los precios probados.
+
+--- Advertencias ---
+- Solo 14 personas o cotizaciones en total (prezzio avisa por debajo de 100): la posterior es sobre todo tu supuesto previo, no lo observado.
+- Las cotizaciones solo incluyen a quienes pidieron cotizacion, y el precio cotizado puede cubrir alcances distintos: no es una muestra de todos tus clientes posibles. Usa el precio al que se cerro o rechazo.
+- Compara precios con clientes sinteticos ajustados a lo observado; no predice ventas. Validar con mas datos reales.
+
+Seed: 1 | Generado: 2026-12-22
+============================================================
+
+$ node oraculo.js aprender --min 300 --max 600 --wtp "350,550" --cost 290 --cotizaciones casos/cotizaciones-soportes.csv --step 10
+============================================================
+ORACULO - aprender la disposicion a pagar
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios a predecir: 300 a 600
+- Disposicion a pagar supuesta (punto de partida): 350,550
+- Costo unitario: 290
+
+--- Resultados reales (los diste tu) ---
+- Origen: cotizaciones de casos/cotizaciones-soportes.csv: 5 ganadas, 9 perdidas
+- A S/ 360.00: 1 de 1 (100%)
+- A S/ 370.00: 1 de 1 (100%)
+- A S/ 380.00: 1 de 1 (100%)
+- A S/ 390.00: 0 de 1 (0%)
+- A S/ 400.00: 1 de 2 (50%)
+- A S/ 420.00: 1 de 2 (50%)
+- A S/ 440.00: 0 de 1 (0%)
+- A S/ 450.00: 0 de 1 (0%)
+- A S/ 460.00: 0 de 1 (0%)
+- A S/ 480.00: 0 de 1 (0%)
+- A S/ 500.00: 0 de 1 (0%)
+- A S/ 520.00: 0 de 1 (0%)
+
+--- Que aprendio el modelo ---
+- Confianza en tu supuesto previo (--prior-sd): 0.5 (defecto de prezzio, no es dato tuyo)
+- Escala de la disposicion a pagar: x0.88 lo supuesto (intervalo 95%: x0.80 a x0.98)
+- Tu rango S/ 350.00 a S/ 550.00 pasa a ser aprox S/ 306.60 a S/ 481.80 (95%: S/ 278.25-S/ 437.25 hasta S/ 343.00-S/ 539.00)
+
+--- Ajuste a lo observado (que dice el modelo, despues de aprender, de cada resultado) ---
+- S/ 360.00: observado 100%; modelo 70% (95%: 0% a 100%) consistente
+- S/ 370.00: observado 100%; modelo 64% (95%: 0% a 100%) consistente
+- S/ 380.00: observado 100%; modelo 58% (95%: 0% a 100%) consistente
+- S/ 390.00: observado 0%; modelo 53% (95%: 0% a 100%) consistente
+- S/ 400.00: observado 50%; modelo 47% (95%: 0% a 100%) consistente
+- S/ 420.00: observado 50%; modelo 36% (95%: 0% a 100%) consistente
+- S/ 440.00: observado 0%; modelo 24% (95%: 0% a 100%) consistente
+- S/ 450.00: observado 0%; modelo 19% (95%: 0% a 100%) consistente
+- S/ 460.00: observado 0%; modelo 14% (95%: 0% a 100%) consistente
+- S/ 480.00: observado 0%; modelo 7% (95%: 0% a 100%) consistente
+- S/ 500.00: observado 0%; modelo 2% (95%: 0% a 0%) consistente
+- S/ 520.00: observado 0%; modelo 1% (95%: 0% a 0%) consistente
+
+--- Prediccion (utilidad por cliente potencial, intervalo 95%) ---
+    Precio   Compran  Intervalo     Utilidad  Intervalo                Mejor
+ S/ 300.00       98%  87% a 100%     S/ 9.79  S/ 8.70 a S/ 10.00       0%
+ S/ 310.00       95%  81% a 100%    S/ 19.02  S/ 16.14 a S/ 20.00      0%
+ S/ 320.00       91%  74% a 100%    S/ 27.36  S/ 22.31 a S/ 30.00      0%
+ S/ 330.00       86%  68% a 100%    S/ 34.57  S/ 27.31 a S/ 40.00      0%
+ S/ 340.00       81%  62% a 100%    S/ 40.56  S/ 30.76 a S/ 50.00      0%
+ S/ 350.00       76%  55% a 97%     S/ 45.34  S/ 33.21 a S/ 58.07      0%
+ S/ 360.00       70%  49% a 92%     S/ 48.93  S/ 34.41 a S/ 64.16      5%
+ S/ 370.00       64%  43% a 87%     S/ 51.33  S/ 34.16 a S/ 69.48      15%
+ S/ 380.00       58%  37% a 82%     S/ 52.60  S/ 33.38 a S/ 73.55      24%
+ S/ 390.00       53%  30% a 77%     S/ 52.72  S/ 30.48 a S/ 76.65      27%  <- mayor
+ S/ 400.00       47%  24% a 72%     S/ 51.75  S/ 26.36 a S/ 78.89      24%
+ S/ 410.00       41%  18% a 67%     S/ 49.60  S/ 21.33 a S/ 79.86      4%
+ S/ 420.00       36%  11% a 61%     S/ 46.28  S/ 14.34 a S/ 79.33      1%
+ S/ 430.00       30%  5% a 56%      S/ 41.83  S/ 6.61 a S/ 78.07       0%
+ S/ 440.00       24%  0% a 51%      S/ 36.37  S/ 0.01 a S/ 76.93       0%
+ S/ 450.00       19%  0% a 46%      S/ 30.22  S/ 0.01 a S/ 73.52       0%
+ S/ 460.00       14%  0% a 41%      S/ 23.89  S/ 0.01 a S/ 69.43       0%
+ S/ 470.00       10%  0% a 36%      S/ 17.92  S/ 0.01 a S/ 64.80       0%
+ S/ 480.00        7%  0% a 31%      S/ 12.68  S/ 0.01 a S/ 58.29       0%
+ S/ 490.00        4%  0% a 26%       S/ 8.44  S/ 0.01 a S/ 51.28       0%
+ S/ 500.00        2%  0% a 20%       S/ 5.23  S/ 0.01 a S/ 42.87       0%
+ S/ 510.00        1%  0% a 15%       S/ 3.09  S/ 0.01 a S/ 33.81       0%
+ S/ 520.00        1%  0% a 10%       S/ 1.69  S/ 0.01 a S/ 22.67       0%
+ S/ 530.00        0%  0% a 5%        S/ 0.87  S/ 0.01 a S/ 11.26       0%
+ S/ 540.00        0%  0% a 0%        S/ 0.42  S/ 0.02 a S/ 0.02        0%
+ S/ 550.00        0%  0% a 0%        S/ 0.19  S/ 0.02 a S/ 0.02        0%
+ S/ 560.00        0%  0% a 0%        S/ 0.08  S/ 0.02 a S/ 0.02        0%
+ S/ 570.00        0%  0% a 0%        S/ 0.04  S/ 0.02 a S/ 0.02        0%
+ S/ 580.00        0%  0% a 0%        S/ 0.02  S/ 0.02 a S/ 0.02        0%
+ S/ 590.00        0%  0% a 0%        S/ 0.02  S/ 0.02 a S/ 0.02        0%
+ S/ 600.00        0%  0% a 0%        S/ 0.02  S/ 0.02 a S/ 0.02        0%
+- Mejor precio entre los probados: S/ 390.00 (es el mejor en 27% de la posterior). Solo se conocen los precios probados.
+
+--- Advertencias ---
+- Solo 14 personas o cotizaciones en total (prezzio avisa por debajo de 100): la posterior es sobre todo tu supuesto previo, no lo observado.
+- Las cotizaciones solo incluyen a quienes pidieron cotizacion, y el precio cotizado puede cubrir alcances distintos: no es una muestra de todos tus clientes posibles. Usa el precio al que se cerro o rechazo.
+- Compara precios con clientes sinteticos ajustados a lo observado; no predice ventas. Validar con mas datos reales.
+
+Seed: 1 | Generado: 2026-12-22
+============================================================

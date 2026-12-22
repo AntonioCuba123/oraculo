@@ -1,0 +1,61 @@
+$ node oraculo.js tasa --min 20 --max 90 --funding 14 --lgd 0.5 --rmax "30,90" --pd 8 --runs 100
+============================================================
+ORACULO - tasa optima
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de tasas probado: 20% a 90%
+- Costo de fondos: 14% anual
+- LGD: 0.5
+- PD: 8%
+- Tasas que aceptan los postulantes (rmax): 30% a 90%
+
+--- Parametros del modelo (no son supuestos de negocio obligatorios) ---
+- Monto del prestamo: S/ 5000.00 [defecto de prezzio, no es dato tuyo]
+- Plazo (cuotas mensuales): 24 meses [defecto de prezzio, no es dato tuyo]
+- Costo operativo por prestamo: S/ 80.00 [defecto de prezzio, no es dato tuyo]
+- Seleccion adversa, rho (0 a 1: cuanto va junto mayor riesgo con mayor tolerancia a la tasa): 0.5 [defecto de prezzio, no es dato tuyo]
+- Dispersion de la PD entre postulantes: 0.8 [defecto de prezzio, no es dato tuyo]
+- Alza relativa de la PD por cada +10 puntos de tasa sobre la tasa de referencia: 0.15 [defecto de prezzio, no es dato tuyo]
+- Tasa a la que se observa tu PD: 30% [fijo en prezzio]
+- Politica de aprobacion: aprueba a todos los postulantes [fijo en prezzio]
+- Postulantes simulados por replica: 2000 [fijo en prezzio]
+- Clientes que vuelven a pedir otro prestamo: ninguno [fijo en prezzio]
+- Prepago anual: ninguno [fijo en prezzio]
+- Descuento de flujos en el tiempo: ninguno [fijo en prezzio]
+Aviso: los marcados "defecto de prezzio" son supuestos del simulador, no datos de tu cartera, y cambian la utilidad en soles. Dalos con --amount, --term, --opex, --rho, --pd-sigma y --pd-sensitivity, o en el preset.
+
+--- Resultados de la simulacion (prezzio) ---
+- Tasa que maximiza utilidad: 53.0%
+  Aceptacion (take-up): 61.8% | PD efectiva: 18.1%
+  Utilidad por postulante: S/ 883.07
+  (interes S/ 1704.46, fondeo -S/ 457.57, perdida -S/ 314.41, opex -S/ 49.41)
+- Modelo rentable: si
+
+--- Probabilidades entre replicas (100 replicas, mismos supuestos) ---
+- Utilidad positiva con la tasa optima (53.0%): 100% de las replicas
+- La tasa optima es el mejor punto en 23% de las replicas (en las demas ganaba otro punto del rango)
+Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sobre tus supuestos ni lo que pasaria en la realidad.
+
+--- Contexto de mercado real (no altera la simulacion) ---
+- Basket Stress Index PE (climarket): 91.94 - alivio (canasta mas barata que hace 30 dias) [snapshot]
+  Consultado el 2026-12-22 (hace 0 dias). Based on cheapest indexed staple per item — not official CPI basket.
+- Tasa de referencia BCRP: 4.5% al 2026-12-02 (+0.3 pp vs hace 12 meses) [local]
+- Inflacion Lima: 0.6% mensual (2026-10), 5.3% a 12 meses (2026-10; +3.9 pp vs hace 12 meses) [local]
+- Cobre (Banco Mundial): 13109 USD/t en 2026-11 (+21.2% vs hace 12 meses) [local]
+- Brecha regional vs Lima: no disponible (climarket solo da el BSI nacional en esta consulta)
+- Comparar: tu costo de fondos supuesto es 14%; la tasa de referencia BCRP es 4.5%. No son lo mismo: el costo de fondos de tu entidad lo defines tu.
+
+--- Fuentes (citas sugeridas por finko) ---
+- Tasa de referencia de la política monetaria - BCRP (%), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:25:52+00:00.
+- Inflación Lima Metropolitana (variación % mensual), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:18+00:00.
+- Inflación Lima Metropolitana (variación % 12 meses), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:26+00:00.
+- Precio mundial del cobre, fuente worldbank_pink_sheet; copia local de finko-publico generada el 2026-12-03T02:27:45+00:00.
+
+--- Advertencias ---
+- 6 parametro(s) del modelo usan el valor por defecto de prezzio, no un dato tuyo (ver "Parametros del modelo").
+- Hay datos de finko en modo local: pueden estar desactualizados (ver la fecha de cada dato).
+- La simulacion compara escenarios con clientes sinteticos; no predice ventas ni defaults. Validar con datos reales.
+
+Seed: 1 | Runs: 100 | Generado: 2026-12-22
+============================================================

@@ -39,59 +39,21 @@ Si termina en `LISTO: ORACULO funciona en tu computadora.`, ya estás.
 
 Los ejemplos que siguen usan la opción A. Con la opción B, cambia `node oraculo.js` por `oraculo`.
 
-## 2. El caso: cajas de desayuno a domicilio
+## 2. Ejercicios
 
-**Los números son inventados para practicar.** Alguien evalúa lanzar cajas de desayuno:
+Hay diez casos de negocio en [EJERCICIOS.md](EJERCICIOS.md), de agro, metalmecánica, finanzas, consumo masivo y servicios, con números inventados, en cinco niveles de dificultad. En cada uno identificas la decisión, los datos y los supuestos, armas el comando con la guía y lo ejecutas.
 
-| Supuesto | Valor | En `desayunos.json` |
-|---|---|---|
-| Lo que pagarían los clientes | entre S/ 20 y S/ 45 | `wtp` |
-| Costo de cada caja, con envío | S/ 16 | `cost` |
-| Gasto fijo del primer mes | S/ 2 400 | `fixed-cost` |
-| Clientes potenciales | 400 | `market-size` |
-| Precios que quiere probar | de S/ 19 a S/ 39 | `min`, `max` |
+Las soluciones están en [SOLUCIONES.md](SOLUCIONES.md) y las salidas correctas en `salidas/ejercicios`.
 
-La pregunta: **¿pone su plata o todavía no?**
+## 3. Tu negocio
 
-## 3. Ejercicio
-
-**A. Corre el caso.**
-
-```
-node oraculo.js precio --preset desayunos.json --actual 29
-```
-
-Busca tres líneas: el precio que maximiza la utilidad, los compradores esperados y la utilidad neta esperada.
-
-**B. Ponle una meta.** Para cubrir S/ 2 400 con 400 clientes potenciales, cada uno debe dejar S/ 6 en promedio (2 400 ÷ 400), compre o no.
-
-```
-node oraculo.js precio --preset desayunos.json --umbral utilidad-minima=6 --escenarios --delta 20
-```
-
-`--escenarios --delta 20` mueve tus supuestos 20% en contra y 20% a favor.
-
-**C. Rompe un supuesto.** ¿Y si la caja cuesta S/ 19 y no S/ 16? Anota tu respuesta antes de correrlo.
-
-```
-node oraculo.js precio --preset desayunos.json --cost 19 --umbral utilidad-minima=6
-```
-
-**D. Trae un dato real.** Imagina que ofreciste la caja a S/ 29 a 40 personas y compraron 9.
-
-```
-node oraculo.js aprender --preset desayunos.json --observado "29:9/40"
-```
-
-**E. Tu negocio.** Abre `mi-negocio.json` con el Bloc de notas (Windows) o TextEdit (macOS), cambia los números en las dos secciones y guarda.
+Abre `mi-negocio.json` con el Bloc de notas (Windows) o TextEdit (macOS), cambia los números en las dos secciones y guarda.
 
 ```
 node oraculo.js precio --preset mi-negocio.json --umbral utilidad-minima=TU_META
 ```
 
 `TU_META` es tu gasto fijo dividido entre tus clientes potenciales. Si instalaste con npm, crea tu propio archivo `mi-negocio.json` en la carpeta donde estás y copia ahí el contenido de la sección 5.
-
-Las salidas correctas del caso están en la carpeta `salidas`.
 
 ## 4. Si algo falla
 
@@ -105,7 +67,7 @@ Las salidas correctas del caso están en la carpeta `salidas`.
 | `no es un JSON valido` | Sobra o falta una coma o una comilla en tu archivo. Vuelve a copiar el de la sección 5 |
 | Un error sobre `--actual` | Debe ser uno de los precios probados. Con `min` 19 y `max` 39 son los enteros; en otro rango, quita `--actual` |
 
-**Sin poder instalar:** sigue el ejercicio con los archivos de la carpeta `salidas`.
+**Sin poder instalar:** sigue los ejercicios con los archivos de la carpeta `salidas`.
 
 ## 5. Contenido de `mi-negocio.json`
 

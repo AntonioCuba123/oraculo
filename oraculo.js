@@ -32,10 +32,12 @@ async function verificar() {
 
 const args = process.argv.slice(2);
 
-// Un caso incluido (desayunos.json, mi-negocio.json) se encuentra aunque ejecutes desde otra carpeta.
-const i = args.indexOf('--preset');
-if (i >= 0 && args[i + 1] && !fs.existsSync(args[i + 1]) && fs.existsSync(path.join(__dirname, args[i + 1]))) {
-  args[i + 1] = path.join(__dirname, args[i + 1]);
+// Un archivo incluido (casos/, mi-negocio.json) se encuentra aunque ejecutes desde otra carpeta.
+for (const opcion of ['--preset', '--wtp-file', '--cotizaciones']) {
+  const i = args.indexOf(opcion);
+  if (i >= 0 && args[i + 1] && !fs.existsSync(args[i + 1]) && fs.existsSync(path.join(__dirname, args[i + 1]))) {
+    args[i + 1] = path.join(__dirname, args[i + 1]);
+  }
 }
 
 // Datos guardados por defecto: todos ven lo mismo y nada depende de la red.

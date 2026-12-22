@@ -1,0 +1,181 @@
+$ node oraculo.js precio --min 18 --max 36 --wtp "20,34" --cost 16 --fixed-cost 2500 --market-size 500 --umbral utilidad-minima=5 --runs 100
+============================================================
+ORACULO - precio optimo
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios probado: 18 a 36
+- Disposicion a pagar (WTP): 20,34
+- Costo unitario: 16
+- Costo fijo: S/ 2500.00
+- Clientes potenciales: 500
+
+--- Resultados de la simulacion (prezzio) ---
+- Precio que maximiza ingreso: S/ 19.80 (compran 100.0%)
+- Precio que maximiza utilidad: S/ 25.20 (compran 61.8%)
+  Utilidad esperada por cliente: S/ 5.68
+  Rango p10-p90 de la utilidad: S/ 4.60 a S/ 6.75
+- Meseta de utilidad: S/ 24.30 a S/ 26.10
+
+--- Costo fijo y recurrencia (supuestos tuyos, opcionales) ---
+En el precio que maximiza la utilidad (S/ 25.20):
+- Punto de equilibrio: 272 unidades para cubrir el costo fijo
+- Compradores esperados: 308.8 de 500 clientes potenciales
+- Utilidad neta esperada: S/ 341.27 (utilidad por cliente x clientes potenciales - costo fijo)
+- Cubre el costo fijo; lo cubre en 76.0% de las cohortes simuladas
+Lectura: son resultados de la simulacion con tus supuestos; no predicen ventas. El umbral, la sensibilidad, el cruce y los escenarios de este reporte usan la utilidad por cliente del primer periodo, sin costo fijo ni recurrencia.
+
+--- Probabilidades entre replicas (100 replicas, mismos supuestos) ---
+- Utilidad positiva con el precio optimo (S/ 25.20): 100% de las replicas
+- El precio optimo es el mejor punto en 20% de las replicas (en las demas ganaba otro punto del rango)
+- Cumple tu umbral en 76% de las replicas
+Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sobre tus supuestos ni lo que pasaria en la realidad.
+
+--- Umbral de decision (lo definiste tu) ---
+- Condicion: utilidad de al menos 5
+- Utilidad en el optimo: S/ 5.68 (margen S/ 0.68)
+- Resultado: CUMPLE
+Lectura: compara el optimo de una simulacion con tu condicion. No es un nivel de confianza ni una recomendacion.
+
+--- Contexto de mercado real (no altera la simulacion) ---
+- Basket Stress Index PE (climarket): 91.94 - alivio (canasta mas barata que hace 30 dias) [snapshot]
+  Consultado el 2026-12-22 (hace 0 dias). Based on cheapest indexed staple per item — not official CPI basket.
+- Tasa de referencia BCRP: 4.5% al 2026-12-02 (+0.3 pp vs hace 12 meses) [local]
+- Inflacion Lima: 0.6% mensual (2026-10), 5.3% a 12 meses (2026-10; +3.9 pp vs hace 12 meses) [local]
+- Cobre (Banco Mundial): 13109 USD/t en 2026-11 (+21.2% vs hace 12 meses) [local]
+- Brecha regional vs Lima: no disponible (climarket solo da el BSI nacional en esta consulta)
+
+--- Fuentes (citas sugeridas por finko) ---
+- Tasa de referencia de la política monetaria - BCRP (%), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:25:52+00:00.
+- Inflación Lima Metropolitana (variación % mensual), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:18+00:00.
+- Inflación Lima Metropolitana (variación % 12 meses), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:26+00:00.
+- Precio mundial del cobre, fuente worldbank_pink_sheet; copia local de finko-publico generada el 2026-12-03T02:27:45+00:00.
+
+--- Advertencias ---
+- Hay datos de finko en modo local: pueden estar desactualizados (ver la fecha de cada dato).
+- La simulacion compara escenarios con clientes sinteticos; no predice ventas ni defaults. Validar con datos reales.
+
+Seed: 1 | Runs: 100 | Generado: 2026-12-22
+============================================================
+
+$ node oraculo.js precio --min 18 --max 36 --wtp "20,34" --cost 17 --fixed-cost 2500 --market-size 500 --umbral utilidad-minima=5 --runs 100
+============================================================
+ORACULO - precio optimo
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios probado: 18 a 36
+- Disposicion a pagar (WTP): 20,34
+- Costo unitario: 17
+- Costo fijo: S/ 2500.00
+- Clientes potenciales: 500
+
+--- Resultados de la simulacion (prezzio) ---
+- Precio que maximiza ingreso: S/ 19.80 (compran 100.0%)
+- Precio que maximiza utilidad: S/ 25.20 (compran 61.8%)
+  Utilidad esperada por cliente: S/ 5.06
+  Rango p10-p90 de la utilidad: S/ 4.10 a S/ 6.01
+- Meseta de utilidad: S/ 24.30 a S/ 27.00
+
+--- Costo fijo y recurrencia (supuestos tuyos, opcionales) ---
+En el precio que maximiza la utilidad (S/ 25.20):
+- Punto de equilibrio: 305 unidades para cubrir el costo fijo
+- Compradores esperados: 308.8 de 500 clientes potenciales
+- Utilidad neta esperada: S/ 32.43 (utilidad por cliente x clientes potenciales - costo fijo)
+- Cubre el costo fijo; lo cubre en 54.0% de las cohortes simuladas
+Lectura: son resultados de la simulacion con tus supuestos; no predicen ventas. El umbral, la sensibilidad, el cruce y los escenarios de este reporte usan la utilidad por cliente del primer periodo, sin costo fijo ni recurrencia.
+
+--- Probabilidades entre replicas (100 replicas, mismos supuestos) ---
+- Utilidad positiva con el precio optimo (S/ 25.20): 100% de las replicas
+- El precio optimo es el mejor punto en 17% de las replicas (en las demas ganaba otro punto del rango)
+- Cumple tu umbral en 54% de las replicas
+Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sobre tus supuestos ni lo que pasaria en la realidad.
+
+--- Umbral de decision (lo definiste tu) ---
+- Condicion: utilidad de al menos 5
+- Utilidad en el optimo: S/ 5.06 (margen S/ 0.06)
+- Resultado: CUMPLE
+Lectura: compara el optimo de una simulacion con tu condicion. No es un nivel de confianza ni una recomendacion.
+
+--- Contexto de mercado real (no altera la simulacion) ---
+- Basket Stress Index PE (climarket): 91.94 - alivio (canasta mas barata que hace 30 dias) [snapshot]
+  Consultado el 2026-12-22 (hace 0 dias). Based on cheapest indexed staple per item — not official CPI basket.
+- Tasa de referencia BCRP: 4.5% al 2026-12-02 (+0.3 pp vs hace 12 meses) [local]
+- Inflacion Lima: 0.6% mensual (2026-10), 5.3% a 12 meses (2026-10; +3.9 pp vs hace 12 meses) [local]
+- Cobre (Banco Mundial): 13109 USD/t en 2026-11 (+21.2% vs hace 12 meses) [local]
+- Brecha regional vs Lima: no disponible (climarket solo da el BSI nacional en esta consulta)
+
+--- Fuentes (citas sugeridas por finko) ---
+- Tasa de referencia de la política monetaria - BCRP (%), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:25:52+00:00.
+- Inflación Lima Metropolitana (variación % mensual), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:18+00:00.
+- Inflación Lima Metropolitana (variación % 12 meses), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:26+00:00.
+- Precio mundial del cobre, fuente worldbank_pink_sheet; copia local de finko-publico generada el 2026-12-03T02:27:45+00:00.
+
+--- Advertencias ---
+- Hay datos de finko en modo local: pueden estar desactualizados (ver la fecha de cada dato).
+- La simulacion compara escenarios con clientes sinteticos; no predice ventas ni defaults. Validar con datos reales.
+
+Seed: 1 | Runs: 100 | Generado: 2026-12-22
+============================================================
+
+$ node oraculo.js precio --min 18 --max 36 --wtp "20,34" --cost 18 --fixed-cost 2500 --market-size 500 --umbral utilidad-minima=5 --runs 100
+============================================================
+ORACULO - precio optimo
+============================================================
+
+--- Supuestos de negocio (los dio quien ejecuta; no son datos de mercado) ---
+- Rango de precios probado: 18 a 36
+- Disposicion a pagar (WTP): 20,34
+- Costo unitario: 18
+- Costo fijo: S/ 2500.00
+- Clientes potenciales: 500
+
+--- Resultados de la simulacion (prezzio) ---
+- Precio que maximiza ingreso: S/ 19.80 (compran 100.0%)
+- Precio que maximiza utilidad: S/ 26.10 (compran 55.5%)
+  Utilidad esperada por cliente: S/ 4.50
+  Rango p10-p90 de la utilidad: S/ 3.51 a S/ 5.40
+- Meseta de utilidad: S/ 25.20 a S/ 27.00
+
+--- Costo fijo y recurrencia (supuestos tuyos, opcionales) ---
+En el precio que maximiza la utilidad (S/ 26.10):
+- Punto de equilibrio: 309 unidades para cubrir el costo fijo
+- Compradores esperados: 277.7 de 500 clientes potenciales
+- Utilidad neta esperada: S/ -250.90 (utilidad por cliente x clientes potenciales - costo fijo)
+- NO cubre el costo fijo; lo cubre en 28.0% de las cohortes simuladas
+Lectura: son resultados de la simulacion con tus supuestos; no predicen ventas. El umbral, la sensibilidad, el cruce y los escenarios de este reporte usan la utilidad por cliente del primer periodo, sin costo fijo ni recurrencia.
+
+--- Probabilidades entre replicas (100 replicas, mismos supuestos) ---
+- Utilidad positiva con el precio optimo (S/ 26.10): 100% de las replicas
+- El precio optimo es el mejor punto en 21% de las replicas (en las demas ganaba otro punto del rango)
+- Cumple tu umbral en 28% de las replicas
+Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sobre tus supuestos ni lo que pasaria en la realidad.
+
+--- Umbral de decision (lo definiste tu) ---
+- Condicion: utilidad de al menos 5
+- Utilidad en el optimo: S/ 4.50 (margen S/ -0.50)
+- Resultado: NO CUMPLE
+- Agrega --sensibilidad para ver que supuestos, movidos, acercan la utilidad al umbral.
+Lectura: compara el optimo de una simulacion con tu condicion. No es un nivel de confianza ni una recomendacion.
+
+--- Contexto de mercado real (no altera la simulacion) ---
+- Basket Stress Index PE (climarket): 91.94 - alivio (canasta mas barata que hace 30 dias) [snapshot]
+  Consultado el 2026-12-22 (hace 0 dias). Based on cheapest indexed staple per item — not official CPI basket.
+- Tasa de referencia BCRP: 4.5% al 2026-12-02 (+0.3 pp vs hace 12 meses) [local]
+- Inflacion Lima: 0.6% mensual (2026-10), 5.3% a 12 meses (2026-10; +3.9 pp vs hace 12 meses) [local]
+- Cobre (Banco Mundial): 13109 USD/t en 2026-11 (+21.2% vs hace 12 meses) [local]
+- Brecha regional vs Lima: no disponible (climarket solo da el BSI nacional en esta consulta)
+
+--- Fuentes (citas sugeridas por finko) ---
+- Tasa de referencia de la política monetaria - BCRP (%), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:25:52+00:00.
+- Inflación Lima Metropolitana (variación % mensual), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:18+00:00.
+- Inflación Lima Metropolitana (variación % 12 meses), fuente bcrp; copia local de finko-publico generada el 2026-12-03T02:26:26+00:00.
+- Precio mundial del cobre, fuente worldbank_pink_sheet; copia local de finko-publico generada el 2026-12-03T02:27:45+00:00.
+
+--- Advertencias ---
+- Con estos supuestos el precio que maximiza la utilidad no cubre el costo fijo.
+- Hay datos de finko en modo local: pueden estar desactualizados (ver la fecha de cada dato).
+- La simulacion compara escenarios con clientes sinteticos; no predice ventas ni defaults. Validar con datos reales.
+
+Seed: 1 | Runs: 100 | Generado: 2026-12-22
+============================================================
