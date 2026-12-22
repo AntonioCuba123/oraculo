@@ -150,12 +150,17 @@ node oraculo.js precio --min 60 --max 160 --wtp "70,180" --cost 45 --fixed-cost 
 node oraculo.js precio --min 60 --max 160 --wtp "70,180" --cost 55 --fixed-cost 4000 --market-size 150 --churn 0.05 --cac 120 --horizon 12 --runs 100
 ```
 
+El precio que más deja en el primer mes es S/ 115; mirando el año sube a S/ 125. La tabla compara todo a S/ 125.
+
 | Escenario | Utilidad neta del primer mes | Valor por comprador a S/ 125 | Utilidad neta del año a S/ 125 |
 |---|---|---|---|
+| Costo 45, se va 5% (lo que confía Raúl) | S/ 2 100.50 | S/ 735.42 | S/ 42 064.48 |
 | Costo 45, se va 15% | S/ 2 100.50 | S/ 457.47 | S/ 21 259.71 |
 | Costo 55, se va 5% | S/ 1 252.00 | S/ 643.50 | S/ 35 183.67 |
 
-**Respuesta:** implementa el programa. Cuesta margen cada mes, pero el cliente permanece 9.2 meses en vez de 5.7. El primer mes no ve ese efecto. La condición es que el programa de verdad baje las bajas a 5%, y eso hay que medirlo.
+Si se va el 15% y no el 5%, el año deja S/ 20 804.77 menos, aunque el primer mes se ve igual.
+
+**Respuesta del giro:** implementa el programa. Cuesta margen cada mes, pero el cliente permanece 9.2 meses en vez de 5.7. El primer mes no ve ese efecto. La condición es que el programa de verdad baje las bajas a 5%, y eso hay que medirlo.
 
 ## Caso 9. La financiera de Patricia
 
@@ -165,7 +170,19 @@ node oraculo.js tasa --min 20 --max 90 --funding 14 --lgd 0.5 --rmax "30,90" --p
 
 **Resultado:** 53% anual. La acepta el 61.8% y la morosidad efectiva sube de 8% a 18.1%. La jefa de riesgos tiene razón en que la morosidad sube con la tasa, y por eso lo más alto no es lo mejor.
 
-**Giro:** de S/ 1 704.46 de interés por postulante, el fondeo se lleva S/ 457.57 y los impagos S/ 314.41. El fondeo pesa más hoy, pero los impagos son lo que cambia en una crisis.
+**Giro:** por cada postulante:
+
+| Concepto | Monto |
+|---|---|
+| Interés cobrado | S/ 1 704.46 |
+| Fondeo | S/ -457.57 |
+| Préstamos no pagados | S/ -314.41 |
+| Costo operativo | S/ -49.41 |
+| Utilidad | S/ 883.07 |
+
+El fondeo pesa más hoy, pero los impagos son lo que cambia en una crisis. El costo operativo sale de los S/ 80 por préstamo que puso el simulador, contados solo en quienes aceptan.
+
+Estas cifras dependen también de los demás supuestos del simulador (monto, plazo y otros). Con los de tu cartera serían distintas.
 
 ## Caso 10. Cuando las bodegas dejan de pagar
 

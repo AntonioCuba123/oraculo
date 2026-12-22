@@ -1,6 +1,6 @@
 {
   "name": "@ricardocuba/oraculo",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Simula el precio, la utilidad y los escenarios de un negocio antes de invertir",
   "bin": {
     "oraculo": "oraculo.js"

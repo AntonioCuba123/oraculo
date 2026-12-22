@@ -73,6 +73,46 @@ Usa `--min`, `--max`, `--wtp`, `--cost` y además:
 
 Agrega siempre `--runs 100` en `precio` y `tasa` para comparar tus resultados con las soluciones. Escribe entre comillas los valores que llevan coma.
 
+## Cómo leer el resultado
+
+El reporte es largo. No hace falta leerlo entero: busca estas líneas, en este orden.
+
+### De `precio`
+
+| Línea del reporte | Qué significa |
+|---|---|
+| Supuestos de negocio | Lo que tú le diste. Revísalo primero: un dato mal escrito cambia todo |
+| Precio que maximiza utilidad | El precio que más deja. No es el mismo que el que maximiza el ingreso |
+| Utilidad esperada por cliente | Promedio por cliente potencial, compre o no |
+| Meseta de utilidad | Precios que dejan casi lo mismo. Puedes elegir cualquiera de ese tramo por otras razones |
+| Utilidad neta esperada | Lo que queda al mes después del gasto fijo. Aparece si das `--fixed-cost` y `--market-size` |
+| Punto de equilibrio | Cuántas unidades tienes que vender para no perder |
+| El precio óptimo es el mejor punto en N% de las réplicas | Si el número es bajo, otros precios cercanos ganan casi igual de seguido: no defiendas el precio hasta el céntimo |
+| Sensibilidad | El supuesto con mayor efecto es el que conviene comprobar primero |
+| Cruce | Cada celda es un escenario; el asterisco marca los que no cumplen tu meta |
+
+### De `aprender`
+
+| Línea del reporte | Qué significa |
+|---|---|
+| Qué aprendió el modelo | Cuánto cambió lo que suponías al ver datos reales |
+| Intervalo | El rango en el que puede estar el valor. Mientras más ancho, menos sabes |
+| Mejor | En qué parte de los casos posibles gana ese precio |
+| Advertencias | Léelas siempre: con pocas cotizaciones pesa más tu suposición que los datos |
+
+### De `tasa`
+
+| Línea del reporte | Qué significa |
+|---|---|
+| Aceptación (take-up) | Qué parte de los solicitantes acepta esa tasa |
+| PD efectiva | La morosidad entre quienes sí aceptan. Sube con la tasa |
+| Utilidad por postulante | Interés menos fondeo, pérdida y costo operativo |
+| Parámetros del modelo | Supuestos que puso el simulador porque tú no los diste. No son datos tuyos |
+
+El bloque "Contexto de mercado real" es informativo: no cambia ningún resultado.
+
+Las réplicas miden cuánto varía la simulación, no si tus supuestos son ciertos. Eso solo se sabe preguntando o vendiendo.
+
 # Nivel 1. Armar los datos
 
 ## Caso 1. La salsa de Rosa
@@ -205,6 +245,8 @@ Raúl confía en perder apenas el 5% de sus clientes cada mes. Su contadora le a
 
 Patricia dirige una financiera que presta a bodegas. El dinero que presta le cuesta 14% al año. Cuando una bodega no paga, recupera solo la mitad. Sus solicitantes aceptan tasas máximas que van de 30% a 90%, y su historial muestra una morosidad de 8% cuando cobra 30%. Evalúa tasas de 20% a 90%.
 
+El caso no lo dice todo. Para calcular en soles, el simulador pone supuestos propios, entre ellos un préstamo de S/ 5 000 a 24 meses y un costo operativo de S/ 80 por préstamo. Búscalos en "Parámetros del modelo" y di cuál cambiarías si esta fuera tu financiera.
+
 El gerente comercial propone: "Cobremos lo más alto posible, así ganamos más por cada préstamo". La jefa de riesgos responde: "Si cobramos mucho, solo aceptan los que no van a pagar".
 
 **Entrega:**
@@ -212,7 +254,7 @@ El gerente comercial propone: "Cobremos lo más alto posible, así ganamos más 
 1. La tasa que recomiendas, qué parte de los solicitantes la aceptaría y qué pasa con la morosidad.
 2. Cuál de los dos tiene razón, con las cifras del resultado.
 
-**El giro.** Patricia pregunta cuánto de la utilidad por postulante se va en fondeo y cuánto en préstamos no pagados, y cuál de las dos cosas atacarías primero.
+**El giro.** Patricia pregunta cuánto del interés que cobra por postulante se va en fondeo, cuánto en préstamos no pagados y cuánto en costo operativo, y cuál atacarías primero.
 
 ## Caso 10. Cuando las bodegas dejan de pagar
 
