@@ -47,7 +47,7 @@ Todos empiezan con `node oraculo.js` (si instalaste con npm, con `oraculo`) segu
 | `--market-size` | Cuántos clientes potenciales hay. Cada uno compra como máximo una unidad |
 | `--umbral utilidad-minima=N` | Tu meta: utilidad mínima por cliente potencial, compre o no |
 | `--sensibilidad` | Muestra qué supuesto mueve más la utilidad |
-| `--grafico` | En `precio` y `planes` muestra primero la gran foto y sus gráficos; con `--detalle`, todo. Sirve en `precio`, `tasa`, `aprender` y `planes`; los que necesitan un dato que no diste, lo dicen |
+| `--grafico` | En `precio`, `tasa` y `planes` muestra primero la gran foto y sus gráficos; con `--detalle`, todo. Sirve en `precio`, `tasa`, `aprender` y `planes`; los que necesitan un dato que no diste, lo dicen |
 | `--colchon-min`, `--recuperar-en`, `--perdida-max` | Tus criterios, en `precio` y `planes`, junto con `--grafico`: cuánto puedes vender de menos sin perder (%), en cuántos meses quieres recuperar el dinero y cuántos clientes aceptas perder (%) |
 | `--cruce "wtp,cost"` | Mueve dos supuestos a la vez |
 | `--churn` | Fracción de clientes que se va cada mes (0.10 es 10%) |

@@ -8,6 +8,7 @@ const { rejilla } = require('./probabilidad');
 const umbralMod = require('./umbral');
 const neg = require('./negocio');
 const foto = require('./resumen');
+const modelo = require('./modelo');
 
 const ANCHO = 30;
 const rep = (c, n) => c.repeat(Math.max(0, Math.round(n)));
@@ -164,7 +165,7 @@ const curvaPuntos = (puntos, mejor, max = 16) => {
 };
 
 // Graficos de precio y tasa.
-function precioTasa({ tipo, opts, result, simular }) {
+function precioTasa({ tipo, opts, result, simular, defectos }) {
   const criteriosDados = neg.leerCriterios(opts);
   const esPrecio = tipo === 'precio';
   const conMercado = esPrecio && opts['market-size'] !== undefined;
@@ -191,8 +192,8 @@ function precioTasa({ tipo, opts, result, simular }) {
     `que ${queX} cobra hoy quien resuelve lo mismo para tu cliente.`));
 
   if (!esPrecio) {
-    L.push(...titulo(3, `Cascada por postulante, a ${etX(xOpt)}`), ...cascada([['Interes', optimo.interestPerApplicant], ['- Fondeo', -optimo.fundingPerApplicant],
-      ['- No pagados', -optimo.lossPerApplicant], ['- Operativo', -optimo.opexPerApplicant]], optimo.profitPerApplicant, '= Utilidad'));
+    L.push(...titulo(3, `Cascada por postulante, a ${etX(xOpt)}`), ...(vista.cascada = cascada([['Interes', optimo.interestPerApplicant], ['- Fondeo', -optimo.fundingPerApplicant],
+      ['- No pagados', -optimo.lossPerApplicant], ['- Operativo', -optimo.opexPerApplicant]], optimo.profitPerApplicant, '= Utilidad')));
     const restas = [['el fondeo', optimo.fundingPerApplicant], ['los no pagados', optimo.lossPerApplicant], ['el gasto operativo', optimo.opexPerApplicant]].sort((a, b) => b[1] - a[1]);
     L.push(...neg.lectura(`de cada ${neg.soles(optimo.interestPerApplicant)} de interes te quedan ${neg.soles(optimo.profitPerApplicant)}; la resta mas grande: ${restas[0][0]} (${neg.soles(restas[0][1])}).`,
       'es la partida donde una misma mejora en porcentaje te deja mas dinero.', `que puedes hacer en concreto para bajar ${restas[0][0]}.`));
@@ -312,7 +313,7 @@ function precioTasa({ tipo, opts, result, simular }) {
     riesgo: utilidad(optimo) <= 0 ? 'con estos supuestos ningun punto deja ganancia.' : clave ? `que ${neg.nombre(clave)} no sea como supones.` : 'no hay supuestos que mover.',
     clave, criterios, pregunta: 'que resultado de la primera prueba te haria desistir?'
   }));
-  if (!esPrecio) return L.join('\n');
+  if (!esPrecio) return { texto: L.join('\n'), resumen: resumenTasa({ opts, defectos, vista, xOpt, optimo, utilidad, clave, antes, tramo, pctPerdida }) };
   return { texto: L.join('\n'), resumen: resumenPrecio({ opts, result, vista, xOpt, optimo, utilidad, conMercado, clave, criteriosDados, pctColchon, mesCaja, hayPlazo, pctPerdida, antes, tramo }) };
 }
 
@@ -340,6 +341,30 @@ function resumenPrecio({ opts, result, vista, xOpt, optimo, utilidad, conMercado
       { pregunta: 'CUANTO COBRO?', graficos: [vista.curva], lectura: cubre + otro },
       { pregunta: 'ME ALCANZA?', graficos: alcanza, lectura: lecturaAlcanza },
       { pregunta: 'QUE PUEDE SALIR MAL?', graficos: [vista.tornado, vista.semaforo.slice(1, -1)], lectura: clave ? `lo que mas te puede mover el resultado es ${neg.nombre(clave)}: averigualo antes de gastar.` : 'no hay supuestos que mover.' }
+    ]
+  };
+}
+
+function resumenTasa({ opts, defectos, vista, xOpt, optimo, utilidad, clave, antes, tramo, pctPerdida }) {
+  const u = utilidad(optimo);
+  const tasa = `${f1(xOpt)}%`;
+  const titular = u <= 0 ? [`Ninguna tasa probada deja ganancia. La menos mala es ${tasa}, con ${money(u)} por postulante.`]
+    : [`Lo que mas deja es ofrecer ${tasa} anual: ${money(u)} por postulante.`,
+      `A esa tasa aceptan ${f1(optimo.takeUp * 100)}% de los postulantes y la probabilidad de no pago es ${f1(optimo.avgPd * 100)}%.`];
+  // Los parametros del prestamo que no diste los pone el simulador: se dicen siempre
+  const prestamo = modelo.parametros(opts, defectos).filas.slice(0, 3)
+    .map((p) => `${p.etiqueta.toLowerCase()} ${p.valor}${p.origen === 'tuyo' ? '' : ' (lo puso el simulador)'}`).join('; ');
+  const cambio = pctPerdida > 0 ? ` Pasar de ${f1(antes.x)}% a ${tasa} deja mas, pero pierde ${f1(pctPerdida)}% de quienes aceptaban.` : '';
+  return {
+    comando: 'tasa', titular, clave, criterios: [],
+    supuestos: `tasas de ${opts.min}% a ${opts.max}%; fondos ${opts.funding}%; se pierde ${f1(num(opts, 'lgd') * 100)}% si no pagan; no pago base ${opts.pd}%; aceptan entre ${opts.rmax.replace(',', '% y ')}%; ${prestamo}.`,
+    secciones: [
+      { pregunta: 'QUE TASA OFREZCO?', graficos: [vista.curva],
+        lectura: (u > 0 ? `entre ${f1(Math.min(...tramo))}% y ${f1(Math.max(...tramo))}% se gana casi lo mismo: tienes un tramo, no un numero exacto.` : 'mover la tasa no arregla el producto: revisa costos, monto o publico.') + cambio },
+      { pregunta: 'ME ALCANZA?', graficos: [vista.cascada],
+        lectura: `de ${money(optimo.interestPerApplicant)} de interes quedan ${money(u)} despues de fondeo, no pagados y operacion. Es por postulante: faltan tus gastos fijos, que este comando no pide.` },
+      { pregunta: 'QUE PUEDE SALIR MAL?', graficos: [vista.tornado, vista.semaforo.slice(1, -1)],
+        lectura: clave ? `lo que mas te puede mover el resultado es ${neg.nombre(clave)}: averigualo antes de prestar.` : 'no hay supuestos que mover.' }
     ]
   };
 }

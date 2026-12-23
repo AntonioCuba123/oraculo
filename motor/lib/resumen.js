@@ -26,7 +26,7 @@ function filasCriterios(criterios, { colchon, mesCaja, hayPlazo, perdida }) {
 function armar({ comando, supuestos, titular, criterios, clave, secciones, avisos, detalle }) {
   const L = [BARRA, `ORACULO - ${comando}: LA GRAN FOTO`, BARRA, ''];
   titular.forEach((t) => L.push(...parrafo('  ', t)));
-  L.push('', ...criterios, '', ...parrafo('  Antes de decidir: ', clave ? prueba(clave) + '.' : 'consigue el dato que menos conoces.'));
+  L.push('', ...(criterios.length ? [...criterios, ''] : []), ...parrafo('  Antes de decidir: ', clave ? prueba(clave) + '.' : 'consigue el dato que menos conoces.'));
   L.push('', ...parrafo('  Tus supuestos: ', supuestos));
   if (!detalle) {
     secciones.forEach((s, i) => {

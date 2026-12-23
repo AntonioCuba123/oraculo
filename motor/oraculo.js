@@ -77,13 +77,15 @@ async function ejecutarSimulacion(tipo, opcionesCli) {
   const esc = opts.escenarios ? escenariosMod.calcular(tipo, opts, simular, delta, umbralDef) : undefined;
   const umb = umbralDef ? umbral.evaluar(umbralDef, tipo, result, sens) : undefined;
   const reporte = precioTasa.construir({ tipo, opts, result, finko, bsi, avisosClimarket, sensibilidad: sens, umbral: umb, preset: infoPreset, probabilidad: prob, cruce: cru, escenarios: esc, competencia, defectos: tipo === 'tasa' ? defectosTasa() : undefined });
-  if (opts.detalle && (!opts.grafico || tipo !== 'precio')) throw new Error('--detalle se usa junto con --grafico, en precio y planes');
+  if (opts.detalle && !opts.grafico) throw new Error('--detalle se usa junto con --grafico');
   if (!opts.grafico) return reporte;
-  const g = graficos.precioTasa({ tipo, opts, result, simular });
-  if (tipo !== 'precio') return `${reporte}\n${g}`;
+  const g = graficos.precioTasa({ tipo, opts, result, simular, defectos: tipo === 'tasa' ? defectosTasa() : undefined });
   // Si pediste otros analisis del reporte, se muestran: la gran foto va primero y el detalle despues
   const detalle = Boolean(opts.detalle || sens || cru || esc || umb || competencia);
-  const cabeza = foto.armar({ ...g.resumen, avisos: [g.resumen.notaClientes.replace('Clientes:', 'en clientes perdidos'), ...(result.best.profit.price <= num(opts, 'min') || result.best.profit.price >= num(opts, 'max') ? ['el mejor precio cae en el borde del rango probado: amplialo.'] : [])], detalle });
+  const enBorde = tipo === 'precio' ? result.best.profit.price <= num(opts, 'min') || result.best.profit.price >= num(opts, 'max') : result.optimumAtEdge;
+  const avisos = [...(g.resumen.notaClientes ? [g.resumen.notaClientes.replace('Clientes:', 'en clientes perdidos')] : []),
+    ...(enBorde ? [`${tipo === 'precio' ? 'el mejor precio' : 'la mejor tasa'} cae en el borde del rango probado: amplialo.`] : [])];
+  const cabeza = foto.armar({ ...g.resumen, avisos, detalle });
   return detalle ? `${cabeza}\n\n${reporte}\n${g.texto}` : cabeza;
 }
 

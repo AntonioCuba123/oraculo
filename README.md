@@ -47,7 +47,7 @@ Las soluciones están en [SOLUCIONES.md](SOLUCIONES.md) y las salidas correctas 
 
 Hay además un caso extra sobre varios planes a la vez (Turnito), que usa el comando `planes`.
 
-Si agregas `--grafico` a `precio` o `planes`, primero sale **la gran foto** (cuánto ganas, tus criterios y qué comprobar) y después tres preguntas con sus gráficos. Con `--grafico --detalle` salen además el reporte completo y todos los gráficos, cada uno con su lectura. En `tasa` y `aprender`, `--grafico` agrega los gráficos al final del reporte. En `precio` y `planes` puedes añadir tus criterios (`--colchon-min 30 --recuperar-en 6 --perdida-max 10`); sin ellos, el texto describe pero no califica. Cada gráfico lleva un número:
+Si agregas `--grafico` a `precio`, `tasa` o `planes`, primero sale **la gran foto** (cuánto ganas, tus criterios y qué comprobar) y después tres preguntas con sus gráficos. Con `--grafico --detalle` salen además el reporte completo y todos los gráficos, cada uno con su lectura. En `aprender`, `--grafico` agrega los gráficos al final del reporte. En `precio` y `planes` puedes añadir tus criterios (`--colchon-min 30 --recuperar-en 6 --perdida-max 10`); sin ellos, el texto describe pero no califica. Cada gráfico lleva un número:
 
 | N.º | Gráfico | `precio` | `tasa` | `planes` | `aprender` |
 |---|---|---|---|---|---|
