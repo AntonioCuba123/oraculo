@@ -3,7 +3,7 @@
 // Cada comando declara sus opciones; una opcion desconocida es un error (una errata no se ignora en silencio).
 
 // Opciones sin valor (banderas).
-const BANDERAS = new Set(['guardar-snapshot', 'todos', 'sensibilidad', 'escenarios', 'sobrescribir', 'competencia-nombre-exacto', 'acumular']);
+const BANDERAS = new Set(['guardar-snapshot', 'todos', 'sensibilidad', 'escenarios', 'sobrescribir', 'competencia-nombre-exacto', 'acumular', 'grafico', 'detalle']);
 
 function parseArgs(argv, permitidas) {
   const opts = {};

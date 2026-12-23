@@ -47,6 +47,25 @@ Las soluciones están en [SOLUCIONES.md](SOLUCIONES.md) y las salidas correctas 
 
 Hay además un caso extra sobre varios planes a la vez (Turnito), que usa el comando `planes`.
 
+Si agregas `--grafico` a `precio` o `planes`, primero sale **la gran foto** (cuánto ganas, tus criterios y qué comprobar) y después tres preguntas con sus gráficos. Con `--grafico --detalle` salen además el reporte completo y todos los gráficos, cada uno con su lectura. En `tasa` y `aprender`, `--grafico` agrega los gráficos al final del reporte. En `precio` y `planes` puedes añadir tus criterios (`--colchon-min 30 --recuperar-en 6 --perdida-max 10`); sin ellos, el texto describe pero no califica. Cada gráfico lleva un número:
+
+| N.º | Gráfico | `precio` | `tasa` | `planes` | `aprender` |
+|---|---|---|---|---|---|
+| 1 | Curva de precios o tasas | sí | sí | | |
+| 2 | Reparto entre planes | | | sí | |
+| 3 | Cascada del ingreso a la utilidad | | sí | | |
+| 4 | Qué supuesto pesa más | sí | sí | sí | |
+| 5 | Regla de equilibrio | sí | | sí | |
+| 6 | Embudo | sí | | sí | |
+| 7 | Antes y después | sí | sí | sí | |
+| 8 | A dónde van los clientes si quitas un plan | | | sí | |
+| 9 | Clientes mes a mes | con `--churn` | | con `--churn` | |
+| 10 | Caja acumulada | con `--churn` | | con `--churn` | |
+| 11 | Histograma de réplicas | sí | sí | sí | |
+| 12 | Mapa de calor de dos supuestos | sí | sí | | |
+| 13 | Rango de duda | | | | sí |
+| 14 | Semáforo de supuestos | sí | sí | sí | |
+
 ## 3. Tu negocio
 
 Abre `mi-negocio.json` con el Bloc de notas (Windows) o TextEdit (macOS), cambia los números en las dos secciones y guarda.

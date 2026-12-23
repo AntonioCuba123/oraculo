@@ -15,17 +15,20 @@ const escenariosMod = require('./lib/escenarios');
 const precioTasa = require('./lib/reportes/precio-tasa');
 const aprenderMod = require('./lib/aprender');
 const planesMod = require('./lib/planes');
+const graficos = require('./lib/graficos');
+const negocio = require('./lib/negocio');
+const foto = require('./lib/resumen');
 const reporteAprender = require('./lib/reportes/aprender');
 
 const SNAPSHOT_BSI = path.join(__dirname, 'datos', 'climarket-bsi.json');
 
-const OPCIONES_SIMULACION = ['runs', 'seed', 'finko', 'finko-data', 'climarket', 'bsi', 'guardar-snapshot', 'sensibilidad', 'delta', 'cruce', 'escenarios', 'umbral', 'preset', 'actual'];
+const OPCIONES_SIMULACION = ['runs', 'seed', 'finko', 'finko-data', 'climarket', 'bsi', 'guardar-snapshot', 'sensibilidad', 'delta', 'cruce', 'escenarios', 'umbral', 'preset', 'actual', 'grafico', 'detalle'];
 
 const SUPUESTOS_APRENDER = ['min', 'max', 'wtp', 'cost'];
-const OPCIONES_APRENDER = [...SUPUESTOS_APRENDER, 'observado', 'cotizaciones', 'prior-sd', 'step', 'seed', 'preset'];
+const OPCIONES_APRENDER = [...SUPUESTOS_APRENDER, 'observado', 'cotizaciones', 'prior-sd', 'step', 'seed', 'preset', 'grafico'];
 
 const COMANDOS = {
-  precio: { opciones: [...new Set([...SUPUESTOS.precio, ...FUENTE_WTP, ...OPCIONALES.precio, ...competenciaMod.OPCIONES_CLI, ...OPCIONES_SIMULACION])], ejecutar: (opts) => ejecutarSimulacion('precio', opts) },
+  precio: { opciones: [...new Set([...SUPUESTOS.precio, ...FUENTE_WTP, ...OPCIONALES.precio, ...competenciaMod.OPCIONES_CLI, ...OPCIONES_SIMULACION, ...negocio.CRITERIOS])], ejecutar: (opts) => ejecutarSimulacion('precio', opts) },
   tasa: { opciones: [...SUPUESTOS.tasa, ...OPCIONALES.tasa, ...OPCIONES_SIMULACION], ejecutar: (opts) => ejecutarSimulacion('tasa', opts) },
   aprender: { opciones: OPCIONES_APRENDER, ejecutar: ejecutarAprender },
   planes: { opciones: planesMod.OPCIONES, ejecutar: async (opts) => planesMod.construir(opts) }
@@ -65,6 +68,7 @@ async function ejecutarSimulacion(tipo, opcionesCli) {
   const delta = opts.delta !== undefined ? sensibilidad.parsearDelta(opts.delta) : undefined; // falla antes de simular
   const par = opts.cruce !== undefined ? cruceMod.parsearCruce(tipo, opts.cruce) : undefined; // falla antes de simular
   if (par) cruceMod.validarDeltaCruce(delta === undefined ? sensibilidad.DELTA : delta);
+  negocio.leerCriterios(opts); // falla antes de simular
   const actual = opts.actual !== undefined ? num(opts, 'actual') : undefined; // falla antes de simular
   const result = simular(tipo, opts, { perRun: true });
   const sens = opts.sensibilidad ? sensibilidad.calcular(tipo, opts, simular, delta) : undefined;
@@ -72,7 +76,15 @@ async function ejecutarSimulacion(tipo, opcionesCli) {
   const cru = par ? cruceMod.calcular(tipo, opts, simular, par, delta, umbralDef) : undefined;
   const esc = opts.escenarios ? escenariosMod.calcular(tipo, opts, simular, delta, umbralDef) : undefined;
   const umb = umbralDef ? umbral.evaluar(umbralDef, tipo, result, sens) : undefined;
-  return precioTasa.construir({ tipo, opts, result, finko, bsi, avisosClimarket, sensibilidad: sens, umbral: umb, preset: infoPreset, probabilidad: prob, cruce: cru, escenarios: esc, competencia, defectos: tipo === 'tasa' ? defectosTasa() : undefined });
+  const reporte = precioTasa.construir({ tipo, opts, result, finko, bsi, avisosClimarket, sensibilidad: sens, umbral: umb, preset: infoPreset, probabilidad: prob, cruce: cru, escenarios: esc, competencia, defectos: tipo === 'tasa' ? defectosTasa() : undefined });
+  if (opts.detalle && (!opts.grafico || tipo !== 'precio')) throw new Error('--detalle se usa junto con --grafico, en precio y planes');
+  if (!opts.grafico) return reporte;
+  const g = graficos.precioTasa({ tipo, opts, result, simular });
+  if (tipo !== 'precio') return `${reporte}\n${g}`;
+  // Si pediste otros analisis del reporte, se muestran: la gran foto va primero y el detalle despues
+  const detalle = Boolean(opts.detalle || sens || cru || esc || umb || competencia);
+  const cabeza = foto.armar({ ...g.resumen, avisos: [g.resumen.notaClientes.replace('Clientes:', 'en clientes perdidos'), ...(result.best.profit.price <= num(opts, 'min') || result.best.profit.price >= num(opts, 'max') ? ['el mejor precio cae en el borde del rango probado: amplialo.'] : [])], detalle });
+  return detalle ? `${cabeza}\n\n${reporte}\n${g.texto}` : cabeza;
 }
 
 async function ejecutarAprender(opcionesCli) {
@@ -83,7 +95,8 @@ async function ejecutarAprender(opcionesCli) {
   requerir(opts, SUPUESTOS_APRENDER);
   const { observaciones, origen } = aprenderMod.cargarObservaciones(opts); // falla antes de simular
   const result = aprender(opts, observaciones);
-  return reporteAprender.construir({ opts, result, origen });
+  const reporte = reporteAprender.construir({ opts, result, origen });
+  return opts.grafico ? `${reporte}\n${graficos.aprender(result)}` : reporte;
 }
 
 async function main(argv) {
