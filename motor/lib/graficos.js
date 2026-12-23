@@ -185,10 +185,11 @@ function precioTasa({ tipo, opts, result, simular, defectos }) {
     ...(vista.curva = barras(curvaPuntos(puntos, xOpt).map((p) => [etX(p.x), p.u, p.x === xOpt ? '<- mayor' : '']))));
   const mejorU = utilidad(optimo);
   const tramo = puntos.filter((p) => mejorU > 0 && p.u >= mejorU * 0.95).map((p) => p.x);
+  const unico = tramo.length === 1; // un solo punto llega al 95%: no hay tramo que anunciar
   const queX = esPrecio ? 'precio' : 'tasa';
   L.push(...neg.lectura(
-    mejorU > 0 ? `lo que mas deja es ${etX(xOpt)}; entre ${etX(Math.min(...tramo))} y ${etX(Math.max(...tramo))} se gana casi lo mismo (95% o mas).` : `ningun punto probado deja ganancia; el menos malo es ${etX(xOpt)}.`,
-    mejorU > 0 ? `tienes un tramo, no un numero exacto: dentro de el elige por lo que la simulacion no ve (competencia, imagen, facilidad de cobro).` : `mover el ${queX} no arregla el negocio: hay que cambiar costos, propuesta o publico.`,
+    mejorU > 0 ? (unico ? `lo que mas deja es ${etX(xOpt)}; ningun otro ${queX} probado llega al 95% de eso.` : `lo que mas deja es ${etX(xOpt)}; entre ${etX(Math.min(...tramo))} y ${etX(Math.max(...tramo))} se gana casi lo mismo (95% o mas).`) : `ningun punto probado deja ganancia; el menos malo es ${etX(xOpt)}.`,
+    mejorU > 0 ? (unico ? `alejarte de ese ${queX} cuesta: revisa en la curva cuanto pierdes antes de moverlo.` : `tienes un tramo, no un numero exacto: dentro de el elige por lo que la simulacion no ve (competencia, imagen, facilidad de cobro).`) : `mover el ${queX} no arregla el negocio: hay que cambiar costos, propuesta o publico.`,
     `que ${queX} cobra hoy quien resuelve lo mismo para tu cliente.`));
 
   if (!esPrecio) {
@@ -326,7 +327,7 @@ function resumenPrecio({ opts, result, vista, xOpt, optimo, utilidad, conMercado
 
   const horizonte = result.best.lifetime;
   const otro = hayPlazo && horizonte && horizonte.price !== xOpt ? ` Si miras el plazo completo, deja un poco mas ${money(horizonte.price)}.` : '';
-  const cubre = u > 0 ? `Entre ${money(Math.min(...tramo))} y ${money(Math.max(...tramo))} se gana casi lo mismo: tienes un tramo, no un numero exacto.` : 'Mover el precio no arregla el negocio: revisa costos, propuesta o publico.';
+  const cubre = u > 0 ? (tramo.length === 1 ? `Ningun otro precio probado llega al 95% de lo que deja ${money(xOpt)}: moverlo cuesta.` : `Entre ${money(Math.min(...tramo))} y ${money(Math.max(...tramo))} se gana casi lo mismo: tienes un tramo, no un numero exacto.`) : 'Mover el precio no arregla el negocio: revisa costos, propuesta o publico.';
   const alcanza = [];
   if (vista.regla) alcanza.push(vista.regla);
   if (vista.caja) alcanza.push(['Caja acumulada:', ...vista.caja]);
@@ -360,7 +361,7 @@ function resumenTasa({ opts, defectos, vista, xOpt, optimo, utilidad, clave, ant
     supuestos: `tasas de ${opts.min}% a ${opts.max}%; fondos ${opts.funding}%; se pierde ${f1(num(opts, 'lgd') * 100)}% si no pagan; no pago base ${opts.pd}%; aceptan entre ${opts.rmax.replace(',', '% y ')}%; ${prestamo}.`,
     secciones: [
       { pregunta: 'QUE TASA OFREZCO?', graficos: [vista.curva],
-        lectura: (u > 0 ? `entre ${f1(Math.min(...tramo))}% y ${f1(Math.max(...tramo))}% se gana casi lo mismo: tienes un tramo, no un numero exacto.` : 'mover la tasa no arregla el producto: revisa costos, monto o publico.') + cambio },
+        lectura: (u > 0 ? (tramo.length === 1 ? `ninguna otra tasa probada llega al 95% de lo que deja ${f1(xOpt)}%: moverla cuesta.` : `entre ${f1(Math.min(...tramo))}% y ${f1(Math.max(...tramo))}% se gana casi lo mismo: tienes un tramo, no un numero exacto.`) : 'mover la tasa no arregla el producto: revisa costos, monto o publico.') + cambio },
       { pregunta: 'ME ALCANZA?', graficos: [vista.cascada],
         lectura: `de ${money(optimo.interestPerApplicant)} de interes quedan ${money(u)} despues de fondeo, no pagados y operacion. Es por postulante: faltan tus gastos fijos, que este comando no pide.` },
       { pregunta: 'QUE PUEDE SALIR MAL?', graficos: [vista.tornado, vista.semaforo.slice(1, -1)],
