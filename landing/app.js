@@ -213,6 +213,39 @@
   actualizar();
   abrirPuesto();
 
+  // Un dibujo en pixel art por caso, en el orden de las tarjetas. Cada trazo: x y ancho alto color.
+  // Lienzo de 40 x 24 cuadros. r rojo, o rojo oscuro, c crema, g gris, d gris oscuro, y oro, n negro, v verde, l verde claro.
+  const TINTAS = { r: '#fc0c35', o: '#8a1a2c', c: '#f6f1e8', g: '#8b8581', d: '#3a3636', y: '#e8b33c', n: '#000', v: '#4f7a3a', l: '#c9d67a' };
+  const DIBUJOS = [
+    // 1. frasco de salsa y aji
+    '10 2 10 3 c,11 5 8 1 g,9 6 12 16 r,8 8 14 12 r,10 11 10 6 c,13 13 4 2 r,10 7 1 3 c,27 9 4 3 r,26 12 5 4 r,25 16 4 3 r,23 19 3 2 r,21 20 2 1 r,28 6 2 3 y,30 5 2 1 y,4 22 32 1 d',
+    // 2. caja de paltas
+    '10 5 2 2 v,9 7 4 3 v,8 10 6 4 v,17 3 2 2 v,16 5 4 3 v,15 8 6 6 v,25 5 4 1 v,23 6 8 3 v,24 9 6 5 v,25 7 4 6 l,26 9 2 3 o,5 14 30 8 o,5 14 30 2 r,9 17 4 3 n,27 17 4 3 n,16 17 8 2 c,3 22 34 1 d',
+    // 3. lavadora con burbujas
+    '11 3 18 19 c,13 5 4 2 g,24 5 3 2 r,11 8 18 1 g,15 10 10 1 d,14 11 12 8 d,15 19 10 1 d,16 12 8 6 n,16 15 8 3 r,18 14 3 1 r,13 22 3 1 g,24 22 3 1 g,32 4 3 3 c,34 10 2 2 c,31 14 4 4 c,32 15 2 2 n,5 6 3 3 c,6 7 1 1 n,4 13 2 2 c',
+    // 4. molde de queso y tajada
+    '8 8 20 2 c,6 10 24 10 y,8 20 20 2 y,6 10 24 2 c,11 13 3 3 d,19 15 4 3 d,23 12 2 2 d,32 14 2 8 y,34 16 2 6 y,36 18 2 4 y,33 18 1 2 d,4 22 34 1 d',
+    // 5. bolsa de chifles
+    '12 2 2 2 r,16 2 2 2 r,20 2 2 2 r,24 2 2 2 r,12 3 16 3 r,13 6 14 2 o,11 8 18 13 r,12 21 2 1 r,16 21 2 1 r,20 21 2 1 r,24 21 2 1 r,14 10 12 8 c,16 12 4 4 y,17 13 2 2 o,21 11 4 4 y,22 12 2 2 o,3 16 5 4 y,4 17 3 2 o,31 17 5 4 y,32 18 3 2 o,32 10 4 4 y,33 11 2 2 o,3 22 34 1 d',
+    // 6. reja y chispas de soldadura
+    '5 4 22 2 c,5 19 22 2 c,6 3 2 19 c,11 2 2 20 c,16 1 2 21 c,21 2 2 20 c,25 3 2 19 c,15 0 4 1 r,30 12 4 4 r,32 16 2 6 g,29 10 2 2 y,35 9 2 2 y,28 15 1 1 y,36 14 1 1 y,32 7 1 2 y,3 22 34 1 d',
+    // 7. soporte metalico y cotizacion
+    '5 5 4 17 g,9 18 14 4 g,9 14 4 4 g,13 16 2 2 g,6 7 2 2 n,6 13 2 2 n,18 19 2 2 n,23 3 13 16 c,25 6 9 1 g,25 9 7 1 g,25 12 9 1 g,25 15 4 2 r,31 14 1 2 r,32 15 1 2 r,34 13 1 3 r,3 22 34 1 d',
+    // 8. aire acondicionado y calendario
+    '3 3 22 9 c,3 9 22 1 g,5 10 18 1 d,20 5 3 2 r,6 14 2 2 g,7 17 2 2 g,13 14 2 2 g,14 17 2 2 g,20 14 2 2 g,21 17 2 2 g,28 8 10 13 c,28 8 10 3 r,30 6 1 3 g,35 6 1 3 g,30 13 2 2 d,34 13 2 2 d,30 17 2 2 d,34 17 2 2 r,3 22 35 1 d',
+    // 9. balanza con monedas
+    '19 3 2 17 c,7 5 26 2 c,18 2 4 2 r,14 20 12 2 c,8 7 1 5 g,5 12 8 2 c,6 10 6 2 y,7 8 4 2 y,31 7 1 9 g,28 16 8 2 c,29 14 6 2 y,3 22 34 1 d',
+    // 10. bodega con la persiana a medias
+    '6 7 28 15 d,5 3 30 4 c,5 7 5 2 r,10 7 5 2 c,15 7 5 2 r,20 7 5 2 c,25 7 5 2 r,30 7 5 2 c,9 10 14 2 g,9 13 14 2 g,9 16 14 1 g,10 18 3 4 n,14 18 8 4 n,26 12 6 10 o,30 17 1 2 y,12 4 16 2 r,3 22 34 1 d'
+  ];
+  document.querySelectorAll('.pista article').forEach((tarjeta, n) => {
+    const rects = DIBUJOS[n].split(',').map((t) => {
+      const [x, y, w, h, c] = t.split(' ');
+      return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${TINTAS[c]}"/>`;
+    }).join('');
+    tarjeta.querySelector('em').insertAdjacentHTML('afterend', `<svg class="dibujo" viewBox="0 0 40 24" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`);
+  });
+
   // Tarjetas: dilema y apuesta. La apuesta queda solo en esta pagina; no se envia a ningun lado.
   const ventana = $('dilema'), apuestas = {};
   let suave = null;
