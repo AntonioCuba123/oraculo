@@ -310,3 +310,7 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 @media (max-width: 36rem) { .viva .parlamento { bottom: 3svh; padding: 0.75rem 1rem; font-size: 1.05rem; } .parlamento .quien, .parlamento .rol { font-size: 0.75rem; } }
 .viva .parlamento { background: rgb(0 0 0 / 0.95); }
 .parlamento .rol { color: #ff6a80; font-weight: 700; }
+.ciencia { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 3rem; align-items: center; }
+.ciencia img { display: block; width: 100%; height: auto; }
+.franja { margin: 0; padding: clamp(2.5rem, 8vw, 5rem) 6vw; background: var(--acento); color: #000; font-weight: 700; font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.25; text-align: center; text-wrap: balance; }
+@media (max-width: 60rem) { .ciencia { grid-template-columns: 1fr; gap: 1.5rem; } .ciencia img { max-width: 22rem; margin: 0 auto; } }
