@@ -306,6 +306,25 @@ Cada cliente simulado toma el plan donde más le sobra (lo que lo valora menos e
 
 **El giro.** Un competidor lanza una agenda gratis y lo que valoran el Básico cae a entre S/ 0 y S/ 35 (`casos/planes-turnito-giro.csv`). ¿Qué pasa con los clientes del Básico? ¿Ganas más o menos que antes? Explica cómo se puede perder clientes y no perder dinero.
 
+## Variante: con respuestas de una encuesta
+
+Después de resolver un caso con tu rango (`--wtp`), repítelo con respuestas sueltas (`--wtp-file`) y compara. Los archivos son **sintéticos**: 40 montos inventados por computadora dentro del rango de cada caso. No son encuestas reales, y sus resultados no coinciden con `SOLUCIONES.md`.
+
+| Caso | Comando |
+|---|---|
+| 1. Salsa de Rosa | `node oraculo.js precio --min 6 --max 16 --cost 4.5 --fixed-cost 3000 --market-size 1500 --wtp-file casos/encuesta-sintetica-salsa.csv --runs 100` |
+| 2. Palta de Julio | `node oraculo.js precio --min 18 --max 36 --cost 16 --fixed-cost 2500 --market-size 500 --wtp-file casos/encuesta-sintetica-palta.csv --runs 100` |
+| 4. Quesería de Elena | `node oraculo.js precio --min 16 --max 32 --cost 14 --fixed-cost 2000 --market-size 600 --wtp-file casos/encuesta-sintetica-queso.csv --runs 100` |
+| 4. Quesería, con la marca grande | `node oraculo.js precio --min 16 --max 32 --cost 14 --fixed-cost 2000 --market-size 600 --wtp-file casos/encuesta-sintetica-queso-marca.csv --runs 100` |
+| 5. Chifles, solo conocidos | `node oraculo.js precio --min 2 --max 7 --cost 2 --fixed-cost 4000 --market-size 3000 --wtp-file casos/encuesta-sintetica-chifles-conocidos.csv --runs 100` |
+| 5. Chifles, fuera del círculo | `node oraculo.js precio --min 2 --max 7 --cost 2 --fixed-cost 4000 --market-size 3000 --wtp-file casos/encuesta-sintetica-chifles.csv --runs 100` |
+| 6. Rejas de Víctor | `node oraculo.js precio --min 150 --max 350 --cost 140 --fixed-cost 8000 --market-size 150 --wtp-file casos/encuesta-sintetica-rejas.csv --runs 100` |
+| 8. Plan de Raúl | `node oraculo.js precio --min 60 --max 160 --cost 45 --fixed-cost 4000 --market-size 150 --churn 0.05 --cac 120 --wtp-file casos/encuesta-sintetica-plan.csv --runs 100` |
+
+En el caso 5, compara las dos encuestas de chifles: con la de conocidos parece buen negocio y con la otra se pierde plata.
+
+Los casos 3 y 7 ya traen su archivo. Los casos 9 y 10 usan `tasa`, que no lee archivos. Con `--wtp-file` no se pueden usar `--sensibilidad`, `--cruce` ni `--escenarios`.
+
 ## Tu propio negocio
 
 Escribe tu caso como los de arriba, en un párrafo. Llena la hoja de ocho puntos, arma el comando y ejecútalo. Después responde:

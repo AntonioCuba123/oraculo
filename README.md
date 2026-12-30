@@ -68,7 +68,7 @@ Son los mismos diez de la [página del webinar](https://oraculo-webinar.acuba010
 | [9. La financiera de Patricia](EJERCICIOS.md#caso-9-la-financiera-de-patricia) | 5 | Finanzas | ¿Cobrar lo más alto posible? |
 | [10. Las bodegas dejan de pagar](EJERCICIOS.md#caso-10-cuando-las-bodegas-dejan-de-pagar) | 5 | Finanzas | ¿Cuándo dejas de prestar? |
 
-La carpeta `casos/` no contiene los diez: guarda archivos de datos que usan algunos comandos (las cotizaciones de Carmen, respuestas de ejemplo de una lavandería, la tarjeta de la granola y los planes de Turnito).
+La carpeta `casos/` no contiene los diez: guarda archivos de datos que usan algunos comandos: las cotizaciones de Carmen, respuestas de ejemplo de una lavandería, la tarjeta de la granola, los planes de Turnito y [encuestas sintéticas](EJERCICIOS.md#variante-con-respuestas-de-una-encuesta) para los casos 1, 2, 4, 5, 6 y 8.
 
 Las soluciones están en [SOLUCIONES.md](SOLUCIONES.md) y las salidas correctas en `salidas/ejercicios`.
 
