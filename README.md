@@ -155,7 +155,7 @@ node oraculo.js precio --preset mi-negocio.json --umbral utilidad-minima=TU_META
 `entrevistar` crea clientes simulados con un modelo de Claude y les pregunta por qué **no** comprarían. Devuelve los frenos agrupados y qué comprobar primero con gente real.
 
 ```bash
-npm install @anthropic-ai/sdk        # en la carpeta descargada; la version de npm aun no trae entrevistar
+npm install @anthropic-ai/sdk        # solo si usas la carpeta; con npm -g ya viene
 ant auth login                       # o define ANTHROPIC_API_KEY, ant: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 node oraculo.js entrevistar --producto "granola artesanal de 250 g" --precio 19 --cliente "oficinista en Lima"
 ```
