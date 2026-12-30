@@ -11,7 +11,7 @@
 
   if (ZOOM_URL) { $('zoom').href = ZOOM_URL; $('zoom').hidden = false; $('pronto').hidden = true; }
 
-  const FIN = INICIO + 75 * 60000;
+  const FIN = INICIO + 90 * 60000;
   function cuenta() {
     const ahora = Date.now(), s = Math.max(0, Math.floor((INICIO - ahora) / 1000));
     const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
@@ -287,45 +287,49 @@
   ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); });
   ventana.addEventListener('close', () => { document.documentElement.classList.remove('con-dilema'); if (suave) suave.start(); });
 
+  // La pagina corta no trae los actos 3 a 5: se usan elementos sueltos.
+  const opcional = (id) => $(id) || document.createElement('div');
+  const resumen = opcional('resumen'), venta = opcional('venta'), regla = opcional('regla'), vender = opcional('vender');
+
   // Actos 2 a 5. Caso inventado: el oraculo supone que pagarian entre 15 y 80 dracmas,
   // y la venta "real" sale al 65% de lo que supuso.
-  const inicial = { veredicto: $('veredicto').innerHTML, resumen: $('resumen').innerHTML };
+  const inicial = { veredicto: $('veredicto').innerHTML, resumen: resumen.innerHTML };
   const probabilidad = (precio) => Math.max(0, Math.min(1, (80 - precio) / 65));
   const cuadricula = (n, total) => `<pre aria-hidden="true">${('#'.repeat(n) + '.'.repeat(total - n)).match(/.{1,20}/g).join('\n')}</pre>`;
   const reajustar = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
-  const ir = (id) => { if (suave) suave.scrollTo(id); else document.querySelector(id).scrollIntoView(); };
+  const ir = (id) => { if (!document.querySelector(id)) return; if (suave) suave.scrollTo(id); else document.querySelector(id).scrollIntoView(); };
 
   $('dracmas').addEventListener('input', (e) => {
     $('monto').textContent = e.target.value;
     // Otro precio es otra prueba: se borra lo anterior.
     $('veredicto').innerHTML = inicial.veredicto;
-    $('resumen').innerHTML = inicial.resumen;
-    $('venta').replaceChildren();
-    $('regla').disabled = $('vender').disabled = true;
+    resumen.innerHTML = inicial.resumen;
+    venta.replaceChildren();
+    regla.disabled = vender.disabled = true;
   });
   $('dracmas').addEventListener('change', reajustar);
-  $('regla').addEventListener('input', (e) => { $('meta').textContent = e.target.value; });
+  regla.addEventListener('input', (e) => { $('meta').textContent = e.target.value; });
 
   $('apostar').addEventListener('click', () => {
     const precio = +$('dracmas').value, compran = Math.round(probabilidad(precio) * 100);
     $('veredicto').innerHTML = `${cuadricula(compran, 100)}
       <p class="lead">A ${precio} dracmas comprarían <b>${compran} de 100</b>.</p>
       <p class="nota">Caso inventado. El oráculo supone que pagarían entre 15 y 80 dracmas: eso todavía no lo sabes.</p>`;
-    $('venta').replaceChildren();
-    $('resumen').innerHTML = inicial.resumen;
-    $('regla').disabled = $('vender').disabled = false;
+    venta.replaceChildren();
+    resumen.innerHTML = inicial.resumen;
+    regla.disabled = vender.disabled = false;
     reajustar();
     ir('#acto3');
   });
 
-  $('vender').addEventListener('click', () => {
-    const precio = +$('dracmas').value, meta = +$('regla').value, p = probabilidad(precio);
+  vender.addEventListener('click', () => {
+    const precio = +$('dracmas').value, meta = +regla.value, p = probabilidad(precio);
     const supuso = Math.round(p * 60), vendio = Math.round(p * 60 * 0.65), cumple = vendio >= meta;
-    $('regla').disabled = $('vender').disabled = true;
-    $('venta').innerHTML = `${cuadricula(vendio, 60)}
+    regla.disabled = vender.disabled = true;
+    venta.innerHTML = `${cuadricula(vendio, 60)}
       <p class="lead">Compraron <b>${vendio} de 60</b>. Tu regla pedía ${meta}: <b>${cumple ? 'sigues' : 'no sigues'}</b>.</p>
       <p class="nota">La regla quedó grabada. Si la cambias después, ya no es una prueba.</p>`;
-    $('resumen').innerHTML = `<dl>
+    resumen.innerHTML = `<dl>
       <dt>Apostaste</dt><dd>${precio} dracmas</dd>
       <dt>Se suponía</dt><dd>${supuso} de 60</dd>
       <dt>Tu regla</dt><dd>al menos ${meta} de 60</dd>

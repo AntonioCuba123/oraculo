@@ -57,26 +57,6 @@
   </div>
 </section>
 
-<section class="agenda" id="agenda">
-  <h2>¿Qué pasa en los 90 minutos?</h2>
-  <ol>
-    <li><time>18:00</time><h3>Sabes o supones</h3><p>Separamos lo que sabes de lo que crees, y dejamos todo listo.</p><p class="llevas"><b>Te llevas</b> Una hoja de ocho puntos para tu negocio.</p></li>
-    <li><time>18:17</time><h3>Tres casos en vivo</h3><p>Una salsa, unos chifles y un plan de mantenimiento, con una pausa.</p><p class="llevas"><b>Te llevas</b> Cómo cazar el error antes de poner la plata.</p></li>
-    <li><time>19:06</time><h3>De la apuesta a la prueba</h3><p>Comprobamos tus apuestas de los diez casos.</p><p class="llevas"><b>Te llevas</b> La regla para seguir o parar, escrita antes de probar.</p></li>
-    <li><time>19:16</time><h3>Tu negocio y preguntas</h3><p>Pruebas tus propios números. Cerramos a las 19:30.</p><p class="llevas"><b>Te llevas</b> Tu primera prueba, en una línea.</p></li>
-  </ol>
-  <p class="nota">Hora de Perú. Horarios aproximados. Los casos son inventados.</p>
-  <p><a class="boton" href="#inscripcion">Reservar mi sitio gratis &rarr;</a></p>
-</section>
-
-<section class="expone">
-  <img class="foto" src="img/expositor.webp" width="720" height="720" alt="Ricardo Cuba" loading="lazy">
-  <div>
-    <h2>Expone Ricardo Cuba</h2>
-    <p>Builder de ORACULO, Prezzio, Finko, Rastro y Climarket. Conduce la sesión y los ejercicios en vivo.</p>
-  </div>
-</section>
-
 <section class="acto1" aria-label="Los cinco sabios y el precio">
   <div class="camara"><img src="img/mesa.webp" width="2048" height="2048" loading="lazy" alt="Vista desde arriba: cinco sabios griegos sentados alrededor de una mesa roja en forma de O, con un pulpo rojo al centro"></div>
   <p class="parlamento"><b>Acto 1 · El dilema</b>Cinco genios. Ni uno sabe cuánto cobrar. Tranqui, no eres el único.</p>
@@ -89,55 +69,15 @@
 </section>
 
 <section class="apuesta" id="apuesta">
-  <p class="dato">Acto 2 · La apuesta</p>
+  <p class="dato">La apuesta</p>
   <h2>Ya pues, ¿cuánto le cobras?</h2>
   <p>Es la obra de un sabio y alguien la quiere. Lanza tu precio.</p>
   <p><output id="monto" for="dracmas">40</output> dracmas</p>
   <label for="dracmas">Tu precio</label>
   <input id="dracmas" type="range" min="10" max="100" step="5" value="40">
   <button type="button" class="boton" id="apostar">Apuesto</button>
+  <div id="veredicto" aria-live="polite"></div>
 </section>
-
-<section class="acto oraculo" id="acto3">
-  <div class="vineta" role="img" aria-label="El pulpo rojo con la bola de cristal"></div>
-  <p class="dato">Acto 3 · El oráculo</p>
-  <h2>El oráculo supone.</h2>
-  <div id="veredicto" aria-live="polite"><p>Primero apuesta un precio en el acto 2.</p></div>
-</section>
-
-<section class="acto prueba" id="acto4">
-  <div class="vineta" role="img" aria-label="Pítaco rompe una etiqueta de precio con un mazo"></div>
-  <p class="dato">Acto 4 · La prueba</p>
-  <h2>Di tu número antes.</h2>
-  <p>Vas a ofrecer la obra a 60 personas. ¿Con cuántas ventas sigues? Dilo ahora: después no vale cambiarlo.</p>
-  <label for="regla">Sigo si compran al menos <output id="meta" for="regla">30</output> de 60</label>
-  <input id="regla" type="range" min="1" max="60" value="30" disabled>
-  <button type="button" class="boton" id="vender" disabled>Salir a vender</button>
-  <div id="venta" aria-live="polite"></div>
-</section>
-
-<section class="acto invitacion" id="acto5">
-  <div class="vineta" role="img" aria-label="Los cinco sabios alrededor de la mesa redonda"></div>
-  <p class="dato">Acto 5 · La invitación</p>
-  <h2>Ahora, con tu negocio.</h2>
-  <div id="resumen" aria-live="polite"><p>Juega los actos 2 a 4 y aquí verás tu prueba completa.</p></div>
-  <p><a class="boton" href="#inscripcion">Inscríbete gratis · 14 de enero</a></p>
-</section>
-
-<section class="consola">
-  <div>
-    <h2>Sí, vamos a usar la pantalla negra.</h2>
-    <p>Tranqui: te llevamos de la mano. Mejor pelearte con la terminal un rato que perder tu plata.</p>
-  </div>
-  <div class="ventana">
-    <p class="ventana-barra">terminal</p>
-    <pre><span>$</span> node oraculo.js verificar
-LISTO: ORACULO funciona en tu computadora.
-<span>$</span> <i></i></pre>
-  </div>
-</section>
-
-<p class="franja">La IA te responde todo. Quién te va a pagar, todavía no.</p>
 
 <section class="ensayo" id="simulador">
   <div class="ensayo-texto">
@@ -169,15 +109,6 @@ LISTO: ORACULO funciona en tu computadora.
 
 <p class="llamado"><a class="boton" href="#inscripcion">Quiero ensayar mi precio en vivo &rarr;</a></p>
 
-<section class="ciencia">
-  <img src="img/mano.webp" width="944" height="944" loading="lazy" alt="Una mano de mármol suelta una tablilla rota con un foco apagado; otra sostiene una con un foco encendido.">
-  <div>
-  <h2>Abandonar una mala idea a tiempo <span class="acento">también es ganar.</span></h2>
-  <p class="lead">En cuatro ensayos con 759 empresas, quienes aprendieron a tratar sus ideas como hipótesis descartaron más ideas e hicieron pocos cambios de rumbo, en vez de ninguno o muchos.</p>
-  <p class="nota"><a href="https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.3580" rel="noopener">Camuffo y otros, Strategic Management Journal, 2024</a>. El estudio evaluó una formación, no este webinar ni ORACULO.</p>
-  </div>
-</section>
-
 <section class="practica metodo">
   <h2>Deja de adivinar con tu plata</h2>
   <p>Cinco pasos con un caso inventado: Lucía quiere vender granola por suscripción antes de comprar el horno.</p>
@@ -191,28 +122,13 @@ LISTO: ORACULO funciona en tu computadora.
   <p class="nota">La meta es no perder plata en el mes. Cifras simuladas con ORACULO: <code>node oraculo.js experimento</code>.</p>
 </section>
 
-<section class="practica">
-  <h2>Lo que vas a practicar</h2>
-  <ol>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><b>Valida tus supuestos</b><span>Separa lo que sabes de lo que estás creyendo.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V14h4v7zM10 21V9h4v12zM17 21V3h4v18z"/></svg><b>Encuentra tu punto de quiebre</b><span>El alza de costos o la caída de precio que rompe tu negocio.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4 20h16L14 9V3M7 15h10"/></svg><b>Detecta riesgos a tiempo</b><span>Costos olvidados y mercados inflados.</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Define qué comprobar primero</b><span>La prueba más barata antes de invertir.</span></li>
-  </ol>
-</section>
-
-<section class="decisiones">
-  <h2>¿Qué decisión vas a ensayar?</h2>
-  <p class="lead">Los sabios no se pusieron de acuerdo. Cada uno trae una pregunta: ensáyala tú.</p>
-  <ul>
-    <li><div class="retrato tales" aria-hidden="true"></div><b>Tales pregunta</b><h3>¿Cuánto cobro?</h3><p>El precio que más vende casi nunca es el que más te deja.</p></li>
-    <li><div class="retrato pitaco" aria-hidden="true"></div><b>Pítaco pregunta</b><h3>Subió mi insumo, ¿subo mi precio?</h3><p>Corre tu caso con el costo de antes y con el nuevo, y compara.</p></li>
-    <li><div class="retrato quilon" aria-hidden="true"></div><b>Quilón pregunta</b><h3>¿Me conviene rebajar?</h3><p>Venderás más, pero cada venta deja menos. Compara con tu precio de hoy.</p></li>
-    <li><div class="retrato bias" aria-hidden="true"></div><b>Bías pregunta</b><h3>¿Mis ventas me dan la razón?</h3><p>Corrige lo que suponías con lo que de verdad te compraron.</p></li>
-    <li><div class="retrato solon" aria-hidden="true"></div><b>Solón pregunta</b><h3>Si presto, ¿a qué tasa?</h3><p>Si cobras más, también puede subir quién no te paga.</p></li>
-    <li><div class="retrato pulpo" aria-hidden="true"></div><b>El pulpo pregunta</b><h3>¿Cobro por mes?</h3><p>Un cliente que se queda vale más que una venta. Mira cuántos se te van.</p></li>
-  </ul>
-  <p class="nota">Para ir más lejos (qué función agregar, si tus clientes dejarían a su proveedor o cuánto riesgo aguanta tu cartera), el kit trae el motor <code>prezzio</code>. Es para usuarios avanzados.</p>
+<section class="ciencia">
+  <img src="img/mano.webp" width="944" height="944" loading="lazy" alt="Una mano de mármol suelta una tablilla rota con un foco apagado; otra sostiene una con un foco encendido.">
+  <div>
+  <h2>Abandonar una mala idea a tiempo <span class="acento">también es ganar.</span></h2>
+  <p class="lead">En cuatro ensayos con 759 empresas, quienes aprendieron a tratar sus ideas como hipótesis descartaron más ideas e hicieron pocos cambios de rumbo, en vez de ninguno o muchos.</p>
+  <p class="nota"><a href="https://sms.onlinelibrary.wiley.com/doi/10.1002/smj.3580" rel="noopener">Camuffo y otros, Strategic Management Journal, 2024</a>. El estudio evaluó una formación, no este webinar ni ORACULO.</p>
+  </div>
 </section>
 
 <section class="casos" id="casos">
@@ -236,11 +152,23 @@ LISTO: ORACULO funciona en tu computadora.
 
 <p class="llamado"><a class="boton" href="#inscripcion">Comprobar mis apuestas el 14 &rarr;</a></p>
 
-<section class="dos">
+<section class="agenda" id="agenda">
+  <h2>¿Qué pasa en los 90 minutos?</h2>
+  <ol>
+    <li><time>18:00</time><h3>Sabes o supones</h3><p>Separamos lo que sabes de lo que crees, y dejamos todo listo.</p><p class="llevas"><b>Te llevas</b> Una hoja de ocho puntos para tu negocio.</p></li>
+    <li><time>18:17</time><h3>Tres casos en vivo</h3><p>Una salsa, unos chifles y un plan de mantenimiento, con una pausa.</p><p class="llevas"><b>Te llevas</b> Cómo cazar el error antes de poner la plata.</p></li>
+    <li><time>19:06</time><h3>De la apuesta a la prueba</h3><p>Comprobamos tus apuestas de los diez casos.</p><p class="llevas"><b>Te llevas</b> La regla para seguir o parar, escrita antes de probar.</p></li>
+    <li><time>19:16</time><h3>Tu negocio y preguntas</h3><p>Pruebas tus propios números. Cerramos a las 19:30.</p><p class="llevas"><b>Te llevas</b> Tu primera prueba, en una línea.</p></li>
+  </ol>
+  <p class="nota">Hora de Perú. Horarios aproximados. Los casos son inventados.</p>
+  <p><a class="boton" href="#inscripcion">Reservar mi sitio gratis &rarr;</a></p>
+</section>
+
+<section class="expone">
+  <img class="foto" src="img/expositor.webp" width="720" height="720" alt="Ricardo Cuba" loading="lazy">
   <div>
-    <h2>Llega con todo instalado</h2>
-    <p>Toma unos 10 minutos: Node.js 20 o superior y el kit de ORACULO. Funciona sin internet una vez instalado y tus números no salen de tu computadora.</p>
-    <p><a class="enlace" href="https://github.com/AntonioCuba123/oraculo#1-instala-10-minutos-antes-del-webinar">Ver los pasos de instalación</a></p>
+    <h2>Expone Ricardo Cuba</h2>
+    <p>Builder de ORACULO, Prezzio, Finko, Rastro y Climarket. Conduce la sesión y los ejercicios en vivo.</p>
   </div>
 </section>
 
@@ -254,6 +182,15 @@ LISTO: ORACULO funciona en tu computadora.
     <a class="enlace" href="webinar.ics" download>Guardar la fecha</a>
   </p>
   <p class="nota">ORACULO: una herramienta abierta que simula clientes en tu computadora.<br>No predice ventas ni decide por ti. Te muestra qué pasaría si tus supuestos fueran ciertos.</p>
+</section>
+
+<section class="dos">
+  <div>
+    <h2>Llega con todo instalado</h2>
+    <p>Toma unos 10 minutos: Node.js 20 o superior y el kit de ORACULO. Funciona sin internet una vez instalado y tus números no salen de tu computadora.</p>
+    <p>Sí, vamos a usar la pantalla negra: te llevamos de la mano.</p>
+    <p><a class="enlace" href="https://github.com/AntonioCuba123/oraculo#1-instala-10-minutos-antes-del-webinar">Ver los pasos de instalación</a></p>
+  </div>
 </section>
 </main>
 
