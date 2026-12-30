@@ -331,3 +331,22 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .retrato.quilon { background-position: 50% 98%; }
 .retrato.pitaco { background-position: 0 64%; }
 .decisiones .retrato.pulpo { background-size: 230%; background-position: 50% 46%; }
+
+/* Primera pantalla en celular: titulo, fecha y boton antes que lo demas */
+.cuando { display: none; font-weight: 700; }
+@media (max-width: 60rem) {
+  .portada { padding-top: 4.5rem; }
+  .escultura { width: min(34%, 8rem); }
+  .intro { display: flex; flex-direction: column; align-items: flex-start; }
+  .intro > * { order: 2; }
+  .intro > h1, .intro > .sub, .intro > .cuando, .intro > p:last-child { order: 1; }
+  .intro > h1 { margin-top: 0.75rem; }
+  .intro > .sub { margin-bottom: 0.5rem; }
+  .intro > p:last-child { margin-bottom: 1.75rem; }
+  .cuando { display: block; margin-bottom: 1rem; }
+}
+
+/* Letra minima: 13 px */
+.barra small, .barra .cuenta, .d-rotulo, .d-reloj, .d-datos, .dato, .nota, .nota a, .nota code, .pista em,
+.parlamento b, .parlamento .quien, .parlamento .rol, .ventana-barra, .diez ul, .cifras span, .decisiones li > b { font-size: 0.8125rem; }
+@media (max-width: 24rem) { .intro .boton { padding-inline: 1rem; font-size: 0.9rem; white-space: nowrap; } }
