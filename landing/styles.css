@@ -350,3 +350,13 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .barra small, .barra .cuenta, .d-rotulo, .d-reloj, .d-datos, .dato, .nota, .nota a, .nota code, .pista em,
 .parlamento b, .parlamento .quien, .parlamento .rol, .ventana-barra, .diez ul, .cifras span, .decisiones li > b { font-size: 0.8125rem; }
 @media (max-width: 24rem) { .intro .boton { padding-inline: 1rem; font-size: 0.9rem; white-space: nowrap; } }
+
+.agenda { border-top: 2px solid var(--acento); }
+.agenda ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem; margin: 2rem 0 1.5rem; padding: 0; list-style: none; }
+.agenda li { display: flex; flex-direction: column; gap: 0.5rem; border-top: 0; border-left: 2px solid var(--acento); padding: 0 0 0 1rem; }
+.agenda li::before { content: none; }
+.agenda time { color: var(--acento); font-weight: 700; font-size: 1.4rem; }
+.agenda h3, .agenda li p { margin: 0; }
+.agenda li p { color: var(--suave); }
+.agenda .llevas { margin-top: auto; color: var(--texto); }
+.agenda .llevas b { display: block; color: var(--acento); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; }
