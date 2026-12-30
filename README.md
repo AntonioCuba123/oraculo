@@ -53,6 +53,23 @@ Los ejemplos que siguen usan la opción A. Con la opción B, cambia `node oracul
 
 Hay diez casos de negocio en [EJERCICIOS.md](EJERCICIOS.md), de agro, metalmecánica, finanzas, consumo masivo y servicios, con números inventados, en cinco niveles de dificultad. En cada uno identificas la decisión, los datos y los supuestos, armas el comando con la guía y lo ejecutas.
 
+Son los mismos diez de la [página del webinar](https://oraculo-webinar.acuba0103.workers.dev/#casos):
+
+| Caso | Nivel | Sector | La pregunta |
+|---|---|---|---|
+| [1. La salsa de Rosa](EJERCICIOS.md#caso-1-la-salsa-de-rosa) | 1 | Consumo masivo | ¿Vender más soles o ganar más? |
+| [2. La palta de Julio](EJERCICIOS.md#caso-2-la-palta-de-julio) | 1 | Agro | "Es solo un sol o dos". |
+| [3. La lavandería de Nora](EJERCICIOS.md#caso-3-la-lavandería-de-nora) | 2 | Servicios | Local chico o local grande. |
+| [4. La quesería de Elena](EJERCICIOS.md#caso-4-la-quesería-de-elena) | 2 | Agro | Llega una marca grande. |
+| [5. Los chifles de tu socio](EJERCICIOS.md#caso-5-los-chifles-de-tu-socio) | 3 | Consumo masivo | Promete una fortuna. ¿Le crees? |
+| [6. Las rejas de Víctor](EJERCICIOS.md#caso-6-las-rejas-de-víctor) | 3 | Metalmecánica | Una soldadora nueva sobre la mesa. |
+| [7. Los soportes de Carmen](EJERCICIOS.md#caso-7-los-soportes-de-carmen) | 4 | Metalmecánica | Lo que dicen catorce cotizaciones. |
+| [8. El plan de Raúl](EJERCICIOS.md#caso-8-el-plan-de-mantenimiento-de-raúl) | 4 | Servicios | Cuánto vale que el cliente se quede. |
+| [9. La financiera de Patricia](EJERCICIOS.md#caso-9-la-financiera-de-patricia) | 5 | Finanzas | ¿Cobrar lo más alto posible? |
+| [10. Las bodegas dejan de pagar](EJERCICIOS.md#caso-10-cuando-las-bodegas-dejan-de-pagar) | 5 | Finanzas | ¿Cuándo dejas de prestar? |
+
+La carpeta `casos/` no contiene los diez: guarda archivos de datos que usan algunos comandos (las cotizaciones de Carmen, respuestas de ejemplo de una lavandería, la tarjeta de la granola y los planes de Turnito).
+
 Las soluciones están en [SOLUCIONES.md](SOLUCIONES.md) y las salidas correctas en `salidas/ejercicios`.
 
 Hay además un caso extra sobre varios planes a la vez (Turnito), que usa el comando `planes`.
@@ -138,7 +155,7 @@ node oraculo.js precio --preset mi-negocio.json --umbral utilidad-minima=TU_META
 `entrevistar` crea clientes simulados con un modelo de Claude y les pregunta por qué **no** comprarían. Devuelve los frenos agrupados y qué comprobar primero con gente real.
 
 ```bash
-npm install @anthropic-ai/sdk        # solo si usas la carpeta; con npm -g ya viene
+npm install @anthropic-ai/sdk        # en la carpeta descargada; la version de npm aun no trae entrevistar
 ant auth login                       # o define ANTHROPIC_API_KEY, ant: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 node oraculo.js entrevistar --producto "granola artesanal de 250 g" --precio 19 --cliente "oficinista en Lima"
 ```
