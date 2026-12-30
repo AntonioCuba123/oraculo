@@ -279,10 +279,24 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .viva .camara { position: absolute; left: 50%; top: 50%; width: max(100vw, 100svh); height: max(100vw, 100svh); translate: -50% -50%; }
 .viva .camara img { width: 100%; height: 100%; }
 .viva .parlamento { position: absolute; left: 50%; bottom: 7svh; translate: -50% 0; width: min(34rem, calc(100% - 2rem)); margin: 0; opacity: 0; }
-.apuesta { display: grid; justify-items: center; text-align: center; }
-.apuesta h2, .apuesta p { margin-inline: auto; }
+.apuesta, .acto { display: grid; justify-items: center; text-align: center; }
+.apuesta h2, .apuesta p, .acto h2, .acto p { margin-inline: auto; }
 .apuesta label { display: block; margin-top: 1rem; }
-.apuesta input { width: min(28rem, 100%); margin-bottom: 1.5rem; }
+.apuesta input, .acto input { width: min(28rem, 100%); margin-bottom: 1.5rem; }
 #monto { font: 700 clamp(3rem, 12vw, 7rem)/1 var(--display); color: var(--acento); }
 #veredicto { margin-top: 1.5rem; }
-#veredicto pre { color: var(--acento); font: 700 1rem/1.3 var(--mono); letter-spacing: 0.2em; }
+#veredicto pre, #venta pre { color: var(--acento); font: 700 1rem/1.3 var(--mono); letter-spacing: 0.2em; }
+.acto label { display: block; }
+#meta { color: var(--acento); font-weight: 700; }
+#veredicto, #venta, #resumen { max-width: 40rem; }
+#venta { margin-top: 1.5rem; }
+#resumen dl { display: grid; grid-template-columns: auto auto; gap: 0.4rem 1.5rem; justify-content: center; text-align: left; border: 2px solid var(--acento); padding: 1rem 1.5rem; }
+#resumen dt { opacity: 0.7; }
+#resumen dd { margin: 0; font-weight: 700; }
+/* Recortes de la misma imagen del acto 1. */
+.vineta { width: min(100%, 48rem); aspect-ratio: 16 / 7; margin-bottom: 1.5rem; border: 2px solid var(--acento); background: url(img/agora.webp) no-repeat; }
+.oraculo .vineta { background-size: 200%; background-position: 40% 28%; }
+.prueba .vineta { background-size: 220%; background-position: 82% 76%; }
+.invitacion .vineta { background-size: 100%; background-position: 50% 45%; }
+.acto { padding-top: 2rem; }
+.vineta { height: min(28svh, 17rem); aspect-ratio: auto; }

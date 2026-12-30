@@ -141,16 +141,51 @@
   ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); });
   ventana.addEventListener('close', () => { document.documentElement.classList.remove('con-dilema'); if (suave) suave.start(); });
 
-  $('dracmas').addEventListener('input', (e) => { $('monto').textContent = e.target.value; $('veredicto').replaceChildren(); });
+  // Actos 2 a 5. Caso inventado: el oraculo supone que pagarian entre 15 y 80 dracmas,
+  // y la venta "real" sale al 65% de lo que supuso.
+  const inicial = { veredicto: $('veredicto').innerHTML, resumen: $('resumen').innerHTML };
+  const probabilidad = (precio) => Math.max(0, Math.min(1, (80 - precio) / 65));
+  const cuadricula = (n, total) => `<pre aria-hidden="true">${('#'.repeat(n) + '.'.repeat(total - n)).match(/.{1,20}/g).join('\n')}</pre>`;
+  const reajustar = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+  const ir = (id) => { if (suave) suave.scrollTo(id); else document.querySelector(id).scrollIntoView(); };
+
+  $('dracmas').addEventListener('input', (e) => {
+    $('monto').textContent = e.target.value;
+    // Otro precio es otra prueba: se borra lo anterior.
+    $('veredicto').innerHTML = inicial.veredicto;
+    $('resumen').innerHTML = inicial.resumen;
+    $('venta').replaceChildren();
+    $('regla').disabled = $('vender').disabled = true;
+  });
+  $('dracmas').addEventListener('change', reajustar);
+  $('regla').addEventListener('input', (e) => { $('meta').textContent = e.target.value; });
+
   $('apostar').addEventListener('click', () => {
-    const precio = +$('dracmas').value;
-    // Supuesto inventado: lo que pagarian 100 compradores se reparte parejo entre 15 y 80 dracmas.
-    const compran = Math.max(0, Math.min(100, Math.round((80 - precio) / 65 * 100)));
-    const puntos = ('#'.repeat(compran) + '.'.repeat(100 - compran)).match(/.{20}/g).join('\n');
-    $('veredicto').innerHTML = `<pre aria-hidden="true">${puntos}</pre>
-      <p class="lead">A ${precio} dracmas comprarían <b>${compran} de 100</b>: ${compran * precio} dracmas.</p>
-      <p class="nota">Caso inventado. Supone que pagarían entre 15 y 80 dracmas: eso todavía no lo sabes.</p>
-      <p><a class="boton" href="#inscripcion">Pruébalo con tu negocio: inscríbete gratis</a></p>`;
+    const precio = +$('dracmas').value, compran = Math.round(probabilidad(precio) * 100);
+    $('veredicto').innerHTML = `${cuadricula(compran, 100)}
+      <p class="lead">A ${precio} dracmas comprarían <b>${compran} de 100</b>.</p>
+      <p class="nota">Caso inventado. El oráculo supone que pagarían entre 15 y 80 dracmas: eso todavía no lo sabes.</p>`;
+    $('venta').replaceChildren();
+    $('resumen').innerHTML = inicial.resumen;
+    $('regla').disabled = $('vender').disabled = false;
+    reajustar();
+    ir('#acto3');
+  });
+
+  $('vender').addEventListener('click', () => {
+    const precio = +$('dracmas').value, meta = +$('regla').value, p = probabilidad(precio);
+    const supuso = Math.round(p * 60), vendio = Math.round(p * 60 * 0.65), cumple = vendio >= meta;
+    $('regla').disabled = $('vender').disabled = true;
+    $('venta').innerHTML = `${cuadricula(vendio, 60)}
+      <p class="lead">Compraron <b>${vendio} de 60</b>. Tu regla pedía ${meta}: <b>${cumple ? 'sigues' : 'no sigues'}</b>.</p>
+      <p class="nota">La regla quedó grabada. Si la cambias después, ya no es una prueba.</p>`;
+    $('resumen').innerHTML = `<dl>
+      <dt>Apostaste</dt><dd>${precio} dracmas</dd>
+      <dt>Se suponía</dt><dd>${supuso} de 60</dd>
+      <dt>Tu regla</dt><dd>al menos ${meta} de 60</dd>
+      <dt>Pasó</dt><dd>${vendio} de 60: ${cumple ? 'sigues' : 'no sigues'}</dd></dl>
+      <p class="lead">En el webinar haces esto mismo con tu precio y tus clientes.</p>`;
+    reajustar();
   });
 
   if (!animar || !window.ScrollTrigger) return;

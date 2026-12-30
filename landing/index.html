@@ -72,8 +72,33 @@
   <p><output id="monto" for="dracmas">40</output> dracmas</p>
   <label for="dracmas">Tu precio</label>
   <input id="dracmas" type="range" min="10" max="100" step="5" value="40">
-  <button type="button" class="boton" id="apostar">Pregúntale al oráculo</button>
-  <div id="veredicto" aria-live="polite"></div>
+  <button type="button" class="boton" id="apostar">Apuesto</button>
+</section>
+
+<section class="acto oraculo" id="acto3">
+  <div class="vineta" role="img" aria-label="El pulpo rojo con la bola de cristal"></div>
+  <p class="dato">Acto 3 · El oráculo</p>
+  <h2>El oráculo supone.</h2>
+  <div id="veredicto" aria-live="polite"><p>Primero apuesta un precio en el acto 2.</p></div>
+</section>
+
+<section class="acto prueba" id="acto4">
+  <div class="vineta" role="img" aria-label="Pítaco rompe una etiqueta de precio con un mazo"></div>
+  <p class="dato">Acto 4 · La prueba</p>
+  <h2>Pon la regla antes de vender.</h2>
+  <p>Vas a ofrecer la obra a 60 personas. Decide ahora con cuántas ventas sigues adelante.</p>
+  <label for="regla">Sigo si compran al menos <output id="meta" for="regla">30</output> de 60</label>
+  <input id="regla" type="range" min="1" max="60" value="30" disabled>
+  <button type="button" class="boton" id="vender" disabled>Salir a vender</button>
+  <div id="venta" aria-live="polite"></div>
+</section>
+
+<section class="acto invitacion" id="acto5">
+  <div class="vineta" role="img" aria-label="Los sabios reunidos sobre las ruinas"></div>
+  <p class="dato">Acto 5 · La invitación</p>
+  <h2>Ahora, con tu negocio.</h2>
+  <div id="resumen" aria-live="polite"><p>Juega los actos 2 a 4 y aquí verás tu prueba completa.</p></div>
+  <p><a class="boton" href="#inscripcion">Inscríbete gratis · 14 de enero</a></p>
 </section>
 
 <section class="consola">
