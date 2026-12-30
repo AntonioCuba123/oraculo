@@ -34,12 +34,12 @@
 <main>
 <section class="portada">
   <div class="intro">
-    <p class="pregunta">¿A qué precio vas a vender?</p>
-    <p class="lead">¿Y qué pasa si tu costo sube, o si la gente paga menos de lo que crees?</p>
-    <p class="cinta">Se puede ensayar antes.</p>
+    <p class="pregunta">¿Pusiste tu precio al ojo?</p>
+    <p class="lead">Si vendes caro, no sale. Si vendes barato, chambeas gratis.</p>
+    <p class="cinta">Pruébalo antes de arriesgar.</p>
     <h1><span><i>&gt;_</i><b class="glitch" data-t="Hackea">Hackea</b></span> <span>tu negocio.</span> <span class="acento">Antes del mercado.</span></h1>
     <p class="sub">Webinar gratuito + práctica con <b>ORACULO</b></p>
-    <p><a class="boton" href="#inscripcion">Inscríbete ahora &rarr;</a> <a class="enlace" href="#simulador">Pruébalo ya</a></p>
+    <p><a class="boton" href="#inscripcion">Quiero probar mi precio &rarr;</a> <a class="enlace" href="#simulador">Pruébalo ya</a></p>
   </div>
   <div class="escultura" aria-hidden="true">
     <img src="img/escultura.webp" width="451" height="695" alt="">
@@ -51,13 +51,14 @@
       <span><b id="d-dias">--</b>días</span><span><b id="d-horas">--</b>horas</span><span><b id="d-min">--</b>min</span><span><b id="d-seg">--</b>seg</span>
     </div>
     <p class="d-fecha">Jueves 14 de enero de 2027 · 18:00 hora de Perú</p>
+    <p class="d-urge">En vivo. Prueba tu precio antes de comprar la mercadería.</p>
     <ul class="d-datos"><li>Por Zoom</li><li>75 minutos</li><li class="d-gratis">Gratis</li></ul>
   </div>
 </section>
 
 <section class="acto1" aria-label="Los cinco sabios y el precio">
   <div class="camara"><img src="img/agora.webp" width="2048" height="2048" loading="lazy" alt="Cinco sabios griegos discuten sobre ruinas flotantes, encima de una ciudad de neón, junto a un pulpo rojo"></div>
-  <p class="parlamento" data-x="0.5" data-y="0.5" data-z="1"><b>Acto 1 · El dilema</b>Cinco sabios quieren cobrar por sus obras. Ninguno sabe cuánto.</p>
+  <p class="parlamento" data-x="0.5" data-y="0.5" data-z="1"><b>Acto 1 · El dilema</b>Cinco genios. Ni uno sabe cuánto cobrar. Tranqui, no eres el único.</p>
   <p class="parlamento" data-x="0.24" data-y="0.42" data-z="2.1"><b>Tales</b>"Medí las pirámides. Mi obra vale diez dracmas."</p>
   <p class="parlamento" data-x="0.40" data-y="0.26" data-z="2.3"><b>Solón</b>"Diez es regalarla. Que sean cien."</p>
   <p class="parlamento" data-x="0.63" data-y="0.36" data-z="2.2"><b>Bías</b>"¿Y quién te los va a pagar?"</p>
@@ -67,8 +68,8 @@
 
 <section class="apuesta" id="apuesta">
   <p class="dato">Acto 2 · La apuesta</p>
-  <h2>Ahora elige tú.</h2>
-  <p>Una obra de un sabio. ¿Cuánto cobras por ella?</p>
+  <h2>Ya pues, ¿cuánto le cobras?</h2>
+  <p>Es la obra de un sabio y alguien la quiere. Lanza tu precio.</p>
   <p><output id="monto" for="dracmas">40</output> dracmas</p>
   <label for="dracmas">Tu precio</label>
   <input id="dracmas" type="range" min="10" max="100" step="5" value="40">
@@ -85,8 +86,8 @@
 <section class="acto prueba" id="acto4">
   <div class="vineta" role="img" aria-label="Pítaco rompe una etiqueta de precio con un mazo"></div>
   <p class="dato">Acto 4 · La prueba</p>
-  <h2>Pon la regla antes de vender.</h2>
-  <p>Vas a ofrecer la obra a 60 personas. Decide ahora con cuántas ventas sigues adelante.</p>
+  <h2>Di tu número antes.</h2>
+  <p>Vas a ofrecer la obra a 60 personas. ¿Con cuántas ventas sigues? Dilo ahora: después no vale cambiarlo.</p>
   <label for="regla">Sigo si compran al menos <output id="meta" for="regla">30</output> de 60</label>
   <input id="regla" type="range" min="1" max="60" value="30" disabled>
   <button type="button" class="boton" id="vender" disabled>Salir a vender</button>
@@ -103,8 +104,8 @@
 
 <section class="consola">
   <div>
-    <h2>Este taller explota la terminal</h2>
-    <p>Es para quienes no temen explorar la línea de comandos antes de invertir un sol.</p>
+    <h2>Sí, vamos a usar la pantalla negra.</h2>
+    <p>Tranqui: te llevamos de la mano. Mejor pelearte con la terminal un rato que perder tu plata.</p>
   </div>
   <div class="ventana">
     <p class="ventana-barra">terminal</p>
@@ -135,7 +136,7 @@ LISTO: ORACULO funciona en tu computadora.
       <label>Clientes <output id="o-mercado"></output><input id="mercado" type="range" min="100" max="800" step="20" value="400"></label>
     </div>
     <button type="button" id="mejor" class="boton hueco">Encontrar el mejor precio</button>
-    <p class="nota">Supone que pagarían entre S/ 20 y S/ 45. Es una simulación: no predice ventas.</p>
+    <p class="nota">Supone que pagarían entre S/ 20 y S/ 45. Ojo: es un ensayo, no predice ventas.</p>
   </div>
 </section>
 
@@ -146,7 +147,7 @@ LISTO: ORACULO funciona en tu computadora.
 </section>
 
 <section class="practica metodo">
-  <h2>Decide como científico</h2>
+  <h2>Deja de adivinar con tu plata</h2>
   <p>Cinco pasos con un caso inventado: Lucía quiere vender granola por suscripción antes de comprar el horno.</p>
   <ol>
     <li><b>Separa</b><span>El costo y el gasto fijo están cotizados: son datos. Cuánto pagaría la gente y cuántos clientes hay son supuestos.</span></li>
@@ -201,10 +202,11 @@ LISTO: ORACULO funciona en tu computadora.
 </section>
 
 <section class="inscripcion" id="inscripcion">
-  <h2>Prueba tu idea antes que el mercado</h2>
+  <h2>Equivócate aquí, que sale gratis.</h2>
+  <p class="lead">Cada semana al precio equivocado es plata que no vuelve.</p>
   <p class="lead">Jueves 14 de enero de 2027, 18:00 (hora de Perú). 75 minutos por Zoom. Gratis.</p>
   <p>
-    <a class="boton" id="zoom" hidden>Inscríbete ahora &rarr;</a>
+    <a class="boton" id="zoom" hidden>Quiero probar mi precio &rarr;</a>
     <span class="boton apagado" id="pronto">Inscripciones pronto</span>
     <a class="enlace" href="webinar.ics" download>Guardar la fecha</a>
   </p>

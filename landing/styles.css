@@ -300,3 +300,4 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .invitacion .vineta { background-size: 100%; background-position: 50% 45%; }
 .acto { padding-top: 2rem; }
 .vineta { height: min(28svh, 17rem); aspect-ratio: auto; }
+.d-urge { margin: 0.4rem 0; font-weight: 700; color: var(--acento); }
