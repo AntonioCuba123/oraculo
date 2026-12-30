@@ -202,9 +202,11 @@
   const acto = document.querySelector('.acto1'), camara = acto.querySelector('.camara');
   const frases = [...acto.querySelectorAll('.parlamento')];
   acto.classList.add('viva');
+  // Nunca se amplia la imagen mas alla de sus 2048 px: asi no se ve borrosa.
+  const zoom = ({ z }) => Math.min(+z, Math.max(1.15, 2048 / camara.offsetWidth));
   // Centra el punto (x, y) de la imagen sin dejar bordes vacios.
-  const encuadre = ({ x, y, z }, eje) => {
-    const lado = camara.offsetWidth, ancho = eje === 'x' ? acto.offsetWidth : acto.offsetHeight;
+  const encuadre = (toma, eje) => {
+    const { x, y } = toma, z = zoom(toma), lado = camara.offsetWidth, ancho = eje === 'x' ? acto.offsetWidth : acto.offsetHeight;
     const tope = (lado * z - ancho) / 2;
     return Math.max(-tope, Math.min(tope, (0.5 - (eje === 'x' ? x : y)) * lado * z));
   };
@@ -214,7 +216,7 @@
   frases.slice(1).forEach((frase, i) => {
     const toma = frase.dataset;
     recorrido.to(frases[i], { opacity: 0, duration: 0.25 })
-      .to(camara, { x: () => encuadre(toma, 'x'), y: () => encuadre(toma, 'y'), scale: +toma.z, duration: 1, ease: 'power2.inOut' }, '<')
+      .to(camara, { x: () => encuadre(toma, 'x'), y: () => encuadre(toma, 'y'), scale: () => zoom(toma), force3D: false, duration: 1, ease: 'power2.inOut' }, '<')
       .to(frase, { opacity: 1, duration: 0.3 })
       .to({}, { duration: 0.6 });
   });
