@@ -27,7 +27,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const barras = CURVA.map(() => grafico.appendChild(document.createElementNS(NS, 'rect')));
   const cero = grafico.appendChild(document.createElementNS(NS, 'line'));
-  const visto = { utilidad: 925.87, compran: 208, encendidos: 0 };
+  const visto = { utilidad: 925.87, compran: 208, encendidos: 0, margen: 13, fijo: 2400, mercado: 400 };
   let total = 400;
   // orden fijo y disperso (mulberry32) para que los compradores no formen un bloque
   let semilla = 7;
@@ -56,6 +56,38 @@
     }
   }
 
+  // Paisaje: montanas sobre el suelo si el mes da ganancia, hundidas y rojas si pierde.
+  const relieve = $('relieve'), ALTOS = [0.72, 1, 0.58, 0.86, 0.5, 0.93, 0.66, 0.8, 0.55];
+  const trazo = (clase) => { const p = relieve.appendChild(document.createElementNS(NS, 'path')); p.setAttribute('class', clase); return p; };
+  const suelo = trazo('suelo'), montes = trazo('montes');
+  function paisaje() {
+    const y0 = 140 - visto.fijo / 5000 * 50;
+    const u = visto.utilidad, alto = Math.sign(u) * Math.max(4, Math.min(1, Math.pow(Math.abs(u) / 6000, 0.4)) * (u > 0 ? y0 - 6 : 214 - y0));
+    const n = visto.mercado / 100 + 1, paso = 540 / n;
+    const medio = paso * Math.max(0.35, 1.1 - Math.max(0, visto.margen) / 32);
+    let m = '';
+    for (let i = 0; i < Math.ceil(n); i++) {
+      // el ultimo pico crece de a pocos mientras suben los clientes
+      const h = alto * ALTOS[i % ALTOS.length] * Math.min(1, n - i), x = paso * (i + 0.5), y = y0 - h;
+      m += `M${x - medio} ${y0}L${x} ${y}L${x + medio} ${y0}`;
+      [-0.45, 0, 0.4].forEach((k) => { m += `M${x} ${y}L${x + medio * k} ${y0}`; });
+      [0.4, 0.7].forEach((k) => { m += `M${x - medio * k} ${y + h * k}L${x} ${y + h * k * 0.82}L${x + medio * k} ${y + h * k}`; });
+    }
+    montes.setAttribute('d', m);
+    montes.classList.toggle('pierde', u < 0);
+    let s = '';
+    [0, 0.1, 0.24, 0.45, 0.7, 1].forEach((k) => { const y = y0 + (219 - y0) * k; s += `M0 ${y}H540`; });
+    for (let x = -6; x <= 6; x++) s += `M${270 + x * 45} ${y0}L${270 + x * 110} 219`;
+    suelo.setAttribute('d', s);
+  }
+
+  // En pantallas angostas el paisaje va junto a las palancas, para verlo cambiar al moverlas.
+  const caja = document.querySelector('.relieve'), sitio = caja.parentNode;
+  const angosta = matchMedia('(max-width: 60rem)');
+  const ubicar = () => { if (angosta.matches) $('precio').closest('label').before(caja); else sitio.append(caja); };
+  angosta.addEventListener('change', ubicar);
+  ubicar();
+
   function textos() {
     $('utilidad').textContent = soles(visto.utilidad);
     $('utilidad').classList.toggle('pierde', visto.utilidad < 0);
@@ -70,9 +102,9 @@
     $('o-mercado').textContent = e.mercado;
     total = e.mercado;
     const i = CURVA.findIndex((c) => c[0] === e.precio);
-    const meta = { utilidad: neta(i, e), compran: CURVA[i][1] * e.mercado, encendidos: Math.round(CURVA[i][1] * e.mercado) };
-    if (animar) gsap.to(visto, { ...meta, duration: 0.6, ease: 'power2.out', overwrite: true, onUpdate: () => { textos(); puntos(); } });
-    else { Object.assign(visto, meta); textos(); puntos(); }
+    const meta = { margen: e.precio - e.costo, fijo: e.fijo, mercado: e.mercado, utilidad: neta(i, e), compran: CURVA[i][1] * e.mercado, encendidos: Math.round(CURVA[i][1] * e.mercado) };
+    if (animar) gsap.to(visto, { ...meta, duration: 0.6, ease: 'power2.out', overwrite: true, onUpdate: () => { textos(); puntos(); paisaje(); } });
+    else { Object.assign(visto, meta); textos(); puntos(); paisaje(); }
 
     const valores = CURVA.map((c, k) => neta(k, e));
     const max = Math.max(0, ...valores), min = Math.min(0, ...valores), rango = max - min || 1;
@@ -99,6 +131,7 @@
   });
   addEventListener('resize', puntos);
   actualizar();
+  paisaje();
 
   // Tarjetas: dilema y apuesta. La apuesta queda solo en esta pagina; no se envia a ningun lado.
   const ventana = $('dilema'), apuestas = {};
