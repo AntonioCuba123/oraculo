@@ -198,25 +198,24 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  // Acto 1: la camara recorre la imagen y se detiene en cada sabio.
+  // Acto 1: la mesa vista desde arriba gira hasta dejar a cada sabio frente a quien mira.
   const acto = document.querySelector('.acto1'), camara = acto.querySelector('.camara');
   const frases = [...acto.querySelectorAll('.parlamento')];
   acto.classList.add('viva');
-  // Nunca se amplia la imagen mas alla de sus 2048 px: asi no se ve borrosa.
-  const zoom = ({ z }) => Math.min(+z, Math.max(1.15, 2048 / camara.offsetWidth));
-  // Centra el punto (x, y) de la imagen sin dejar bordes vacios.
-  const encuadre = (toma, eje) => {
-    const { x, y } = toma, z = zoom(toma), lado = camara.offsetWidth, ancho = eje === 'x' ? acto.offsetWidth : acto.offsetHeight;
-    const tope = (lado * z - ancho) / 2;
-    return Math.max(-tope, Math.min(tope, (0.5 - (eje === 'x' ? x : y)) * lado * z));
-  };
+  // Mesa completa: cabe entre la barra y el texto.
+  const lejos = (giro) => ({ rotation: () => giro, x: 0, y: () => -0.05 * acto.offsetHeight,
+    scale: () => Math.min(acto.offsetWidth * 1.05, acto.offsetHeight - 230) / camara.offsetWidth });
+  // Primer plano del sabio de arriba, sin ampliar la imagen mas alla de sus 2048 px.
+  const zoom = () => Math.max(1, Math.min(2.1, 2048 / camara.offsetWidth));
+  const cerca = (giro) => ({ rotation: () => giro, x: 0, scale: zoom,
+    y: () => 0.33 * camara.offsetWidth * zoom() - 0.08 * acto.offsetHeight });
+  const tomas = [lejos(0), ...frases.slice(1, -1).map((f) => cerca(+f.dataset.giro)), lejos(-360)];
   const recorrido = gsap.timeline({ scrollTrigger: { trigger: acto, pin: true, scrub: 0.6, start: 'top top', end: '+=500%', invalidateOnRefresh: true } });
   gsap.set(frases[0], { opacity: 1 });
-  recorrido.to({}, { duration: 0.6 });
+  recorrido.fromTo(camara, lejos(0), { ...lejos(0), duration: 0.6 });
   frases.slice(1).forEach((frase, i) => {
-    const toma = frase.dataset;
     recorrido.to(frases[i], { opacity: 0, duration: 0.25 })
-      .to(camara, { x: () => encuadre(toma, 'x'), y: () => encuadre(toma, 'y'), scale: () => zoom(toma), force3D: false, duration: 1, ease: 'power2.inOut' }, '<')
+      .fromTo(camara, tomas[i], { ...tomas[i + 1], duration: 1, ease: 'power2.inOut', force3D: false, immediateRender: false }, '<')
       .to(frase, { opacity: 1, duration: 0.3 })
       .to({}, { duration: 0.6 });
   });
