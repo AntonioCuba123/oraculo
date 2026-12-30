@@ -63,10 +63,73 @@ const OPCIONES = {
   tarjeta: 'ARCHIVO  tarjeta de experimento en JSON'
 };
 
-const pedida = (argv) => argv[0] === 'ayuda' || argv[0] === 'help' || argv.includes('--help') || argv.includes('-h');
+// Portada: solo en 'oraculo' sin comando y en 'oraculo --help', para no empujar resultados fuera de la pantalla
+const PORTADA = String.raw`
+  .     *        .      *       .   *
+  ___  ___    _   ___ _   _ _    ___
+ / _ \| _ \  /_\ / __| | | | |  / _ \
+| (_) |   / / _ \ (__| |_| | |_| (_) |
+ \___/|_|_\/_/ \_\___|\___/|____\___/
+  *       .                   .       *
+            .-"""""""-.
+          .'           '.
+         /               \
+        |    _       _    |
+        |   (o)     (o)   |
+         \       ^       /
+          '.   '---'   .'
+    .-.  .-'._________.'-.  .-.
+   (  '-'  / .-------. \  '-'  )
+    '--.  / /    ?    \ \  .--'
+   .-.  \( (     %     ) )/  .-.
+  (   \__\ \           / /__/   )
+   '.____.' '---------' '.____.'
+           _/_________\_
+          (_____________)
+
+ Separa lo que sabes de lo que supones.`;
+
+// Columna derecha de la portada (40 columnas como maximo, para que el total quepa en 80)
+const SOBRE = `
+QUE ES
+Prueba tu precio en la computadora
+antes de probarlo con clientes. Ej:
+haces granola que te cuesta S/ 8.
+A cuanto la vendes?
+
+EL CICLO (caso inventado)
+1. Clasifica  costo S/ 8: es dato
+              "pagan 12 a 30": supuesto
+2. Prioriza   lo que pagan pesa mas
+3. Prueba     sigo si 28 de 60 pagan
+              S/ 19
+4. Mide       pagaron 24
+5. Actualiza  aun no compro el horno
+
+PRUEBALO
+Que precio me conviene?
+ oraculo precio --preset desayunos.json
+Se cumple mi regla?
+ oraculo experimento --help
+
+OJO
+Calcula con tus supuestos: no decide
+por ti ni predice el mercado.`;
+
+// Dos columnas si la terminal tiene 80 o mas; si es angosta, el texto va debajo del dibujo
+const ANCHO_IZQUIERDA = 40;
+function portada(columnas = process.stdout.columns || 80) {
+  const izq = PORTADA.slice(1).split('\n');
+  const der = SOBRE.slice(1).split('\n');
+  if (columnas < 80) return [...izq, '', ...der].join('\n');
+  return Array.from({ length: Math.max(izq.length, der.length) }, (_, i) =>
+    ((izq[i] || '').padEnd(ANCHO_IZQUIERDA) + (der[i] || '')).trimEnd()).join('\n');
+}
+
+const pedida = (argv) => argv.length === 0 || argv[0] === 'ayuda' || argv[0] === 'help' || argv.includes('--help') || argv.includes('-h');
 
 function general() {
-  return ['ORACULO: simula tu precio o tu credito antes de probarlo en el mercado.', '',
+  return [portada(), '', 'ORACULO: simula tu precio o tu credito antes de probarlo en el mercado.', '',
     'Uso: oraculo <comando> [opciones]   (desde la carpeta: node oraculo.js <comando>)', '', 'Comandos:',
     ...Object.entries(COMANDOS).flatMap(([c, [que, ejemplo]]) => [`  ${c.padEnd(12)} ${que}`, `${' '.repeat(15)}${ejemplo}`]),
     '', 'Opciones de un comando: oraculo <comando> --help', 'Mas detalle: README.md y TARJETA.md'].join('\n');
