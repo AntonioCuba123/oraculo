@@ -10,7 +10,7 @@ ORACULO crea clientes simulados y calcula qué pasaría con tu precio, tu utilid
 
 <p align="center"><img src="docs/img/puesto.png" alt="Un puesto en pixel art atendido por un pulpo: la gente compra o sigue de largo según el precio." width="70%"></p>
 
-Funciona sin internet una vez instalado y tus números no salen de tu computadora.
+Funciona sin internet una vez instalado y tus números no salen de tu computadora. La excepción es `entrevistar`, que es opcional (ver abajo).
 
 ## 1. Instala (10 minutos, antes del webinar)
 
@@ -132,3 +132,17 @@ node oraculo.js precio --preset mi-negocio.json --umbral utilidad-minima=TU_META
 - ORACULO: licencia MIT.
 - Simulador: [prezzio](https://github.com/AntonioCuba123/prezzio), licencia MIT, incluido en `motor/prezzio`.
 - Datos de contexto: BCRP y Banco Mundial (Pink Sheet), copia del 3 de diciembre de 2026. Índice de canasta de climarket del 22 de diciembre de 2026; no es el IPC oficial. No modifican la simulación.
+
+## Entrevistas con agentes de IA (opcional)
+
+`entrevistar` crea clientes simulados con un modelo de Claude y les pregunta por qué **no** comprarían. Devuelve los frenos agrupados y qué comprobar primero con gente real.
+
+```bash
+npm install @anthropic-ai/sdk        # solo si usas la carpeta; con npm -g ya viene
+ant auth login                       # o define ANTHROPIC_API_KEY, ant: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+node oraculo.js entrevistar --producto "granola artesanal de 250 g" --precio 19 --cliente "oficinista en Lima"
+```
+
+- **Envía** tu producto, precio y descripción del cliente a la API de Claude. No pongas datos personales.
+- **Cuesta** dinero en tu cuenta de la API: cada ronda muestra el costo aproximado.
+- **No mide demanda.** Un agente no paga. Son hipótesis para preguntar a personas.

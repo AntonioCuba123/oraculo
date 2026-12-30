@@ -7,7 +7,8 @@ const COMANDOS = {
   tasa: ['Busca la tasa de un credito que da mas utilidad', 'oraculo tasa --min 10 --max 90 --funding 11 --lgd 0.6 --rmax 20,80 --pd 8'],
   aprender: ['Corrige lo que pagarian con resultados reales', 'oraculo aprender --preset desayunos.json --observado "29:9/40"'],
   planes: ['Compara varios planes a la vez', 'oraculo planes --planes casos/planes-turnito.csv --market-size 800'],
-  experimento: ['Separa lo que sabes de lo que supones y aplica tu regla', 'oraculo experimento --tarjeta casos/experimento-granola.json']
+  experimento: ['Separa lo que sabes de lo que supones y aplica tu regla', 'oraculo experimento --tarjeta casos/experimento-granola.json'],
+  entrevistar: ['Pregunta a clientes de IA por que no comprarian (usa internet y tu cuenta de Claude)', 'oraculo entrevistar --producto "granola artesanal de 250 g" --precio 19 --cliente "oficinista en Lima"']
 };
 
 const OPCIONES = {
@@ -61,7 +62,13 @@ const OPCIONES = {
   step: 'separacion entre los precios que se muestran',
   planes: 'ARCHIVO  CSV con plan, precio, costo, valor_min y valor_max',
   tarjeta: 'ARCHIVO  tarjeta de experimento en JSON',
-  voz: 'el oraculo dice el resumen en voz alta'
+  voz: 'el oraculo dice el resumen en voz alta',
+  producto: '"texto"  que vendes (se envia a la API de Claude)',
+  precio: 'a cuanto lo ofreces',
+  cliente: '"texto"  quien crees que te compra',
+  n: 'cuantas entrevistas, de 5 a 100 (por defecto 30)',
+  moneda: 'simbolo delante del precio (por defecto S/)',
+  modelo: 'modelo de Claude (por defecto claude-haiku-5-5)'
 };
 
 // Portada: solo en 'oraculo' sin comando y en 'oraculo --help', para no empujar resultados fuera de la pantalla

@@ -21,6 +21,9 @@
     "LICENSE"
   ],
   "license": "MIT",
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
   "engines": {
     "node": ">=20"
   },

@@ -1,4 +1,4 @@
-// Comandos de ORACULO incluidos en el kit: precio, tasa, aprender, planes y experimento. El arranque es ../oraculo.js.
+// Comandos de ORACULO incluidos en el kit: precio, tasa, aprender, planes, experimento y entrevistar. El arranque es ../oraculo.js.
 
 const path = require('path');
 const { parseArgs, requerir, elegir, num } = require('./lib/args');
@@ -16,6 +16,7 @@ const precioTasa = require('./lib/reportes/precio-tasa');
 const aprenderMod = require('./lib/aprender');
 const planesMod = require('./lib/planes');
 const experimentoMod = require('./lib/experimento');
+const entrevistarMod = require('./lib/entrevistar');
 const ayuda = require('./lib/ayuda');
 const voz = require('./lib/voz');
 const graficos = require('./lib/graficos');
@@ -35,7 +36,8 @@ const COMANDOS = {
   tasa: { opciones: [...SUPUESTOS.tasa, ...OPCIONALES.tasa, ...OPCIONES_SIMULACION], ejecutar: (opts) => ejecutarSimulacion('tasa', opts) },
   aprender: { opciones: OPCIONES_APRENDER, ejecutar: ejecutarAprender },
   planes: { opciones: planesMod.OPCIONES, ejecutar: async (opts) => planesMod.construir(opts) },
-  experimento: { opciones: experimentoMod.OPCIONES, ejecutar: async (opts) => experimentoMod.construir(opts, { simular, aprender }) }
+  experimento: { opciones: experimentoMod.OPCIONES, ejecutar: async (opts) => experimentoMod.construir(opts, { simular, aprender }) },
+  entrevistar: { opciones: entrevistarMod.OPCIONES, ejecutar: async (opts) => entrevistarMod.construir(opts) }
 };
 
 async function ejecutarSimulacion(tipo, opcionesCli) {
