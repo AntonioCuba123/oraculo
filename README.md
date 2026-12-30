@@ -1,8 +1,14 @@
+<p align="center"><a href="https://oraculo-webinar.acuba0103.workers.dev"><img src="docs/img/banner.png" alt="¿Pusiste tu precio al ojo? Ensáyalo antes de poner tu plata." width="100%"></a></p>
+
 # ORACULO: ensaya tu negocio antes de invertir
 
 Kit del webinar **Hackea tu negocio. Antes del mercado.** (14 de enero de 2027, 18:00, hora de Perú).
 
 ORACULO crea clientes simulados y calcula qué pasaría con tu precio, tu utilidad y tu costo fijo **si tus supuestos fueran ciertos**. No predice ventas ni decide por ti: te muestra qué supuesto conviene comprobar antes de poner tu plata.
+
+**[Inscríbete gratis al webinar](https://oraculo-webinar.acuba0103.workers.dev)** y prueba el simulador desde el navegador.
+
+<p align="center"><img src="docs/img/puesto.png" alt="Un puesto en pixel art atendido por un pulpo: la gente compra o sigue de largo según el precio." width="70%"></p>
 
 Funciona sin internet una vez instalado y tus números no salen de tu computadora.
 
@@ -40,6 +46,8 @@ node oraculo.js experimento --tarjeta casos/experimento-granola.json --voz   # a
 Si termina en `LISTO: ORACULO funciona en tu computadora.`, ya estás.
 
 Los ejemplos que siguen usan la opción A. Con la opción B, cambia `node oraculo.js` por `oraculo`.
+
+<p align="center"><img src="docs/img/mesa.jpg" alt="Cinco sabios sentados alrededor de una mesa roja con un pulpo al centro." width="60%"><br><em>Cinco genios. Ni uno sabe cuánto cobrar.</em></p>
 
 ## 2. Ejercicios
 
@@ -116,6 +124,8 @@ node oraculo.js precio --preset mi-negocio.json --umbral utilidad-minima=TU_META
   }
 }
 ```
+
+<p align="center"><img src="docs/img/mano.jpg" alt="Una mano suelta una tablilla rota con un foco apagado; otra sostiene una con un foco encendido." width="45%"><br><em>Abandonar una mala idea a tiempo también es ganar.</em></p>
 
 ## Fuentes y créditos
 
