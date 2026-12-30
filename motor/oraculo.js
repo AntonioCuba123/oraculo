@@ -17,6 +17,7 @@ const aprenderMod = require('./lib/aprender');
 const planesMod = require('./lib/planes');
 const experimentoMod = require('./lib/experimento');
 const ayuda = require('./lib/ayuda');
+const voz = require('./lib/voz');
 const graficos = require('./lib/graficos');
 const negocio = require('./lib/negocio');
 const foto = require('./lib/resumen');
@@ -30,7 +31,7 @@ const SUPUESTOS_APRENDER = ['min', 'max', 'wtp', 'cost'];
 const OPCIONES_APRENDER = [...SUPUESTOS_APRENDER, 'observado', 'cotizaciones', 'prior-sd', 'step', 'seed', 'preset', 'grafico'];
 
 const COMANDOS = {
-  precio: { opciones: [...new Set([...SUPUESTOS.precio, ...FUENTE_WTP, ...OPCIONALES.precio, ...competenciaMod.OPCIONES_CLI, ...OPCIONES_SIMULACION, ...negocio.CRITERIOS])], ejecutar: (opts) => ejecutarSimulacion('precio', opts) },
+  precio: { opciones: [...new Set([...SUPUESTOS.precio, ...FUENTE_WTP, ...OPCIONALES.precio, ...competenciaMod.OPCIONES_CLI, ...OPCIONES_SIMULACION, ...negocio.CRITERIOS, 'voz'])], ejecutar: (opts) => ejecutarSimulacion('precio', opts) },
   tasa: { opciones: [...SUPUESTOS.tasa, ...OPCIONALES.tasa, ...OPCIONES_SIMULACION], ejecutar: (opts) => ejecutarSimulacion('tasa', opts) },
   aprender: { opciones: OPCIONES_APRENDER, ejecutar: ejecutarAprender },
   planes: { opciones: planesMod.OPCIONES, ejecutar: async (opts) => planesMod.construir(opts) },
@@ -80,6 +81,11 @@ async function ejecutarSimulacion(tipo, opcionesCli) {
   const esc = opts.escenarios ? escenariosMod.calcular(tipo, opts, simular, delta, umbralDef) : undefined;
   const umb = umbralDef ? umbral.evaluar(umbralDef, tipo, result, sens) : undefined;
   const reporte = precioTasa.construir({ tipo, opts, result, finko, bsi, avisosClimarket, sensibilidad: sens, umbral: umb, preset: infoPreset, probabilidad: prob, cruce: cru, escenarios: esc, competencia, defectos: tipo === 'tasa' ? defectosTasa() : undefined });
+  if (opts.voz) {
+    const mejor = result.best.profit;
+    const conNeta = opts['fixed-cost'] !== undefined && opts['market-size'] !== undefined;
+    voz.preparar(voz.frasesPrecio({ precio: mejor.price, neta: conNeta ? mejor.expectedProfit * num(opts, 'market-size') - num(opts, 'fixed-cost') : undefined }));
+  }
   if (opts.detalle && !opts.grafico) throw new Error('--detalle se usa junto con --grafico');
   if (!opts.grafico) return reporte;
   const g = graficos.precioTasa({ tipo, opts, result, simular, defectos: tipo === 'tasa' ? defectosTasa() : undefined });
@@ -113,6 +119,7 @@ async function main(argv) {
   }
   const opts = parseArgs(resto, comando.opciones);
   console.log(await comando.ejecutar(opts));
+  voz.soltar();
 }
 
 module.exports = { main, COMANDOS };

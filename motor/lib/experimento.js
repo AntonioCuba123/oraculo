@@ -5,8 +5,9 @@
 const fs = require('fs');
 const probabilidad = require('./probabilidad');
 const { money } = require('./formato');
+const voz = require('./voz');
 
-const OPCIONES = ['tarjeta', 'seed', 'runs'];
+const OPCIONES = ['tarjeta', 'seed', 'runs', 'voz'];
 const CLAVES = ['wtp', 'cost', 'fixed-cost', 'market-size'];
 const NOMBRES = { wtp: 'Lo que pagarian (WTP)', cost: 'Costo unitario', 'fixed-cost': 'Gasto fijo', 'market-size': 'Clientes posibles' };
 const ORIGENES = ['dato', 'supuesto', 'aprendido'];
@@ -140,7 +141,10 @@ function construir(opts, { simular, aprender }) {
   if (p.personas < 50) L.push(`- OJO: con ${p.personas} personas el margen es muy ancho: solo descarta errores grandes.`);
   L.push('');
 
+  const hablado = { minimo, personas: p.personas, precio: p.precio, compraron: p.compraron,
+    supuestos: CLAVES.filter((c) => s[c].origen === 'supuesto').length, primero: primero && NOMBRES[primero.c].replace(' (WTP)', '') };
   if (p.compraron === undefined) {
+    if (opts.voz) voz.preparar(voz.frasesExperimento(hablado));
     L.push('--- 4. Medir ---', '- Todavia no hay resultado. Haz la prueba y anota "compraron" en la tarjeta.', bar);
     return L.join('\n');
   }
@@ -165,6 +169,10 @@ function construir(opts, { simular, aprender }) {
     const wtp = rango.median.join(',');
     L.push(`- Lo que pagarian pasa de ${base.wtp} a cerca de ${wtp} (mediana; no incluye su incertidumbre).`);
     L.push(`- Con lo aprendido: ${linea(resumen({ ...base, wtp }))}.`);
+  }
+  if (opts.voz) {
+    voz.preparar(voz.frasesExperimento({ ...hablado, concluyente: !(corte >= q - margen && corte <= q + margen),
+      replicas: rango ? resumen({ ...base, wtp: rango.median.join(',') }).replicas : null }));
   }
   L.push('- La prueba no actualiza el costo, el gasto fijo ni los clientes posibles.', '');
   L.push('Sigo, cambio o paro lo decides tu. Si cambias la regla despues de ver el resultado, ya no es una prueba.', bar);

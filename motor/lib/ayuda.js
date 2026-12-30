@@ -60,7 +60,8 @@ const OPCIONES = {
   'prior-sd': 'cuanto dudas de tu supuesto (mayor = pesan mas los datos)',
   step: 'separacion entre los precios que se muestran',
   planes: 'ARCHIVO  CSV con plan, precio, costo, valor_min y valor_max',
-  tarjeta: 'ARCHIVO  tarjeta de experimento en JSON'
+  tarjeta: 'ARCHIVO  tarjeta de experimento en JSON',
+  voz: 'el oraculo dice el resumen en voz alta'
 };
 
 // Portada: solo en 'oraculo' sin comando y en 'oraculo --help', para no empujar resultados fuera de la pantalla
