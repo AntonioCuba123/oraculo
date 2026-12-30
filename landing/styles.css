@@ -323,3 +323,11 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .decisiones li p { color: var(--suave); }
 .decisiones code { margin-top: auto; color: var(--acento); }
 .decisiones .nota { margin-top: 1.5rem; }
+.decisiones .retrato { width: 100%; max-width: 12rem; aspect-ratio: 1; align-self: center; border: 2px solid var(--acento); background: #000 url(img/mesa.webp) no-repeat; background-size: 320%; }
+.decisiones li > b { color: var(--acento); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; }
+.retrato.tales { background-position: 15% 4%; }
+.retrato.solon { background-position: 82% 3%; }
+.retrato.bias { background-position: 100% 64%; }
+.retrato.quilon { background-position: 50% 98%; }
+.retrato.pitaco { background-position: 0 64%; }
+.decisiones .retrato.pulpo { background-size: 230%; background-position: 50% 46%; }
