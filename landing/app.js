@@ -323,14 +323,14 @@
   const cerca = (giro) => ({ rotation: () => giro, x: 0, scale: zoom,
     y: () => 0.33 * camara.offsetWidth * zoom() - 0.08 * acto.offsetHeight });
   const tomas = [lejos(0), ...frases.slice(1, -1).map((f) => cerca(+f.dataset.giro)), lejos(-360)];
-  const recorrido = gsap.timeline({ scrollTrigger: { trigger: acto, pin: true, scrub: 0.6, start: 'top top', end: '+=500%', invalidateOnRefresh: true } });
+  const recorrido = gsap.timeline({ scrollTrigger: { trigger: acto, pin: true, scrub: 0.6, start: 'top top', end: '+=750%', invalidateOnRefresh: true } });
   gsap.set(frases[0], { opacity: 1 });
   recorrido.fromTo(camara, lejos(0), { ...lejos(0), duration: 0.6 });
   frases.slice(1).forEach((frase, i) => {
     recorrido.to(frases[i], { opacity: 0, duration: 0.25 })
       .fromTo(camara, tomas[i], { ...tomas[i + 1], duration: 1, ease: 'power2.inOut', force3D: false, immediateRender: false }, '<')
       .to(frase, { opacity: 1, duration: 0.3 })
-      .to({}, { duration: 0.6 });
+      .to({}, { duration: 1.6 });
   });
 
   gsap.from('.intro > *, h1 span', { y: 36, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out' });
