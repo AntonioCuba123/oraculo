@@ -55,6 +55,27 @@
   </div>
 </section>
 
+<section class="acto1" aria-label="Los cinco sabios y el precio">
+  <div class="camara"><img src="img/agora.webp" width="1200" height="1200" loading="lazy" alt="Cinco sabios griegos discuten sobre ruinas flotantes, encima de una ciudad de neón, junto a un pulpo rojo"></div>
+  <p class="parlamento" data-x="0.5" data-y="0.5" data-z="1"><b>Acto 1 · El dilema</b>Cinco sabios quieren cobrar por sus obras. Ninguno sabe cuánto.</p>
+  <p class="parlamento" data-x="0.24" data-y="0.42" data-z="2.1"><b>Tales</b>"Medí las pirámides. Mi obra vale diez dracmas."</p>
+  <p class="parlamento" data-x="0.40" data-y="0.26" data-z="2.3"><b>Solón</b>"Diez es regalarla. Que sean cien."</p>
+  <p class="parlamento" data-x="0.63" data-y="0.36" data-z="2.2"><b>Bías</b>"¿Y quién te los va a pagar?"</p>
+  <p class="parlamento" data-x="0.74" data-y="0.42" data-z="2.2"><b>Quilón</b>"Yo esperé el precio perfecto. Mírenme."</p>
+  <p class="parlamento" data-x="0.72" data-y="0.68" data-z="2.0"><b>Pítaco</b>"¡Basta! Rompo la etiqueta y que elija otro."</p>
+</section>
+
+<section class="apuesta" id="apuesta">
+  <p class="dato">Acto 2 · La apuesta</p>
+  <h2>Ahora elige tú.</h2>
+  <p>Una obra de un sabio. ¿Cuánto cobras por ella?</p>
+  <p><output id="monto" for="dracmas">40</output> dracmas</p>
+  <label for="dracmas">Tu precio</label>
+  <input id="dracmas" type="range" min="10" max="100" step="5" value="40">
+  <button type="button" class="boton" id="apostar">Pregúntale al oráculo</button>
+  <div id="veredicto" aria-live="polite"></div>
+</section>
+
 <section class="consola">
   <div>
     <h2>Este taller explota la terminal</h2>

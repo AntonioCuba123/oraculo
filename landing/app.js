@@ -141,6 +141,18 @@
   ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); });
   ventana.addEventListener('close', () => { document.documentElement.classList.remove('con-dilema'); if (suave) suave.start(); });
 
+  $('dracmas').addEventListener('input', (e) => { $('monto').textContent = e.target.value; $('veredicto').replaceChildren(); });
+  $('apostar').addEventListener('click', () => {
+    const precio = +$('dracmas').value;
+    // Supuesto inventado: lo que pagarian 100 compradores se reparte parejo entre 15 y 80 dracmas.
+    const compran = Math.max(0, Math.min(100, Math.round((80 - precio) / 65 * 100)));
+    const puntos = ('#'.repeat(compran) + '.'.repeat(100 - compran)).match(/.{20}/g).join('\n');
+    $('veredicto').innerHTML = `<pre aria-hidden="true">${puntos}</pre>
+      <p class="lead">A ${precio} dracmas comprarían <b>${compran} de 100</b>: ${compran * precio} dracmas.</p>
+      <p class="nota">Caso inventado. Supone que pagarían entre 15 y 80 dracmas: eso todavía no lo sabes.</p>
+      <p><a class="boton" href="#inscripcion">Pruébalo con tu negocio: inscríbete gratis</a></p>`;
+  });
+
   if (!animar || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -150,6 +162,27 @@
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+
+  // Acto 1: la camara recorre la imagen y se detiene en cada sabio.
+  const acto = document.querySelector('.acto1'), camara = acto.querySelector('.camara');
+  const frases = [...acto.querySelectorAll('.parlamento')];
+  acto.classList.add('viva');
+  // Centra el punto (x, y) de la imagen sin dejar bordes vacios.
+  const encuadre = ({ x, y, z }, eje) => {
+    const lado = camara.offsetWidth, ancho = eje === 'x' ? acto.offsetWidth : acto.offsetHeight;
+    const tope = (lado * z - ancho) / 2;
+    return Math.max(-tope, Math.min(tope, (0.5 - (eje === 'x' ? x : y)) * lado * z));
+  };
+  const recorrido = gsap.timeline({ scrollTrigger: { trigger: acto, pin: true, scrub: 0.6, start: 'top top', end: '+=500%', invalidateOnRefresh: true } });
+  gsap.set(frases[0], { opacity: 1 });
+  recorrido.to({}, { duration: 0.6 });
+  frases.slice(1).forEach((frase, i) => {
+    const toma = frase.dataset;
+    recorrido.to(frases[i], { opacity: 0, duration: 0.25 })
+      .to(camara, { x: () => encuadre(toma, 'x'), y: () => encuadre(toma, 'y'), scale: +toma.z, duration: 1, ease: 'power2.inOut' }, '<')
+      .to(frase, { opacity: 1, duration: 0.3 })
+      .to({}, { duration: 0.6 });
+  });
 
   gsap.from('.intro > *, h1 span', { y: 36, opacity: 0, duration: 0.8, stagger: 0.09, ease: 'power3.out' });
   gsap.from('.simulador', { y: 60, opacity: 0, duration: 1, delay: 0.2, ease: 'power3.out' });
