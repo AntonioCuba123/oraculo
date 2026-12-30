@@ -33,6 +33,7 @@ El nombre completo es `@ricardocuba/oraculo`. En npm existe otro paquete llamado
 
 ```
 node oraculo.js verificar
+node oraculo.js --help        # comandos; <comando> --help muestra sus opciones
 ```
 
 Si termina en `LISTO: ORACULO funciona en tu computadora.`, ya estás.

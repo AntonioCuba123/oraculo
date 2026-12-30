@@ -16,6 +16,7 @@ const precioTasa = require('./lib/reportes/precio-tasa');
 const aprenderMod = require('./lib/aprender');
 const planesMod = require('./lib/planes');
 const experimentoMod = require('./lib/experimento');
+const ayuda = require('./lib/ayuda');
 const graficos = require('./lib/graficos');
 const negocio = require('./lib/negocio');
 const foto = require('./lib/resumen');
@@ -104,10 +105,11 @@ async function ejecutarAprender(opcionesCli) {
 }
 
 async function main(argv) {
+  if (ayuda.pedida(argv)) return console.log(ayuda.construir(argv, COMANDOS));
   const [cmd, ...resto] = argv;
   const comando = COMANDOS[cmd];
   if (!comando) {
-    throw new Error(`Comando desconocido: ${cmd || '(ninguno)'}. Comandos: ${Object.keys(COMANDOS).join(', ')}. Ver README.md.`);
+    throw new Error(`Comando desconocido: ${cmd || '(ninguno)'}. Comandos: ${Object.keys(ayuda.COMANDOS).join(', ')}. Escribe oraculo --help.`);
   }
   const opts = parseArgs(resto, comando.opciones);
   console.log(await comando.ejecutar(opts));

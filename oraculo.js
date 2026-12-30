@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Arranque de ORACULO: usa el simulador y los datos incluidos en esta carpeta. No necesita internet.
 //
+//   node oraculo.js --help
 //   node oraculo.js verificar
 //   node oraculo.js precio --preset desayunos.json
 //   node oraculo.js aprender --preset desayunos.json --observado "29:9/40"
@@ -49,4 +50,4 @@ if (args[0] === 'precio' || args[0] === 'tasa') {
   }
 }
 
-(args[0] === 'verificar' ? verificar() : main(args)).catch((e) => salir(e.message));
+(args[0] === 'verificar' && args.length === 1 ? verificar() : main(args)).catch((e) => salir(e.message));
