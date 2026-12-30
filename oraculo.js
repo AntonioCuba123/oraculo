@@ -5,6 +5,7 @@
 //   node oraculo.js precio --preset desayunos.json
 //   node oraculo.js aprender --preset desayunos.json --observado "29:9/40"
 //   node oraculo.js planes --planes casos/planes-turnito.csv --market-size 800
+//   node oraculo.js experimento --tarjeta casos/experimento-granola.json
 
 const fs = require('fs');
 const path = require('path');
@@ -34,7 +35,7 @@ async function verificar() {
 const args = process.argv.slice(2);
 
 // Un archivo incluido (casos/, mi-negocio.json) se encuentra aunque ejecutes desde otra carpeta.
-for (const opcion of ['--preset', '--wtp-file', '--cotizaciones', '--planes']) {
+for (const opcion of ['--preset', '--wtp-file', '--cotizaciones', '--planes', '--tarjeta']) {
   const i = args.indexOf(opcion);
   if (i >= 0 && args[i + 1] && !fs.existsSync(args[i + 1]) && fs.existsSync(path.join(__dirname, args[i + 1]))) {
     args[i + 1] = path.join(__dirname, args[i + 1]);

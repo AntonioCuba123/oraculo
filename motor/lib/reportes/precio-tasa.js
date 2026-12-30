@@ -85,11 +85,17 @@ function lineasSensibilidad(tipo, s) {
   return L;
 }
 
-function lineasUmbral(u) {
+// Regla de lectura: por debajo de esta parte de las replicas, un CUMPLE del promedio se advierte
+const CUMPLE_FIRME = 0.8;
+
+function lineasUmbral(u, prob) {
   const L = ['--- Umbral de decision (lo definiste tu) ---'];
   L.push(`- Condicion: ${u.umbral.texto}`);
   L.push(`- Utilidad en el optimo: ${money(u.base.utilidad)} (margen ${money(u.margen)})`);
   L.push(`- Resultado: ${u.cumple ? 'CUMPLE' : 'NO CUMPLE'}`);
+  if (u.cumple && prob && prob.pUmbral !== undefined && prob.pUmbral < CUMPLE_FIRME) {
+    L.push(`- OJO: cumple en el promedio, pero solo en ${Math.round(prob.pUmbral * 100)}% de las replicas. No lo leas como luz verde.`);
+  }
   if (!u.cumple) {
     if (u.alternativas === null) {
       L.push('- Agrega --sensibilidad para ver que supuestos, movidos, acercan la utilidad al umbral.');
@@ -255,7 +261,7 @@ function construir({ tipo, opts, result, finko, bsi, avisosClimarket, sensibilid
   if (sensibilidad) L.push(...lineasSensibilidad(tipo, sensibilidad));
   if (cruce) L.push(...lineasCruce(tipo, cruce));
   if (escenarios) L.push(...lineasEscenarios(tipo, escenarios));
-  if (umbral) L.push(...lineasUmbral(umbral));
+  if (umbral) L.push(...lineasUmbral(umbral, probabilidad));
   if (competencia) {
     const c = competenciaMod.lineas(competencia, opts, { precioOptimo: tipo === 'precio' ? result.best.profit.price : undefined });
     L.push(...c.lineas);

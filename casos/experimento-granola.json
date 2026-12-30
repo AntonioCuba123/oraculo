@@ -1,0 +1,19 @@
+{
+  "decision": "Lanzar la suscripcion de granola antes de comprar el horno",
+  "fecha": "2027-01-14",
+  "simulacion": { "min": 12, "max": 28 },
+  "meta": 0,
+  "supuestos": {
+    "wtp": { "valor": "12,30", "desde": "10,25", "hasta": "14,34", "origen": "supuesto" },
+    "cost": { "valor": 8, "desde": 7.5, "hasta": 9, "origen": "dato", "fuente": "cotizaciones de insumos, empaque y reparto" },
+    "fixed-cost": { "valor": 1500, "origen": "dato", "fuente": "alquiler y servicios ya cotizados" },
+    "market-size": { "valor": 300, "desde": 270, "hasta": 330, "origen": "supuesto" }
+  },
+  "prueba": {
+    "descripcion": "Preventa con adelanto a personas que no conozco: 60 ven S/ 19 y 60 ven S/ 23, al azar y la misma semana",
+    "precio": 19,
+    "personas": 60,
+    "compraron": 24,
+    "otros_precios": [{ "precio": 23, "personas": 60, "compraron": 12 }]
+  }
+}

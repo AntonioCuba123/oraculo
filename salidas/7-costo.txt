@@ -36,6 +36,7 @@ Lectura: mide la variacion entre replicas del simulador, no la incertidumbre sob
 - Condicion: utilidad de al menos 6
 - Utilidad en el optimo: S/ 6.03 (margen S/ 0.03)
 - Resultado: CUMPLE
+- OJO: cumple en el promedio, pero solo en 53% de las replicas. No lo leas como luz verde.
 Lectura: compara el optimo de una simulacion con tu condicion. No es un nivel de confianza ni una recomendacion.
 
 --- Contexto de mercado real (no altera la simulacion) ---

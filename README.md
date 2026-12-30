@@ -66,6 +66,8 @@ Si agregas `--grafico` a `precio`, `tasa` o `planes`, primero sale **la gran fot
 | 13 | Rango de duda | | | | sí |
 | 14 | Semáforo de supuestos | sí | sí | sí | |
 
+Para pasar del supuesto a la prueba, usa la [tarjeta de experimento](TARJETA.md) ejecútala con `node oraculo.js experimento --tarjeta casos/experimento-granola.json` y mira el [caso completo de la granola de Lucía](CASO-EXPERIMENTO.md).
+
 ## 3. Tu negocio
 
 Abre `mi-negocio.json` con el Bloc de notas (Windows) o TextEdit (macOS), cambia los números en las dos secciones y guarda.
