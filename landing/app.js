@@ -56,35 +56,113 @@
     }
   }
 
-  // Paisaje: montanas sobre el suelo si el mes da ganancia, hundidas y rojas si pierde.
-  const relieve = $('relieve'), ALTOS = [0.72, 1, 0.58, 0.86, 0.5, 0.93, 0.66, 0.8, 0.55];
-  const trazo = (clase) => { const p = relieve.appendChild(document.createElementNS(NS, 'path')); p.setAttribute('class', clase); return p; };
-  const suelo = trazo('suelo'), montes = trazo('montes');
-  function paisaje() {
-    const y0 = 140 - visto.fijo / 5000 * 50;
-    const u = visto.utilidad, alto = Math.sign(u) * Math.max(4, Math.min(1, Math.pow(Math.abs(u) / 6000, 0.4)) * (u > 0 ? y0 - 6 : 214 - y0));
-    const n = visto.mercado / 100 + 1, paso = 540 / n;
-    const medio = paso * Math.max(0.35, 1.1 - Math.max(0, visto.margen) / 32);
-    let m = '';
-    for (let i = 0; i < Math.ceil(n); i++) {
-      // el ultimo pico crece de a pocos mientras suben los clientes
-      const h = alto * ALTOS[i % ALTOS.length] * Math.min(1, n - i), x = paso * (i + 0.5), y = y0 - h;
-      m += `M${x - medio} ${y0}L${x} ${y}L${x + medio} ${y0}`;
-      [-0.45, 0, 0.4].forEach((k) => { m += `M${x} ${y}L${x + medio * k} ${y0}`; });
-      [0.4, 0.7].forEach((k) => { m += `M${x - medio * k} ${y + h * k}L${x} ${y + h * k * 0.82}L${x + medio * k} ${y + h * k}`; });
+  // El puesto en la calle: un dibujo de 270 x 184 cuadros, atendido por el pulpo.
+  const tela = $('puesto'), pt = tela.getContext('2d');
+  const ROJO = '#fc0c35', CREMA = '#f6f1e8', GRIS = '#5a5654', ORO = '#e8b33c';
+  const PULPO = ['....######....', '..##########..', '.############.', '.##oo####oo##.', '.##o@####o@##.', '.############.', '..##########..', '.##.##..##.##.', '##..##..##..##', '#...#....#...#'];
+  const gente = [], monedas = [];
+  let reloj = 0, previo = 0, siguiente = 0, turno = 0, andando = false;
+  const caja = (x, y, w, h, color) => { pt.fillStyle = color; pt.fillRect(x, y, w, h); };
+  const letra = (texto, x, y, color, talla = 9, alinear = 'center') => { pt.fillStyle = color; pt.font = `700 ${talla}px "Plex Mono", monospace`; pt.textAlign = alinear; pt.fillText(texto, x, y); };
+  const cuota = () => visto.compran / visto.mercado;
+
+  function persona(p) {
+    const x = Math.round(p.x), paso = p.parado > 0 ? 0 : Math.floor(p.x / 4) % 2, color = p.compra ? CREMA : GRIS, y = p.y;
+    caja(x - 3, y - 24, 6, 6, color);
+    caja(x - 4, y - 17, 8, 10, p.compra && p.parado <= 0 && p.servido ? ROJO : color);
+    caja(x - 3 - paso, y - 7, 2, 7, color); caja(x + 1 + paso, y - 7, 2, 7, color);
+    if (p.habla) {
+      const ancho = p.dice.length * 5 + 6;
+      caja(x - ancho / 2, y - 38, ancho, 11, CREMA); caja(x - 1, y - 27, 2, 2, CREMA);
+      letra(p.dice, x, y - 30, '#000', 8);
     }
-    montes.setAttribute('d', m);
-    montes.classList.toggle('pierde', u < 0);
-    let s = '';
-    [0, 0.1, 0.24, 0.45, 0.7, 1].forEach((k) => { const y = y0 + (219 - y0) * k; s += `M0 ${y}H540`; });
-    for (let x = -6; x <= 6; x++) s += `M${270 + x * 45} ${y0}L${270 + x * 110} 219`;
-    suelo.setAttribute('d', s);
+  }
+
+  function escena() {
+    const u = visto.utilidad, pierde = u < 0, parte = cuota(), precio = +$('precio').value;
+    const k = tela.width / 270;
+    pt.setTransform(k, 0, 0, k, 0, 0);
+    caja(0, 0, 270, 184, '#000');
+    // vereda
+    caja(0, 134, 270, 1, ROJO);
+    for (let x = -4; x <= 4; x++) { pt.strokeStyle = 'rgba(252,12,53,0.35)'; pt.beginPath(); pt.moveTo(135 + x * 32, 135); pt.lineTo(135 + x * 62, 184); pt.stroke(); }
+    // toldo y postes
+    caja(62, 26, 3, 108, GRIS); caja(205, 26, 3, 108, GRIS);
+    for (let i = 0; i < 10; i++) { caja(55 + i * 16, 24, 16, 14, i % 2 ? CREMA : ROJO); caja(58 + i * 16, 38, 10, 4, i % 2 ? CREMA : ROJO); }
+    // pulpo: se pone palido y decaido si pierdes, salta si ganas
+    const salto = pierde ? 6 : Math.round(Math.abs(Math.sin(reloj * (2 + parte * 5))) * -4);
+    PULPO.forEach((fila, f) => [...fila].forEach((p, col) => {
+      if (p !== '.') caja(114 + col * 3, 58 + f * 3 + salto, 3, 3, p === 'o' ? CREMA : p === '@' ? '#000' : pierde ? '#8a1a2c' : ROJO);
+    }));
+    // mostrador, cartel de precio y caja de monedas
+    caja(66, 92, 138, 6, CREMA); caja(70, 98, 130, 36, '#171515');
+    caja(76, 102, 52, 26, ROJO); letra('S/ ' + precio, 102, 120, '#000', 15);
+    letra('CAJA', 167, 108, GRIS, 7);
+    const pila = Math.round(Math.min(1, Math.sqrt(Math.max(0, u) / 6000)) * 10);
+    for (let i = 0; i < pila; i++) caja(154 + (i % 2), 130 - i * 2, 26, 1, ORO);
+    if (pierde) letra('VACÍA', 167, 126, ROJO, 9);
+    // persiana a medio cerrar cuando el mes da perdida
+    if (pierde) for (let y = 42; y < 58; y += 4) caja(65, y, 140, 3, '#3a3636');
+    const quien = gente.find((p) => p.dice && p.x < 205 && p.x > 60);
+    gente.forEach((p) => { p.habla = p === quien; });
+    [...gente].sort((a, b) => a.y - b.y).forEach(persona);
+    monedas.forEach((m) => { caja(m.x - 2, m.y - 2, 5, 5, ORO); });
+    const frase = pierde ? (parte > 0.5 ? 'COLA LLENA, CAJA VACÍA' : 'ESTÁS PERDIENDO PLATA') : parte < 0.25 ? 'CASI NADIE COMPRA' : u < 1500 ? 'SALE, PERO AL RAS' : 'BUENA CHAMBA';
+    letra(frase, 135, 15, pierde ? ROJO : CREMA, 11);
+  }
+
+  function nuevaPersona(x) {
+    // reparto parejo: la fraccion que compra sigue a la cuota de la simulacion
+    turno = (turno + 0.618) % 1;
+    const compra = turno < cuota(), precio = +$('precio').value;
+    const dice = !compra && precio >= 31 && turno > 0.8 ? '¡muy caro!' : compra && precio <= 22 && turno < 0.25 ? '¡regalado!' : '';
+    return { x, y: 170 + Math.floor((turno * 37) % 12), compra, dice, parado: 0, servido: false, ritmo: 30 + (turno * 53) % 16 };
+  }
+
+  function avanzar(dt) {
+    reloj += dt; siguiente -= dt;
+    if (siguiente <= 0) { gente.push(nuevaPersona(282)); siguiente = 260 / visto.mercado; }
+    for (const p of gente) {
+      if (p.parado > 0) { p.parado -= dt; continue; }
+      p.x -= p.ritmo * dt;
+      if (p.compra && !p.servido && p.x < 135 + (p.ritmo % 40) - 10) { p.servido = true; p.parado = 0.7; monedas.push({ x: p.x, y: p.y - 26, t: 0 }); }
+    }
+    for (const m of monedas) { m.t += dt * 1.8; m.x += (167 - m.x) * dt * 4; m.y += (112 - m.y) * dt * 4 - Math.cos(m.t * Math.PI) * dt * 40; }
+    while (gente.length && gente[0].x < -15) gente.shift();
+    for (let i = monedas.length - 1; i >= 0; i--) if (monedas[i].t >= 1) monedas.splice(i, 1);
+    gente.sort((a, b) => a.x - b.x);
+  }
+
+  function medir() {
+    const dpr = window.devicePixelRatio || 1;
+    tela.width = Math.round(tela.clientWidth * dpr); tela.height = Math.round(tela.width * 184 / 270);
+    escena();
+  }
+  function cuadro(ahora) {
+    if (!andando) return;
+    avanzar(Math.min(0.05, (ahora - previo) / 1000)); previo = ahora;
+    escena();
+    requestAnimationFrame(cuadro);
+  }
+
+  function abrirPuesto() {
+    for (let x = 40; x < 270; x += 34) gente.push(nuevaPersona(x));
+    medir();
+    addEventListener('resize', medir);
+    document.fonts.ready.then(escena);
+    if (quieto) return;
+    // solo se anima mientras esta a la vista
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === andando) return;
+      andando = e.isIntersecting;
+      if (andando) { previo = performance.now(); requestAnimationFrame(cuadro); }
+    }).observe(tela);
   }
 
   // En pantallas angostas el paisaje va junto a las palancas, para verlo cambiar al moverlas.
-  const caja = document.querySelector('.relieve'), sitio = caja.parentNode;
+  const marco = document.querySelector('.puesto'), sitio = marco.parentNode;
   const angosta = matchMedia('(max-width: 60rem)');
-  const ubicar = () => { if (angosta.matches) $('precio').closest('label').before(caja); else sitio.append(caja); };
+  const ubicar = () => { if (angosta.matches) $('precio').closest('label').before(marco); else sitio.append(marco); };
   angosta.addEventListener('change', ubicar);
   ubicar();
 
@@ -103,8 +181,10 @@
     total = e.mercado;
     const i = CURVA.findIndex((c) => c[0] === e.precio);
     const meta = { margen: e.precio - e.costo, fijo: e.fijo, mercado: e.mercado, utilidad: neta(i, e), compran: CURVA[i][1] * e.mercado, encendidos: Math.round(CURVA[i][1] * e.mercado) };
-    if (animar) gsap.to(visto, { ...meta, duration: 0.6, ease: 'power2.out', overwrite: true, onUpdate: () => { textos(); puntos(); paisaje(); } });
-    else { Object.assign(visto, meta); textos(); puntos(); paisaje(); }
+    if (animar) gsap.to(visto, { ...meta, duration: 0.6, ease: 'power2.out', overwrite: true, onUpdate: () => { textos(); puntos(); } });
+    else { Object.assign(visto, meta); textos(); puntos(); }
+    // sin animacion hay que redibujar el puesto a mano; quien ya pasaba decide de nuevo
+    if (tela.width) { gente.forEach((p, n) => { p.compra = ((n * 0.618) % 1) < CURVA[i][1]; }); if (quieto) requestAnimationFrame(escena); }
 
     const valores = CURVA.map((c, k) => neta(k, e));
     const max = Math.max(0, ...valores), min = Math.min(0, ...valores), rango = max - min || 1;
@@ -131,7 +211,7 @@
   });
   addEventListener('resize', puntos);
   actualizar();
-  paisaje();
+  abrirPuesto();
 
   // Tarjetas: dilema y apuesta. La apuesta queda solo en esta pagina; no se envia a ningun lado.
   const ventana = $('dilema'), apuestas = {};
