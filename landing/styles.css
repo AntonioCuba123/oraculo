@@ -261,3 +261,11 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 @keyframes cursor { 50% { opacity: 0; } }
 @media (max-width: 60rem) { .consola { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .ventana i { animation: none; } }
+
+.ciencia { border-top: 2px solid var(--acento); }
+.ciencia h2 { max-width: 24ch; }
+.ciencia a { color: var(--texto); }
+.metodo { background: var(--panel); }
+.metodo > .nota { margin-top: 1.5rem; }
+.metodo li::before { content: "0" counter(p); }
+@media (min-width: 75rem) { .metodo ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; } }
