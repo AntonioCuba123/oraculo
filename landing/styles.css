@@ -360,3 +360,9 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .agenda li p { color: var(--suave); }
 .agenda .llevas { margin-top: auto; color: var(--texto); }
 .agenda .llevas b { display: block; color: var(--acento); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.dos > div:only-child { max-width: 40rem; }
+.expone { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; border-top: 2px solid var(--acento); }
+.expone .foto { width: min(60%, 14rem); margin: 0; }
+.expone > div { flex: 1 1 18rem; }
+.llamado { max-width: none; margin: 0; padding: 2.5rem var(--margen); text-align: center; }
