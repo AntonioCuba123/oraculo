@@ -304,3 +304,9 @@ svg[viewBox="0 0 24 24"] { width: 2.25rem; height: 2.25rem; margin: 0; fill: non
 .acto { padding-top: 2rem; }
 .vineta { height: min(28svh, 17rem); aspect-ratio: auto; }
 .d-urge { margin: 0.4rem 0; font-weight: 700; color: var(--acento); }
+.parlamento .quien, .parlamento .rol { display: block; font-size: 0.85rem; line-height: 1.45; }
+.parlamento .quien { opacity: 0.75; margin: 0.2rem 0 0.6rem; }
+.parlamento .rol { color: var(--acento); margin-top: 0.6rem; }
+@media (max-width: 36rem) { .viva .parlamento { bottom: 3svh; padding: 0.75rem 1rem; font-size: 1.05rem; } .parlamento .quien, .parlamento .rol { font-size: 0.75rem; } }
+.viva .parlamento { background: rgb(0 0 0 / 0.95); }
+.parlamento .rol { color: #ff6a80; font-weight: 700; }
