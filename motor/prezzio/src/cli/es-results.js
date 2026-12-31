@@ -28,6 +28,7 @@ const LINES = [
   [/^Break-even: (.*) units \(unit margin (.*), fixed cost (.*)\)$/, 'Punto de equilibrio: $1 unidades (margen por unidad $2, costo fijo $3)'],
   [/^Expected buyers: (.*) of (.*) potential customers$/, 'Compradores esperados: $1 de $2 clientes potenciales'],
   [/^Expected buyers: (.*) of (.*) mean \((.*)\)$/, 'Compradores esperados: $1 de $2 de media ($3)'],
+  [/^Expected net profit: (.*) mean \((.*)\)$/, 'Ganancia neta esperada: $1 de media ($2)'],
   [/^Expected net profit: (.*) → covers the fixed cost$/, 'Ganancia neta esperada: $1 → cubre el costo fijo'],
   [/^Expected net profit: (.*) → does NOT cover the fixed cost$/, 'Ganancia neta esperada: $1 → NO cubre el costo fijo'],
   [/^Expected net profit: (.*)$/, 'Ganancia neta esperada: $1'],

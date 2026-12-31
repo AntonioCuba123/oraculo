@@ -12,6 +12,7 @@ const { etiquetaDelta } = require('../sensibilidad');
 const modeloMod = require('../modelo');
 const equilibrio = require('../equilibrio');
 const competenciaMod = require('../competencia');
+const { translateLine } = require('../../prezzio/src/cli/i18n');
 
 const STALE_DAYS = 7;
 const POCAS_RESPUESTAS = 20; // mismo umbral con que prezzio avisa que la curva sale gruesa
@@ -245,7 +246,11 @@ function construir({ tipo, opts, result, finko, bsi, avisosClimarket, sensibilid
     L.push(`- Modelo rentable: ${result.profitable ? 'si' : 'no'}`);
     if (result.optimumAtEdge) warnings.push('El optimo cae en el borde del rango probado: ampliar el rango.');
   }
-  if (Array.isArray(result.notes)) result.notes.forEach((n) => warnings.push(n));
+  // Los avisos de prezzio llegan en ingles (salida JSON). El del borde se omite si ya se agrego el nuestro.
+  const bordeAvisado = warnings.some((w) => w.startsWith('El optimo cae en el borde'));
+  if (Array.isArray(result.notes)) {
+    result.notes.filter((n) => !(bordeAvisado && n.includes('optimum is at an end'))).forEach((n) => warnings.push(translateLine(n)));
+  }
   if (tipo === 'precio' && opts['wtp-file'] !== undefined && result.wtp && result.wtp.n < POCAS_RESPUESTAS) {
     warnings.push(`Solo ${result.wtp.n} respuestas de disposicion a pagar (prezzio avisa por debajo de ${POCAS_RESPUESTAS}): la curva de demanda es gruesa.`);
   }

@@ -8,7 +8,7 @@ const IMPACT = [
   x(/^Feature impact at (\$[\d.]+) \((\d+) runs of (.*) agents on the same customers\)$/, 'Impacto de funcionalidades a $1 ($2 repeticiones de $3 clientes simulados sobre los mismos clientes)'),
   x(/^Baseline: (.*) → PMF (.*)$/, (m, f, p) => `Punto de partida: ${f === 'no features' ? 'sin funcionalidades' : f} → PMF ${p}`),
   [/^  Feature(\s*)  Change  Buyers \(pts\)  95% interval(\s*)  Revenue\/customer$/, (m, a, b) => `  ${'Función'.padEnd(7 + a.length)}  ${'Cambio'.padEnd(6)}  ${'Compr. (pts)'.padStart(12)}  ${'intervalo 95%'.padEnd(12 + b.length)}  Ingreso/cliente`],
-  [/^(  .*?  )(add {3}|remove)(  +[+-][\d.]+  )(.*)$/, (m, a, act, c, rest) => `${a}${act.startsWith('add') ? 'añadir' : 'quitar'}${c}${rest.replace(' to ', ' a ')}`],
+  [/^(  .*?  )(add {3}|remove)(  +[+-]?[\d.]+  )(.*)$/, (m, a, act, c, rest) => `${a}${act.startsWith('add') ? 'añadir' : 'quitar'}${c}${rest.replace(' to ', ' a ')}`],
   x(/^Biggest gain: add (.*) \((.*) points of buyers, PMF (.*)\)\.$/, 'Mayor ganancia: añade $1 ($2 puntos de compradores, PMF $3).'),
   x(/^No missing feature adds buyers with confidence\.$/, 'Ninguna funcionalidad que falte suma compradores con confianza.'),
   x(/^Each feature is changed alone, on the same simulated customers; the effects of several changes do not simply add up\.$/, 'Cada funcionalidad se cambia sola, sobre los mismos clientes simulados; los efectos de varios cambios no se suman sin más.'),
