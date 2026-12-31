@@ -340,6 +340,16 @@ Andrea tiene un gimnasio con máquinas y va a agregar una sola cosa: horario amp
 
 Guía: `node motor/prezzio/src/cli.js impact 90 --features "Maquinas" --feature-weights "Horario amplio=2,Clases grupales=2" --config casos/gimnasio-andrea.json --seed 1 --lang es`
 
+### Caso 14. El café de Yolanda
+
+Yolanda tuesta café y vende la bolsa de 250 g. Cada bolsa le cuesta S/ 16, su gasto fijo es S/ 3 000 al mes y calcula 500 clientes posibles. Cree que pagarían entre S/ 30 y S/ 60.
+
+**Entrega:** el mejor precio con ese supuesto, y el precio que aguanta si en realidad pagan entre S/ 24 y S/ 48 o entre S/ 20 y S/ 40.
+
+**El giro.** Ofrece la bolsa a S/ 42 a 60 personas y compran 14. ¿Cuál es el precio ahora?
+
+Guía: `node motor/prezzio/src/cli.js sweep 24 56 --step 4 --wtp-grid "30,60;24,48;20,40" --cost 16 --fixed-cost 3000 --market-size 500 --runs 100 --seed 1 --lang es`
+
 ## Variante: con respuestas de una encuesta
 
 Después de resolver un caso con tu rango (`--wtp`), repítelo con respuestas sueltas (`--wtp-file`) y compara. Los archivos son **sintéticos**: 40 montos inventados por computadora dentro del rango de cada caso. No son encuestas reales, y sus resultados no coinciden con `SOLUCIONES.md`.

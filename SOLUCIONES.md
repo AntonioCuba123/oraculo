@@ -274,6 +274,37 @@ Repite cambiando la función y el gasto fijo.
 
 El horario amplio sigue ganando aunque cuesta más. Lo que necesita cada grupo y cuánto le importa son supuestos: hay que preguntarlo.
 
+## Caso 14. El café de Yolanda
+
+```
+node motor/prezzio/src/cli.js sweep 24 56 --step 4 --wtp 30,60 --cost 16 --fixed-cost 3000 --market-size 500 --runs 100 --seed 1 --lang es
+node motor/prezzio/src/cli.js sweep 24 56 --step 4 --wtp-grid "30,60;24,48;20,40" --cost 16 --fixed-cost 3000 --market-size 500 --runs 100 --seed 1 --lang es
+```
+
+| Si pagan entre | Mejor precio |
+|---|---|
+| S/ 30 y 60 | S/ 36 (gana S/ 5 017 al mes) |
+| S/ 24 y 48 | S/ 32 |
+| S/ 20 y 40 | S/ 28 |
+
+S/ 32 es la apuesta prudente: en los tres rangos queda como máximo S/ 1.05 por cliente posible debajo del mejor precio.
+
+**Giro:**
+
+```
+node motor/prezzio/src/cli.js check 42 --buyers 14 --total 60 --wtp 30,60 --seed 1 --lang es
+node motor/prezzio/src/cli.js learn 24 56 --step 4 --wtp 30,60 --observed "42:14/60" --cost 16 --fixed-cost 3000 --market-size 500 --runs 100 --seed 1 --lang es
+```
+
+Con su supuesto habrían comprado cerca de 36 de las 60 personas; compraron 14. Lo que pagan parece ser un 21% menos, entre S/ 24 y S/ 48.
+
+| Precio | Ganancia del mes que esperaba | Ganancia corregida |
+|---|---|---|
+| S/ 32 | S/ 4 491 | S/ 2 310 |
+| S/ 36 | S/ 5 017 | S/ 1 950 |
+
+Ahora conviene S/ 32. Se aprende de un solo precio y de menos de 100 personas, y solo se ajusta cuánto pagan: la venta baja también puede deberse a confianza, momento o público equivocado. Falta comprobarlo vendiendo a S/ 32.
+
 ## Caso extra. Turnito y sus tres planes
 
 ```
