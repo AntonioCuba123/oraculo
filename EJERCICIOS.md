@@ -306,6 +306,40 @@ Cada cliente simulado toma el plan donde más le sobra (lo que lo valora menos e
 
 **El giro.** Un competidor lanza una agenda gratis y lo que valoran el Básico cae a entre S/ 0 y S/ 35 (`casos/planes-turnito-giro.csv`). ¿Qué pasa con los clientes del Básico? ¿Ganas más o menos que antes? Explica cómo se puede perder clientes y no perder dinero.
 
+## Casos extra: descuento, barrera de cambio y funciones
+
+Tres decisiones más. Las personas, las empresas y sus números son inventados. Los casos 12 y 13 usan el motor `prezzio` que viene en el kit: ejecútalos desde la carpeta donde está `oraculo.js`.
+
+### Caso 11. La promo de Diego
+
+Diego vende pizzas a S/ 30. Cada una le cuesta S/ 12 y tiene S/ 8 000 de gasto fijo al mes. Calcula que hay 1 000 clientes posibles y que pagarían entre S/ 20 y S/ 50. Su primo le propone 30% de descuento todo el mes: "Vas a vender muchísimo".
+
+**Entrega:** compara la ganancia del mes a S/ 30 y a S/ 21, y dile cuántas pizzas tendría que vender con la promo para ganar lo mismo que sin ella.
+
+**El giro.** ¿Puede vender tantas?
+
+Guía: `node motor/prezzio/src/cli.js 30 --wtp 20,50 --cost 12 --fixed-cost 8000 --market-size 1000 --runs 100 --seed 1 --lang es`
+
+### Caso 12. El sistema de Sofía
+
+Sofía vende un sistema de inventario para bodegas, por mes. Cada cliente le cuesta S/ 8, su gasto fijo es S/ 4 000 y hay 300 bodegas. Cree que pagarían entre S/ 30 y S/ 90. El 70% hoy usa un cuaderno: cambiarse es volver a anotar todos los productos y aprender algo nuevo, y ella supone que esa molestia pesa como S/ 20 más en el precio.
+
+**Entrega:** el mejor precio y la ganancia sin esa barrera y con ella.
+
+**El giro.** Si ayuda a cargar los productos, la molestia baja a S/ 5, pero le cuesta S/ 1 000 más al mes. ¿Lo hace?
+
+Guía: `node motor/prezzio/src/cli.js sweep 20 80 --step 5 --wtp 30,90 --cost 8 --fixed-cost 4000 --market-size 300 --switching-cost 20 --incumbent-share 0.7 --runs 100 --seed 1 --lang es`
+
+### Caso 13. El gimnasio de Andrea
+
+Andrea tiene un gimnasio con máquinas y va a agregar una sola cosa: horario amplio, clases grupales o entrenador. Los que más piden son los deportistas, y piden entrenador. Hay 200 clientes posibles, cada uno le cuesta S/ 20 y el gasto fijo actual es S/ 3 000. Sus supuestos sobre los tres grupos están en `casos/gimnasio-andrea.json`.
+
+**Entrega:** qué función suma más compradores a S/ 90.
+
+**El giro.** El horario amplio sube el gasto fijo a S/ 5 500, las clases a S/ 4 000 y el entrenador a S/ 3 800. ¿Cambia tu elección?
+
+Guía: `node motor/prezzio/src/cli.js impact 90 --features "Maquinas" --feature-weights "Horario amplio=2,Clases grupales=2" --config casos/gimnasio-andrea.json --seed 1 --lang es`
+
 ## Variante: con respuestas de una encuesta
 
 Después de resolver un caso con tu rango (`--wtp`), repítelo con respuestas sueltas (`--wtp-file`) y compara. Los archivos son **sintéticos**: 40 montos inventados por computadora dentro del rango de cada caso. No son encuestas reales, y sus resultados no coinciden con `SOLUCIONES.md`.

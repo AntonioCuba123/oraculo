@@ -1,0 +1,4 @@
+{ "distribution": "segmented", "segments": [
+  { "name": "oficinistas", "share": 0.5, "wtpRange": [70, 150], "featuresNeeded": ["Maquinas", "Horario amplio"] },
+  { "name": "vecinos", "share": 0.3, "wtpRange": [60, 120], "featuresNeeded": ["Maquinas", "Clases grupales"] },
+  { "name": "deportistas", "share": 0.2, "wtpRange": [100, 200], "featuresNeeded": ["Maquinas", "Entrenador"] } ] }

@@ -209,6 +209,71 @@ node oraculo.js tasa --min 20 --max 90 --funding 16 --lgd 0.25 --rmax "30,90" --
 
 **Respuesta:** sin el fondo, subir la tasa no arregla nada: con 30% ninguna rinde y el simulador muestra 90% con cero aceptación, que equivale a no prestar. Con el fondo conviene incluso en tiempos normales y en la crisis sigue siendo rentable. Antes de firmar hay que revisar cuánto cubre en la práctica y en qué plazo paga.
 
+## Caso 11. La promo de Diego
+
+```
+node motor/prezzio/src/cli.js 30 --wtp 20,50 --cost 12 --fixed-cost 8000 --market-size 1000 --runs 100 --seed 1 --lang es
+node motor/prezzio/src/cli.js 21 --wtp 20,50 --cost 12 --fixed-cost 8000 --market-size 1000 --runs 100 --seed 1 --lang es
+```
+
+| Precio | Compradores | Ganancia neta del mes |
+|---|---|---|
+| S/ 30 | 656 | S/ 3 814 |
+| S/ 21 | 966 | S/ 697 |
+
+Con la promo cada pizza deja S/ 9 en vez de S/ 18. Para ganar lo mismo necesita (8 000 + 3 814) / 9 = 1 313 compradores.
+
+**Giro:** no. Su mercado son 1 000. El modelo no cuenta que alguien compre más de una vez ni clientes nuevos que lleguen por la promo: eso habría que probarlo.
+
+## Caso 12. El sistema de Sofía
+
+```
+node motor/prezzio/src/cli.js sweep 20 80 --step 5 --wtp 30,90 --cost 8 --fixed-cost 4000 --market-size 300 --runs 100 --seed 1 --lang es
+node motor/prezzio/src/cli.js sweep 20 80 --step 5 --wtp 30,90 --cost 8 --fixed-cost 4000 --market-size 300 --switching-cost 20 --incumbent-share 0.7 --runs 100 --seed 1 --lang es
+```
+
+| Situación | Mejor precio | Ganancia neta del mes |
+|---|---|---|
+| Sin barrera | S/ 50 | S/ 4 270 |
+| Con barrera de S/ 20 | S/ 40 | S/ 1 757 |
+| Con ayuda (barrera de S/ 5) | S/ 50 | S/ 3 602 |
+
+**Giro:** sí. Con la ayuda quedan 3 602 − 1 000 = S/ 2 602, más que los S/ 1 757 sin ella. El simulador suma la barrera al precio que ve el cliente; en la realidad la molestia es de una sola vez y no todos la sienten igual.
+
+```
+node motor/prezzio/src/cli.js sweep 20 80 --step 5 --wtp 30,90 --cost 8 --fixed-cost 4000 --market-size 300 --switching-cost 5 --incumbent-share 0.7 --runs 100 --seed 1 --lang es
+```
+
+## Caso 13. El gimnasio de Andrea
+
+```
+node motor/prezzio/src/cli.js impact 90 --features "Maquinas" --feature-weights "Horario amplio=2,Clases grupales=2" --config casos/gimnasio-andrea.json --seed 1 --lang es
+```
+
+| Se agrega | Compradores de más, en puntos |
+|---|---|
+| Horario amplio | +37 |
+| Clases grupales | +15 |
+| Entrenador | 0 |
+
+Los deportistas piden entrenador, pero ya compran: agregarlo no suma a nadie. Las filas "Feature A" a "Feature E" del reporte son relleno del simulador.
+
+**Giro:**
+
+```
+node motor/prezzio/src/cli.js sweep 60 140 --step 10 --features "Maquinas,Horario amplio" --feature-weights "Horario amplio=2,Clases grupales=2" --config casos/gimnasio-andrea.json --cost 20 --fixed-cost 5500 --market-size 200 --runs 100 --seed 1 --lang es
+```
+
+Repite cambiando la función y el gasto fijo.
+
+| Opción | Mejor precio | Ganancia neta del mes |
+|---|---|---|
+| Horario amplio | S/ 100 | S/ 2 484 |
+| Clases grupales | S/ 100 | S/ 709 |
+| Entrenador | S/ 110 | pierde S/ 698 |
+
+El horario amplio sigue ganando aunque cuesta más. Lo que necesita cada grupo y cuánto le importa son supuestos: hay que preguntarlo.
+
 ## Caso extra. Turnito y sus tres planes
 
 ```
